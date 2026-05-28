@@ -10,6 +10,7 @@ import (
 	appconstant "github.com/QuantumNous/new-api/constant"
 	"github.com/QuantumNous/new-api/dto"
 	"github.com/QuantumNous/new-api/logger"
+	openaichannel "github.com/QuantumNous/new-api/relay/channel/openai"
 	relaycommon "github.com/QuantumNous/new-api/relay/common"
 	relayconstant "github.com/QuantumNous/new-api/relay/constant"
 	"github.com/QuantumNous/new-api/relay/helper"
@@ -63,6 +64,11 @@ func ResponsesHelper(c *gin.Context, info *relaycommon.RelayInfo) (newAPIError *
 	err = helper.ModelMappedHelper(c, info, request)
 	if err != nil {
 		return types.NewError(err, types.ErrorCodeChannelModelMappedError, types.ErrOptionWithSkipRetry())
+	}
+
+	// 检查是否需要转发到 chat completions 接口
+	if service.ShouldResponsesUseChatCompletionsGlobal(info.ChannelId, info.ChannelType, info.OriginModelName) {
+		return responsesViaChat(c, info, request)
 	}
 
 	adaptor := GetAdaptor(info.ApiType)
@@ -162,5 +168,147 @@ func ResponsesHelper(c *gin.Context, info *relaycommon.RelayInfo) (newAPIError *
 	} else {
 		service.PostTextConsumeQuota(c, info, usageDto, nil)
 	}
+	return nil
+}
+
+func responsesViaChat(c *gin.Context, info *relaycommon.RelayInfo, responsesReq *dto.OpenAIResponsesRequest) *types.NewAPIError {
+	// 1. Load previous session if previous_response_id is set
+	var previousMessages []dto.Message
+	if responsesReq.PreviousResponseID != "" {
+		session, err := service.LoadResponsesSession(responsesReq.PreviousResponseID)
+		if err != nil {
+			return types.NewErrorWithStatusCode(
+				fmt.Errorf("failed to load previous response session: %w", err),
+				types.ErrorCodeInvalidRequest, http.StatusBadRequest, types.ErrOptionWithSkipRetry(),
+			)
+		}
+		if session == nil {
+			return types.NewErrorWithStatusCode(
+				fmt.Errorf("previous response %q not found or expired", responsesReq.PreviousResponseID),
+				types.ErrorCodeInvalidRequest, http.StatusBadRequest, types.ErrOptionWithSkipRetry(),
+			)
+		}
+		previousMessages = session.Messages
+	}
+
+	// 2. 转换请求
+	chatReq, err := service.ResponsesRequestToChatCompletionsRequest(responsesReq, previousMessages)
+	if err != nil {
+		return types.NewErrorWithStatusCode(err, types.ErrorCodeInvalidRequest, http.StatusBadRequest, types.ErrOptionWithSkipRetry())
+	}
+
+	// 2. 处理 system prompt
+	applySystemPromptIfNeeded(c, info, chatReq)
+
+	// 3. 记录转换
+	info.AppendRequestConversion(types.RelayFormatOpenAI)
+
+	// 4. 保存并修改 relay mode
+	savedRelayMode := info.RelayMode
+	savedRequestURLPath := info.RequestURLPath
+	defer func() {
+		info.RelayMode = savedRelayMode
+		info.RequestURLPath = savedRequestURLPath
+	}()
+	info.RelayMode = relayconstant.RelayModeChatCompletions
+	info.RequestURLPath = "/v1/chat/completions"
+
+	// 5. 获取 adaptor
+	adaptor := GetAdaptor(info.ApiType)
+	if adaptor == nil {
+		return types.NewError(fmt.Errorf("invalid api type: %d", info.ApiType), types.ErrorCodeInvalidApiType, types.ErrOptionWithSkipRetry())
+	}
+	adaptor.Init(info)
+
+	// 6. 转换请求体
+	convertedRequest, err := adaptor.ConvertOpenAIRequest(c, info, chatReq)
+	if err != nil {
+		return types.NewError(err, types.ErrorCodeConvertRequestFailed, types.ErrOptionWithSkipRetry())
+	}
+	relaycommon.AppendRequestConversionFromRequest(info, convertedRequest)
+
+	jsonData, err := common.Marshal(convertedRequest)
+	if err != nil {
+		return types.NewError(err, types.ErrorCodeConvertRequestFailed, types.ErrOptionWithSkipRetry())
+	}
+	jsonData, err = relaycommon.RemoveDisabledFields(jsonData, info.ChannelOtherSettings, info.ChannelSetting.PassThroughBodyEnabled)
+	if err != nil {
+		return types.NewError(err, types.ErrorCodeConvertRequestFailed, types.ErrOptionWithSkipRetry())
+	}
+	if len(info.ParamOverride) > 0 {
+		jsonData, err = relaycommon.ApplyParamOverrideWithRelayInfo(jsonData, info)
+		if err != nil {
+			return newAPIErrorFromParamOverride(err)
+		}
+	}
+
+	body, size, closer, err := relaycommon.NewOutboundJSONBody(jsonData)
+	if err != nil {
+		return types.NewError(err, types.ErrorCodeConvertRequestFailed, types.ErrOptionWithSkipRetry())
+	}
+	defer closer.Close()
+	info.UpstreamRequestBodySize = size
+
+	// 7. 发送请求
+	resp, err := adaptor.DoRequest(c, info, body)
+	if err != nil {
+		return types.NewOpenAIError(err, types.ErrorCodeDoRequestFailed, http.StatusInternalServerError)
+	}
+	if resp == nil {
+		return types.NewOpenAIError(nil, types.ErrorCodeBadResponse, http.StatusInternalServerError)
+	}
+
+	statusCodeMappingStr := c.GetString("status_code_mapping")
+	httpResp := resp.(*http.Response)
+	info.IsStream = info.IsStream || strings.HasPrefix(httpResp.Header.Get("Content-Type"), "text/event-stream")
+
+	if httpResp.StatusCode != http.StatusOK {
+		newApiErr := service.RelayErrorHandler(c.Request.Context(), httpResp, false)
+		service.ResetStatusCode(newApiErr, statusCodeMappingStr)
+		return newApiErr
+	}
+
+	// 8. 处理响应 - 转回 responses 格式
+	var usage *dto.Usage
+	var newApiErr *types.NewAPIError
+
+	if info.IsStream {
+		usage, newApiErr = openaichannel.ChatToResponsesStreamHandler(c, info, httpResp)
+	} else {
+		usage, newApiErr = openaichannel.ChatToResponsesHandler(c, info, httpResp)
+	}
+	if newApiErr != nil {
+		service.ResetStatusCode(newApiErr, statusCodeMappingStr)
+		return newApiErr
+	}
+
+	// 9. Save session for potential future previous_response_id lookups
+	responseID := helper.GetResponseID(c)
+	if responseID != "" && usage != nil {
+		// Build the complete message history: previous + current input + assistant reply
+		sessionMessages := make([]dto.Message, 0, len(previousMessages)+len(chatReq.Messages)+1)
+		sessionMessages = append(sessionMessages, previousMessages...)
+		// Add current input messages (skip system prompt which is at index 0 if present)
+		inputStart := 0
+		if len(chatReq.Messages) > 0 && chatReq.Messages[0].Role == "system" {
+			inputStart = 1
+		}
+		sessionMessages = append(sessionMessages, chatReq.Messages[inputStart:]...)
+
+		// Add a placeholder assistant message for the response
+		// (actual content will be filled by the client or next turn)
+		sessionMessages = append(sessionMessages, dto.Message{
+			Role:    "assistant",
+			Content: "", // placeholder
+		})
+
+		_ = service.SaveResponsesSession(responseID, &service.ResponsesSessionData{
+			Messages: sessionMessages,
+			Model:    info.OriginModelName,
+		})
+	}
+
+	// 10. 计费
+	service.PostTextConsumeQuota(c, info, usage, nil)
 	return nil
 }
