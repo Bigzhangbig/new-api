@@ -24,6 +24,8 @@ import { ClaudeSettingsCard } from './claude-settings-card'
 import { GeminiSettingsCard } from './gemini-settings-card'
 import { GlobalSettingsCard } from './global-settings-card'
 import { GrokSettingsCard } from './grok-settings-card'
+import { ResponsesMonitoringSection } from './responses-monitoring-section'
+import { ResponsesPolicySection } from './responses-policy-section'
 
 function formatJsonForEditor(value: string, fallback: string) {
   const raw = (value ?? '').toString().trim()
@@ -51,6 +53,10 @@ const MODELS_SECTIONS = [
             ),
             chat_completions_to_responses_policy: formatJsonForEditor(
               settings['global.chat_completions_to_responses_policy'],
+              '{}'
+            ),
+            responses_to_chat_completions_policy: formatJsonForEditor(
+              settings['global.responses_to_chat_completions_policy'],
               '{}'
             ),
           },
@@ -150,6 +156,27 @@ const MODELS_SECTIONS = [
           apiKey: settings['model_deployment.ionet.api_key'],
         }}
       />
+    ),
+  },
+  {
+    id: 'responses-policy',
+    titleKey: 'Responses API Policy',
+    build: (settings: ModelSettings) => (
+      <ResponsesPolicySection
+        defaultValues={{
+          'global.chat_completions_to_responses_policy':
+            settings['global.chat_completions_to_responses_policy'],
+          'global.responses_to_chat_completions_policy':
+            settings['global.responses_to_chat_completions_policy'],
+        }}
+      />
+    ),
+  },
+  {
+    id: 'responses-monitoring',
+    titleKey: 'Responses Session Management',
+    build: (settings: ModelSettings) => (
+      <ResponsesMonitoringSection defaultValues={settings} />
     ),
   },
 ] as const

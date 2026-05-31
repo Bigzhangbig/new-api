@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/http"
 	"strings"
+	"time"
 
 	"github.com/QuantumNous/new-api/common"
 	"github.com/QuantumNous/new-api/dto"
@@ -34,6 +35,12 @@ func ChatToResponsesStreamHandler(c *gin.Context, info *relaycommon.RelayInfo, r
 	responseId := helper.GetResponseID(c)
 	stateMachine := NewReasoningStateMachine(responseId)
 	stateMachine.SetModel(info.UpstreamModelName)
+
+	// Get custom proxy tool names from context (set by responsesViaChat)
+	var customProxyNames map[string]bool
+	if v, ok := c.Get("custom_proxy_tool_names"); ok {
+		customProxyNames, _ = v.(map[string]bool)
+	}
 
 	var (
 		usage             = &dto.Usage{}
@@ -68,6 +75,55 @@ func ChatToResponsesStreamHandler(c *gin.Context, info *relaycommon.RelayInfo, r
 		c.Render(-1, common.CustomEvent{Data: fmt.Sprintf("data: %s", string(jsonData))})
 		_ = helper.FlushWriter(c)
 		return true
+	}
+
+	// Emit response.created event at the start of the stream
+	createdAt := time.Now().Unix()
+	createdEvent := ResponsesStreamEvent{
+		Event: "response.created",
+		Data: map[string]any{
+			"type": "response.created",
+			"response": map[string]any{
+				"id":         responseId,
+				"object":     "response",
+				"created_at": createdAt,
+				"model":      info.UpstreamModelName,
+				"output":     []any{},
+				"status":     "in_progress",
+				"usage": map[string]any{
+					"input_tokens":  0,
+					"output_tokens": 0,
+					"total_tokens":  0,
+				},
+			},
+		},
+	}
+	if !writeSSEEvent(createdEvent) {
+		return nil, streamErr
+	}
+
+	// Emit response.in_progress event
+	inProgressEvent := ResponsesStreamEvent{
+		Event: "response.in_progress",
+		Data: map[string]any{
+			"type": "response.in_progress",
+			"response": map[string]any{
+				"id":         responseId,
+				"object":     "response",
+				"created_at": createdAt,
+				"model":      info.UpstreamModelName,
+				"output":     []any{},
+				"status":     "in_progress",
+				"usage": map[string]any{
+					"input_tokens":  0,
+					"output_tokens": 0,
+					"total_tokens":  0,
+				},
+			},
+		},
+	}
+	if !writeSSEEvent(inProgressEvent) {
+		return nil, streamErr
 	}
 
 	// emitEvents writes multiple SSE events in order, stopping on error.
@@ -108,22 +164,36 @@ func ChatToResponsesStreamHandler(c *gin.Context, info *relaycommon.RelayInfo, r
 			}
 
 			// Emit response.output_item.added if this is the first time we see this tool call
+			isProxy := customProxyNames != nil && customProxyNames[toolCallName[callID]]
 			if !toolCallStarted[callID] {
 				toolCallStarted[callID] = true
 				itemOutputIndex := stateMachine.GetOutputIndex() + indexOf(toolCallIDs, callID)
+				itemType := "function_call"
+				itemExtra := map[string]any{
+					"id":        callID,
+					"type":      itemType,
+					"call_id":   callID,
+					"name":      toolCallName[callID],
+					"arguments": "",
+					"status":    "in_progress",
+				}
+				if isProxy {
+					itemType = "custom_tool_call"
+					itemExtra = map[string]any{
+						"id":      callID,
+						"type":    itemType,
+						"call_id": callID,
+						"name":    toolCallName[callID],
+						"input":   "",
+						"status":  "in_progress",
+					}
+				}
 				addedEvent := ResponsesStreamEvent{
 					Event: "response.output_item.added",
 					Data: map[string]any{
 						"type":         "response.output_item.added",
 						"output_index": itemOutputIndex,
-						"item": map[string]any{
-							"id":         callID,
-							"type":       "function_call",
-							"call_id":    callID,
-							"name":       toolCallName[callID],
-							"arguments":  "",
-							"status":     "in_progress",
-						},
+						"item":         itemExtra,
 					},
 				}
 				if !writeSSEEvent(addedEvent) {
@@ -136,20 +206,36 @@ func ChatToResponsesStreamHandler(c *gin.Context, info *relaycommon.RelayInfo, r
 				toolCallName[callID] = tc.Function.Name
 			}
 
-			// Emit function_call_arguments.delta if there are new arguments
+			// Emit delta event for new arguments
 			argsDelta := tc.Function.Arguments
 			if argsDelta != "" {
 				toolCallArgs[callID] += argsDelta
 				itemOutputIndex := stateMachine.GetOutputIndex() + indexOf(toolCallIDs, callID)
-				deltaEvent := ResponsesStreamEvent{
-					Event: "response.function_call_arguments.delta",
-					Data: map[string]any{
-						"type":          "response.function_call_arguments.delta",
-						"item_id":       callID,
-						"output_index":  itemOutputIndex,
-						"content_index": 0,
-						"delta":         argsDelta,
-					},
+				var deltaEvent ResponsesStreamEvent
+				if isProxy {
+					// Pass raw JSON delta fragments as-is; the done event
+					// will extract the final input from accumulated arguments.
+					deltaEvent = ResponsesStreamEvent{
+						Event: "response.custom_tool_call_input.delta",
+						Data: map[string]any{
+							"type":         "response.custom_tool_call_input.delta",
+							"item_id":      callID,
+							"call_id":      callID,
+							"output_index": itemOutputIndex,
+							"delta":        argsDelta,
+						},
+					}
+				} else {
+					deltaEvent = ResponsesStreamEvent{
+						Event: "response.function_call_arguments.delta",
+						Data: map[string]any{
+							"type":          "response.function_call_arguments.delta",
+							"item_id":       callID,
+							"output_index":  itemOutputIndex,
+							"content_index": 0,
+							"delta":         argsDelta,
+						},
+					}
 				}
 				if !writeSSEEvent(deltaEvent) {
 					return false
@@ -224,19 +310,33 @@ func ChatToResponsesStreamHandler(c *gin.Context, info *relaycommon.RelayInfo, r
 			for _, callID := range toolCallIDs {
 				if toolCallStarted[callID] {
 					itemOutputIndex := stateMachine.GetOutputIndex() + indexOf(toolCallIDs, callID)
+					isProxy := customProxyNames != nil && customProxyNames[toolCallName[callID]]
+					var doneItem map[string]any
+					if isProxy {
+						doneItem = map[string]any{
+							"id":      callID,
+							"type":    "custom_tool_call",
+							"call_id": callID,
+							"name":    toolCallName[callID],
+							"input":   relaycommon.ExtractProxyToolInput(toolCallArgs[callID]),
+							"status":  "completed",
+						}
+					} else {
+						doneItem = map[string]any{
+							"id":        callID,
+							"type":      "function_call",
+							"call_id":   callID,
+							"name":      toolCallName[callID],
+							"arguments": toolCallArgs[callID],
+							"status":    "completed",
+						}
+					}
 					doneEvent := ResponsesStreamEvent{
 						Event: "response.output_item.done",
 						Data: map[string]any{
 							"type":         "response.output_item.done",
 							"output_index": itemOutputIndex,
-							"item": map[string]any{
-								"id":        callID,
-								"type":      "function_call",
-								"call_id":   callID,
-								"name":      toolCallName[callID],
-								"arguments": toolCallArgs[callID],
-								"status":    "completed",
-							},
+							"item":         doneItem,
 						},
 					}
 					if !writeSSEEvent(doneEvent) {
@@ -267,19 +367,33 @@ func ChatToResponsesStreamHandler(c *gin.Context, info *relaycommon.RelayInfo, r
 		for _, callID := range toolCallIDs {
 			if toolCallStarted[callID] {
 				itemOutputIndex := stateMachine.GetOutputIndex() + indexOf(toolCallIDs, callID)
+				isProxy := customProxyNames != nil && customProxyNames[toolCallName[callID]]
+				var doneItem map[string]any
+				if isProxy {
+					doneItem = map[string]any{
+						"id":      callID,
+						"type":    "custom_tool_call",
+						"call_id": callID,
+						"name":    toolCallName[callID],
+						"input":   relaycommon.ExtractProxyToolInput(toolCallArgs[callID]),
+						"status":  "completed",
+					}
+				} else {
+					doneItem = map[string]any{
+						"id":        callID,
+						"type":      "function_call",
+						"call_id":   callID,
+						"name":      toolCallName[callID],
+						"arguments": toolCallArgs[callID],
+						"status":    "completed",
+					}
+				}
 				doneEvent := ResponsesStreamEvent{
 					Event: "response.output_item.done",
 					Data: map[string]any{
 						"type":         "response.output_item.done",
 						"output_index": itemOutputIndex,
-						"item": map[string]any{
-							"id":        callID,
-							"type":      "function_call",
-							"call_id":   callID,
-							"name":      toolCallName[callID],
-							"arguments": toolCallArgs[callID],
-							"status":    "completed",
-						},
+						"item":         doneItem,
 					},
 				}
 				if !writeSSEEvent(doneEvent) {

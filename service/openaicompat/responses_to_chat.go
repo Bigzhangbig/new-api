@@ -75,6 +75,20 @@ func ResponsesResponseToChatCompletionsResponse(resp *dto.OpenAIResponsesRespons
 		Role:    "assistant",
 		Content: text,
 	}
+
+	if reasoning := ExtractReasoningFromResponses(resp); reasoning != "" {
+		msg.ReasoningContent = &reasoning
+		// Strip leading <think>...</think> block from content when extracted as reasoning.
+		if thinkStart := strings.Index(text, "<think>"); thinkStart >= 0 {
+			if thinkEnd := strings.Index(text[thinkStart:], "</think>"); thinkEnd > 0 {
+				rest := text[thinkStart+thinkEnd+len("</think>"):]
+				rest = strings.TrimLeft(rest, "\n")
+				text = rest
+				msg.Content = text
+			}
+		}
+	}
+
 	if len(toolCalls) > 0 {
 		msg.SetToolCalls(toolCalls)
 		msg.Content = ""
@@ -96,6 +110,54 @@ func ResponsesResponseToChatCompletionsResponse(resp *dto.OpenAIResponsesRespons
 	}
 
 	return out, usage, nil
+}
+
+// ExtractReasoningFromResponses extracts reasoning content from a Responses API response.
+// It looks for reasoning items in output and concatenates their summary text.
+// Also extracts leading <think>...</think> blocks embedded in output_text content.
+func ExtractReasoningFromResponses(resp *dto.OpenAIResponsesResponse) string {
+	if resp == nil || len(resp.Output) == 0 {
+		return ""
+	}
+
+	var sb strings.Builder
+
+	for _, out := range resp.Output {
+		// Check reasoning_details (MiniMax format) on any output item.
+		if out.ReasoningDetails != nil {
+			if text := dto.ExtractReasoningFromDetails(out.ReasoningDetails); text != "" {
+				if sb.Len() > 0 {
+					sb.WriteString("\n\n")
+				}
+				sb.WriteString(text)
+			}
+		}
+		if out.Type != "reasoning" {
+			continue
+		}
+		for _, s := range out.Summary {
+			if s.Text != "" {
+				if sb.Len() > 0 {
+					sb.WriteString("\n\n")
+				}
+				sb.WriteString(s.Text)
+			}
+		}
+	}
+
+	// Some providers embed reasoning as <think>...</think> in output_text content.
+	text := ExtractOutputTextFromResponses(resp)
+	if thinkStart := strings.Index(text, "<think>"); thinkStart >= 0 {
+		if thinkEnd := strings.Index(text[thinkStart:], "</think>"); thinkEnd > 0 {
+			thinkContent := text[thinkStart+len("<think>") : thinkStart+thinkEnd]
+			if sb.Len() > 0 {
+				sb.WriteString("\n\n")
+			}
+			sb.WriteString(thinkContent)
+		}
+	}
+
+	return sb.String()
 }
 
 func ExtractOutputTextFromResponses(resp *dto.OpenAIResponsesResponse) string {

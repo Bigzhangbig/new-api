@@ -1,0 +1,611 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - link "跳转到主要内容" [ref=e3] [cursor=pointer]:
+      - /url: "#content-area"
+    - generic [ref=e5]:
+      - banner [ref=e6]:
+        - paragraph [ref=e10]: 🎉 Kimi K2.6 模型已正式发布，长程代码编写能力更强更稳。
+        - generic [ref=e13]:
+          - generic [ref=e16]:
+            - generic [ref=e17]:
+              - link "Kimi API 开放平台 home page light logo":
+                - /url: https://platform.kimi.com
+                - generic [ref=e18] [cursor=pointer]: Kimi API 开放平台 home page
+                - img "light logo"
+            - button "打开搜索" [ref=e20] [cursor=pointer]:
+              - generic [ref=e21]:
+                - img [ref=e22]
+                - generic [ref=e25]: 搜索...
+              - generic [ref=e26]: ⌘K
+            - generic [ref=e27]:
+              - navigation "Main" [ref=e28]:
+                - list [ref=e29]:
+                  - listitem [ref=e30]:
+                    - link "联系销售" [ref=e31] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/contact-sales
+                  - listitem [ref=e32]:
+                    - link "博客" [ref=e33] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/blog
+                  - listitem [ref=e34]:
+                    - link "开发工作台" [ref=e35] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/playground
+                  - listitem [ref=e36]:
+                    - link "用户中心" [ref=e37] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/console/account
+              - button "切换深色模式" [ref=e39] [cursor=pointer]:
+                - img [ref=e40]
+          - generic [ref=e48]:
+            - link "快速开始" [ref=e49] [cursor=pointer]:
+              - /url: /docs/overview
+              - text: 快速开始
+            - link "入门指南" [ref=e51] [cursor=pointer]:
+              - /url: /docs/guide/utilize-the-streaming-output-feature-of-kimi-api
+              - text: 入门指南
+            - link "API 接口说明" [ref=e53] [cursor=pointer]:
+              - /url: /docs/api/overview
+              - text: API 接口说明
+            - link "产品定价" [ref=e55] [cursor=pointer]:
+              - /url: /docs/pricing/chat
+              - text: 产品定价
+            - link "资源" [ref=e57] [cursor=pointer]:
+              - /url: /docs/guide/prompt-best-practice
+              - text: 资源
+      - generic [ref=e59]:
+        - navigation "Pages" [ref=e60]:
+          - generic [ref=e63]:
+            - generic [ref=e64]:
+              - heading "核心工作流" [level=3] [ref=e66]
+              - list [ref=e67]:
+                - listitem [ref=e68]:
+                  - link "流式输出指南" [ref=e69] [cursor=pointer]:
+                    - /url: /docs/guide/utilize-the-streaming-output-feature-of-kimi-api
+                    - generic [ref=e72]: 流式输出指南
+                - listitem [ref=e73]:
+                  - link "JSON Mode" [ref=e74] [cursor=pointer]:
+                    - /url: /docs/guide/use-json-mode-feature-of-kimi-api
+                    - generic [ref=e77]: JSON Mode
+                - listitem [ref=e78]:
+                  - link "Partial Mode" [ref=e79] [cursor=pointer]:
+                    - /url: /docs/guide/use-partial-mode-feature-of-kimi-api
+                    - generic [ref=e82]: Partial Mode
+                - listitem [ref=e83]:
+                  - link "自动断线重连" [ref=e84] [cursor=pointer]:
+                    - /url: /docs/guide/auto-reconnect
+                    - generic [ref=e87]: 自动断线重连
+                - listitem [ref=e88]:
+                  - link "文件问答指南" [ref=e89] [cursor=pointer]:
+                    - /url: /docs/guide/use-kimi-api-for-file-based-qa
+                    - generic [ref=e92]: 文件问答指南
+                - listitem [ref=e93]:
+                  - link "Batch API 指南" [ref=e94] [cursor=pointer]:
+                    - /url: /docs/guide/use-batch-api
+                    - generic [ref=e97]: Batch API 指南
+            - generic [ref=e98]:
+              - heading "工具调用" [level=3] [ref=e100]
+              - list [ref=e101]:
+                - listitem [ref=e102]:
+                  - link "Tool Calls 说明" [ref=e103] [cursor=pointer]:
+                    - /url: /docs/guide/use-kimi-api-to-complete-tool-calls
+                    - generic [ref=e106]: Tool Calls 说明
+                - listitem [ref=e107]:
+                  - link "联网搜索工具" [ref=e108] [cursor=pointer]:
+                    - /url: /docs/guide/use-web-search
+                    - generic [ref=e111]: 联网搜索工具
+                - listitem [ref=e112]:
+                  - link "官方工具集成" [ref=e113] [cursor=pointer]:
+                    - /url: /docs/guide/use-official-tools
+                    - generic [ref=e116]: 官方工具集成
+                - listitem [ref=e117]:
+                  - link "ModelScope MCP 配置" [ref=e118] [cursor=pointer]:
+                    - /url: /docs/guide/configure-the-modelscope-mcp-server
+                    - generic [ref=e121]: ModelScope MCP 配置
+            - generic [ref=e122]:
+              - heading "调试与运维" [level=3] [ref=e124]
+              - list [ref=e125]:
+                - listitem [ref=e126]:
+                  - link "调试工具" [ref=e127] [cursor=pointer]:
+                    - /url: /docs/guide/use-moonpalace
+                    - generic [ref=e130]: 调试工具
+                - listitem [ref=e131]:
+                  - link "开发工作台调试" [ref=e132] [cursor=pointer]:
+                    - /url: /docs/guide/use-playground-to-debug-the-model
+                    - generic [ref=e135]: 开发工作台调试
+                - listitem [ref=e136]:
+                  - link "组织管理最佳实践" [ref=e137] [cursor=pointer]:
+                    - /url: /docs/guide/org-best-practice
+                    - generic [ref=e140]: 组织管理最佳实践
+            - generic [ref=e141]:
+              - heading "集成" [level=3] [ref=e143]
+              - list [ref=e144]:
+                - listitem [ref=e145]:
+                  - link "OpenClaw 集成" [ref=e146] [cursor=pointer]:
+                    - /url: /docs/guide/use-kimi-in-openclaw
+                    - generic [ref=e149]: OpenClaw 集成
+                - listitem [ref=e150]:
+                  - link "编程工具集成" [ref=e151] [cursor=pointer]:
+                    - /url: /docs/guide/agent-support
+                    - generic [ref=e154]: 编程工具集成
+                - listitem [ref=e155]:
+                  - link "Kimi CLI 使用" [ref=e156] [cursor=pointer]:
+                    - /url: /docs/guide/kimi-cli-support
+                    - generic [ref=e159]: Kimi CLI 使用
+                - listitem [ref=e160]:
+                  - link "OpenAI 迁移指南" [ref=e161] [cursor=pointer]:
+                    - /url: /docs/guide/migrating-from-openai-to-kimi
+                    - generic [ref=e164]: OpenAI 迁移指南
+        - main [ref=e165]:
+          - generic [ref=e166]:
+            - navigation "在此页面" [ref=e170]:
+              - heading "在此页面" [level=2] [ref=e171]:
+                - button "在此页面" [ref=e172] [cursor=pointer]:
+                  - img [ref=e173]
+                  - generic [ref=e174]: 在此页面
+              - list [ref=e176]:
+                - listitem [ref=e177]:
+                  - link "如何使用流式输出" [ref=e178] [cursor=pointer]:
+                    - /url: "#%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E6%B5%81%E5%BC%8F%E8%BE%93%E5%87%BA"
+                - listitem [ref=e179]:
+                  - link "使用流式输出时的常见问题" [ref=e180] [cursor=pointer]:
+                    - /url: "#%E4%BD%BF%E7%94%A8%E6%B5%81%E5%BC%8F%E8%BE%93%E5%87%BA%E6%97%B6%E7%9A%84%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"
+                  - list [ref=e181]:
+                    - listitem [ref=e182]:
+                      - link "接口细节" [ref=e183] [cursor=pointer]:
+                        - /url: "#%E6%8E%A5%E5%8F%A3%E7%BB%86%E8%8A%82"
+                    - listitem [ref=e184]:
+                      - link "Tokens 计算" [ref=e185] [cursor=pointer]:
+                        - /url: "#tokens-%E8%AE%A1%E7%AE%97"
+                    - listitem [ref=e186]:
+                      - link "如何终止输出" [ref=e187] [cursor=pointer]:
+                        - /url: "#%E5%A6%82%E4%BD%95%E7%BB%88%E6%AD%A2%E8%BE%93%E5%87%BA"
+                - listitem [ref=e188]:
+                  - link "在不使用 SDK 的场合下如何处理流式输出" [ref=e189] [cursor=pointer]:
+                    - /url: "#%E5%9C%A8%E4%B8%8D%E4%BD%BF%E7%94%A8-sdk-%E7%9A%84%E5%9C%BA%E5%90%88%E4%B8%8B%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86%E6%B5%81%E5%BC%8F%E8%BE%93%E5%87%BA"
+                  - list [ref=e190]:
+                    - listitem [ref=e191]:
+                      - link "n>1 时如何处理" [ref=e192] [cursor=pointer]:
+                        - /url: "#n%3E1-%E6%97%B6%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86"
+            - generic [ref=e193]:
+              - generic [ref=e195]:
+                - link "核心工作流" [ref=e198] [cursor=pointer]:
+                  - /url: /docs/guide/utilize-the-streaming-output-feature-of-kimi-api
+                - generic [ref=e199]:
+                  - heading "使用 Kimi API 的流式输出功能" [level=1] [ref=e200]
+                  - generic [ref=e201]:
+                    - button "复制页面" [ref=e202] [cursor=pointer]:
+                      - generic [ref=e203]:
+                        - img [ref=e204]
+                        - generic [ref=e207]: 复制页面
+                    - button "更多操作" [ref=e208] [cursor=pointer]:
+                      - img [ref=e209]
+              - generic [ref=e211]:
+                - blockquote [ref=e212]:
+                  - heading "Documentation Index" [level=2] [ref=e213]
+                  - paragraph [ref=e214]:
+                    - text: "Fetch the complete documentation index at:"
+                    - link "https://platform.kimi.com/docs/llms.txt" [ref=e215] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/docs/llms.txt
+                  - paragraph [ref=e216]: Use this file to discover all available pages before exploring further.
+                - generic [ref=e217]:
+                  - text: Kimi 大模型在收到用户提出的问题后，会先进行推理、再
+                  - strong [ref=e218]: 逐个 Token 生成回答
+                  - text: ，在我们前两个章节的例子中，我们都选择等待 Kimi 大模型将所有 Tokens 生成完毕后，再打印（print）Kimi 大模型回复的内容，这通常要花费数秒的时间。如果你的问题足够复杂，且 Kimi 大模型生成的回复长度足够长，完整等待模型生成结果的时间可能会被拉长到 10 秒甚至 20 秒，这会极大降低用户的使用体验。为了改善这种情况，并及时给予用户反馈，我们提供了流式输出的能力，即 Streaming，我们将讲解 Streaming 的原理，并结合实际的代码来说明：
+                - list [ref=e219]:
+                  - listitem [ref=e220]: 如何使用流式输出；
+                  - listitem [ref=e221]: 使用流式输出时的常见问题；
+                  - listitem [ref=e222]: 在不使用 Python SDK 的场合下如何处理流式输出；
+                - heading "导航到标题 如何使用流式输出" [level=2] [ref=e223]:
+                  - link "导航到标题" [ref=e224] [cursor=pointer]:
+                    - /url: "#如何使用流式输出"
+                    - img [ref=e226]
+                  - generic [ref=e228] [cursor=pointer]: 如何使用流式输出
+                - generic [ref=e229]:
+                  - text: 流式输出（Streaming），一言以蔽之，就是每当 Kimi 大模型生成了一定数量的 Tokens 时（通常情况下，这个数量是 1 Token），立刻将这些 Tokens 传输给客户端，而不再是等待所有 Tokens 生成完毕后再传输给客户端。当你与
+                  - link "Kimi 智能助手" [ref=e230] [cursor=pointer]:
+                    - /url: https://kimi.moonshot.cn
+                  - text: 进行对话时，Kimi 智能助手的回复是按字符逐个”跳”出来的，这即是流式输出的表现之一，
+                  - strong [ref=e231]: 流式输出能让用户第一时间看到 Kimi 大模型输出的第一个 Token，减少用户的等待时间
+                  - text: 。
+                - generic [ref=e232]: 你可以通过这样的方式（stream=True）来使用流式输出，并获得流式输出的响应：
+                - generic [ref=e233]:
+                  - tablist [ref=e234]:
+                    - tab "python" [selected] [ref=e235] [cursor=pointer]:
+                      - generic [ref=e236]: python
+                    - tab "node.js" [ref=e237] [cursor=pointer]:
+                      - generic [ref=e238]: node.js
+                  - tabpanel [ref=e240]:
+                    - generic [ref=e241]:
+                      - generic [ref=e242]:
+                        - button "报告错误代码" [ref=e244] [cursor=pointer]:
+                          - img [ref=e245]
+                        - button "复制代码块内容" [ref=e248] [cursor=pointer]:
+                          - img [ref=e249]
+                      - code [ref=e255]:
+                        - generic [ref=e256]: from openai import OpenAI
+                        - generic [ref=e257]: client = OpenAI(
+                        - generic [ref=e258]: "api_key = \"MOONSHOT_API_KEY\", # 在这里将 MOONSHOT_API_KEY 替换为你从 Kimi 开放平台申请的 API Key"
+                        - generic [ref=e259]: base_url = "https://api.moonshot.cn/v1",
+                        - generic [ref=e260]: )
+                        - generic [ref=e261]: stream = client.chat.completions.create(
+                        - generic [ref=e262]: model = "kimi-k2.6",
+                        - generic [ref=e263]: messages = [
+                        - generic [ref=e264]: "{\"role\": \"system\", \"content\": \"你是 Kimi，由 Moonshot AI 提供的人工智能助手，你更擅长中文和英文的对话。你会为用户提供安全，有帮助，准确的回答。同时，你会拒绝一切涉及恐怖主义，种族歧视，黄色暴力等问题的回答。Moonshot AI 为专有名词，不可翻译成其他语言。\"},"
+                        - generic [ref=e265]: "{\"role\": \"user\", \"content\": \"你好，我叫李雷，1+1等于多少？\"}"
+                        - generic [ref=e266]: "],"
+                        - generic [ref=e267]: "stream=True, # <-- 注意这里，我们通过设置 stream=True 开启流式输出模式"
+                        - generic [ref=e268]: )
+                        - generic [ref=e269]: "# 当启用流式输出模式（stream=True），SDK 返回的内容也发生了变化，我们不再直接访问返回值中的 choice"
+                        - generic [ref=e270]: "# 而是通过 for 循环逐个访问返回值中每个单独的块（chunk）"
+                        - generic [ref=e271]: "for chunk in stream:"
+                        - generic [ref=e272]: "# 在这里，每个 chunk 的结构都与之前的 completion 相似，但 message 字段被替换成了 delta 字段"
+                        - generic [ref=e273]: "delta = chunk.choices[0].delta # <-- message 字段被替换成了 delta 字段"
+                        - generic [ref=e274]: "if delta.content:"
+                        - generic [ref=e275]: "# 我们在打印内容时，由于是流式输出，为了保证句子的连贯性，我们不人为地添加"
+                        - generic [ref=e276]: "# 换行符，因此通过设置 end=\"\" 来取消 print 自带的换行符。"
+                        - generic [ref=e277]: print(delta.content, end="")
+                - heading "导航到标题 使用流式输出时的常见问题" [level=2] [ref=e278]:
+                  - link "导航到标题" [ref=e279] [cursor=pointer]:
+                    - /url: "#使用流式输出时的常见问题"
+                    - img [ref=e281]
+                  - generic [ref=e283] [cursor=pointer]: 使用流式输出时的常见问题
+                - generic [ref=e284]: 当您成功运行上述代码，并了解了流式输出的基本原理后，现在让我们向你讲述一些流式输出的细节和常见问题，以便于你更好的实现自己的业务逻辑。
+                - heading "导航到标题 接口细节" [level=3] [ref=e285]:
+                  - link "导航到标题" [ref=e286] [cursor=pointer]:
+                    - /url: "#接口细节"
+                    - img [ref=e288]
+                  - generic [ref=e290] [cursor=pointer]: 接口细节
+                - generic [ref=e291]:
+                  - text: 当启用流式输出模式（stream=True）时，Kimi 大模型不再返回一个 JSON 格式（
+                  - code [ref=e292]: "Content-Type: application/json"
+                  - text: ）的响应，而是使用
+                  - code [ref=e293]: "Content-Type: text/event-stream"
+                  - text: （简称 SSE），这种响应格式支持服务端源源不断地向客户端传输数据，在使用 Kimi 大模型的场景，可以理解为服务端源源不断地向客户端传输 Tokens。
+                - generic [ref=e294]:
+                  - text: 当你查看
+                  - link "SSE" [ref=e295] [cursor=pointer]:
+                    - /url: https://kimi.moonshot.cn/share/cr7boh3dqn37a5q9tds0
+                  - text: 的 HTTP 响应体时，它看起来像这样：
+                - generic [ref=e296]:
+                  - generic [ref=e297]:
+                    - button "报告错误代码" [ref=e299] [cursor=pointer]:
+                      - img [ref=e300]
+                    - button "复制代码块内容" [ref=e303] [cursor=pointer]:
+                      - img [ref=e304]
+                  - code [ref=e310]:
+                    - generic [ref=e311]: "data: {\"id\":\"cmpl-1305b94c570f447fbde3180560736287\",\"object\":\"chat.completion.chunk\",\"created\":1698999575,\"model\":\"kimi-k2.6\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"},\"finish_reason\":null}]}"
+                    - generic [ref=e312]: "data: {\"id\":\"cmpl-1305b94c570f447fbde3180560736287\",\"object\":\"chat.completion.chunk\",\"created\":1698999575,\"model\":\"kimi-k2.6\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"你好\"},\"finish_reason\":null}]}"
+                    - generic [ref=e313]: ...
+                    - generic [ref=e314]: "data: {\"id\":\"cmpl-1305b94c570f447fbde3180560736287\",\"object\":\"chat.completion.chunk\",\"created\":1698999575,\"model\":\"kimi-k2.6\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"。\"},\"finish_reason\":null}]}"
+                    - generic [ref=e315]: "data: {\"id\":\"cmpl-1305b94c570f447fbde3180560736287\",\"object\":\"chat.completion.chunk\",\"created\":1698999575,\"model\":\"kimi-k2.6\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\",\"usage\":{\"prompt_tokens\":19,\"completion_tokens\":13,\"total_tokens\":32}}]}"
+                    - generic [ref=e316]: "data: [DONE]"
+                - generic [ref=e317]:
+                  - text: 在
+                  - link "SSE" [ref=e318] [cursor=pointer]:
+                    - /url: https://kimi.moonshot.cn/share/cr7boh3dqn37a5q9tds0
+                  - text: 的响应体中，我们约定数据块均以
+                  - code [ref=e319]: "data:"
+                  - text: 为前缀，紧跟一个合法的 JSON 对象，随后以两个换行符
+                  - code [ref=e320]: \n\n
+                  - text: 结束当前传输的数据块。最后，在所有数据块均传输完成时，会使用
+                  - code [ref=e321]: "data: [DONE]"
+                  - text: 来标识传输已完成，此时可断开网络连接。
+                - heading "导航到标题 Tokens 计算" [level=3] [ref=e322]:
+                  - link "导航到标题" [ref=e323] [cursor=pointer]:
+                    - /url: "#tokens-计算"
+                    - img [ref=e325]
+                  - generic [ref=e327] [cursor=pointer]: Tokens 计算
+                - generic [ref=e328]:
+                  - text: 当使用流式输出模式时，有两种计算 Tokens 的方式，最直接也是最准确的一种计算 Tokens 的方式，是等待所有数据块传输完毕后，通过访问最后一个数据块中的
+                  - code [ref=e329]: usage
+                  - text: 字段来查看整个流式输出过程中产生的
+                  - code [ref=e330]: prompt_tokens
+                  - text: /
+                  - code [ref=e331]: completion_tokens
+                  - text: /
+                  - code [ref=e332]: total_tokens
+                  - text: 。
+                - generic [ref=e333]:
+                  - generic [ref=e334]:
+                    - button "报告错误代码" [ref=e336] [cursor=pointer]:
+                      - img [ref=e337]
+                    - button "复制代码块内容" [ref=e340] [cursor=pointer]:
+                      - img [ref=e341]
+                  - code [ref=e347]:
+                    - generic [ref=e348]: ...
+                    - generic [ref=e349]: "data: {\"id\":\"cmpl-1305b94c570f447fbde3180560736287\",\"object\":\"chat.completion.chunk\",\"created\":1698999575,\"model\":\"kimi-k2.6\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\",\"usage\":{\"prompt_tokens\":19,\"completion_tokens\":13,\"total_tokens\":32}}]}"
+                    - generic [ref=e350]: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    - generic [ref=e351]: 通过访问最后一个数据块中的 usage 字段来查看当前请求产生的 Tokens 数量
+                    - generic [ref=e352]: "data: [DONE]"
+                - generic [ref=e353]: 然而，在实际使用过程中，往往会面临流式输出过程中，因为不可控因素导致输出被中断（例如网络连接中断，客户端程序错误等），此时，往往最后一个数据块尚未传输完毕，也就无从得知整个请求所消耗的 Tokens 数量。为了避免这种计算 Tokens 失败的场景，我们建议将每个已经获取的数据块的内容保存下来，并在请求结束后（无论是否成功结束），使用 Tokens 计算接口计算已经产生的总消耗量，示例代码如下所示：
+                - generic [ref=e354]:
+                  - tablist [ref=e355]:
+                    - tab "python" [selected] [ref=e356] [cursor=pointer]:
+                      - generic [ref=e357]: python
+                    - tab "node.js" [ref=e358] [cursor=pointer]:
+                      - generic [ref=e359]: node.js
+                  - tabpanel [ref=e361]:
+                    - generic [ref=e362]:
+                      - generic [ref=e363]:
+                        - button "报告错误代码" [ref=e365] [cursor=pointer]:
+                          - img [ref=e366]
+                        - button "复制代码块内容" [ref=e369] [cursor=pointer]:
+                          - img [ref=e370]
+                      - code [ref=e376]:
+                        - generic [ref=e377]: import os
+                        - generic [ref=e378]: import httpx
+                        - generic [ref=e379]: from openai import OpenAI
+                        - generic [ref=e380]: client = OpenAI(
+                        - generic [ref=e381]: "api_key = \"MOONSHOT_API_KEY\", # 在这里将 MOONSHOT_API_KEY 替换为你从 Kimi 开放平台申请的 API Key"
+                        - generic [ref=e382]: base_url = "https://api.moonshot.cn/v1",
+                        - generic [ref=e383]: )
+                        - generic [ref=e384]: stream = client.chat.completions.create(
+                        - generic [ref=e385]: model = "kimi-k2.6",
+                        - generic [ref=e386]: messages = [
+                        - generic [ref=e387]: "{\"role\": \"system\", \"content\": \"你是 Kimi，由 Moonshot AI 提供的人工智能助手，你更擅长中文和英文的对话。你会为用户提供安全，有帮助，准确的回答。同时，你会拒绝一切涉及恐怖主义，种族歧视，黄色暴力等问题的回答。Moonshot AI 为专有名词，不可翻译成其他语言。\"},"
+                        - generic [ref=e388]: "{\"role\": \"user\", \"content\": \"你好，我叫李雷，1+1等于多少？\"}"
+                        - generic [ref=e389]: "],"
+                        - generic [ref=e390]: "stream=True, # <-- 注意这里，我们通过设置 stream=True 开启流式输出模式"
+                        - generic [ref=e391]: )
+                        - generic [ref=e392]: "def estimate_token_count(input: str) -> int:"
+                        - generic [ref=e393]: "\"\"\""
+                        - generic [ref=e394]: 在这里实现你的 Tokens 计算逻辑，或是直接调用我们的 Tokens 计算接口计算 Tokens
+                        - generic [ref=e395]: https://api.moonshot.cn/v1/tokenizers/estimate-token-count
+                        - generic [ref=e396]: "\"\"\""
+                        - generic [ref=e397]: "header = {"
+                        - generic [ref=e398]: "\"Authorization\": f\"Bearer {os.environ['MOONSHOT_API_KEY']}\","
+                        - generic [ref=e399]: "}"
+                        - generic [ref=e400]: "data = {"
+                        - generic [ref=e401]: "\"model\": \"kimi-k2.6\","
+                        - generic [ref=e402]: "\"messages\": ["
+                        - generic [ref=e403]: "{\"role\": \"user\", \"content\": input},"
+                        - generic [ref=e404]: "]"
+                        - generic [ref=e405]: "}"
+                        - generic [ref=e406]: r = httpx.post("https://api.moonshot.cn/v1/tokenizers/estimate-token-count", headers=header, json=data)
+                        - generic [ref=e407]: r.raise_for_status()
+                        - generic [ref=e408]: return r.json()["data"]["total_tokens"]
+                        - generic [ref=e409]: completion = []
+                        - generic [ref=e410]: "for chunk in stream:"
+                        - generic [ref=e411]: delta = chunk.choices[0].delta
+                        - generic [ref=e412]: "if delta.content:"
+                        - generic [ref=e413]: completion.append(delta.content)
+                        - generic [ref=e414]: print("completion_tokens:", estimate_token_count("".join(completion)))
+                - heading "导航到标题 如何终止输出" [level=3] [ref=e415]:
+                  - link "导航到标题" [ref=e416] [cursor=pointer]:
+                    - /url: "#如何终止输出"
+                    - img [ref=e418]
+                  - generic [ref=e420] [cursor=pointer]: 如何终止输出
+                - generic [ref=e421]: 如果你想要终止流式输出，你可以直接关闭 HTTP 网络连接，或是直接丢弃后续的数据块。例如：
+                - generic [ref=e422]:
+                  - generic [ref=e423]:
+                    - button "报告错误代码" [ref=e425] [cursor=pointer]:
+                      - img [ref=e426]
+                    - button "复制代码块内容" [ref=e429] [cursor=pointer]:
+                      - img [ref=e430]
+                  - code [ref=e436]:
+                    - generic [ref=e437]: "for chunk in stream:"
+                    - generic [ref=e438]: "if condition:"
+                    - generic [ref=e439]: break
+                - heading "导航到标题 在不使用 SDK 的场合下如何处理流式输出" [level=2] [ref=e440]:
+                  - link "导航到标题" [ref=e441] [cursor=pointer]:
+                    - /url: "#在不使用-sdk-的场合下如何处理流式输出"
+                    - img [ref=e443]
+                  - generic [ref=e445] [cursor=pointer]: 在不使用 SDK 的场合下如何处理流式输出
+                - generic [ref=e446]:
+                  - text: 如果你不想使用 Python SDK 来处理流式输出，而是想直接以对接 HTTP 接口的方式来使用 Kimi 大模型（例如某些没有 SDK 的语言，或是你有自己独特的业务逻辑而 SDK 无法满足的情况），我们给出一些示例来帮助你理解如何正确处理 HTTP 中
+                  - link "SSE" [ref=e447] [cursor=pointer]:
+                    - /url: https://kimi.moonshot.cn/share/cr7boh3dqn37a5q9tds0
+                  - text: 响应体（在这里我们仍然以 Python 代码为例，详细的说明将以注释的形式呈现）。
+                - generic [ref=e448]:
+                  - tablist [ref=e449]:
+                    - tab "python" [selected] [ref=e450] [cursor=pointer]:
+                      - generic [ref=e451]: python
+                    - tab "node.js" [ref=e452] [cursor=pointer]:
+                      - generic [ref=e453]: node.js
+                  - tabpanel [ref=e455]:
+                    - generic [ref=e456]:
+                      - generic [ref=e457]:
+                        - button "报告错误代码" [ref=e459] [cursor=pointer]:
+                          - img [ref=e460]
+                        - button "复制代码块内容" [ref=e463] [cursor=pointer]:
+                          - img [ref=e464]
+                      - code [ref=e470]:
+                        - generic [ref=e471]: "import httpx # 我们使用 httpx 库来执行我们的 HTTP 请求"
+                        - generic [ref=e472]: "data = {"
+                        - generic [ref=e473]: "\"model\": \"kimi-k2.6\","
+                        - generic [ref=e474]: "\"messages\": ["
+                        - generic [ref=e475]: "# 具体的 messages"
+                        - generic [ref=e476]: "],"
+                        - generic [ref=e477]: "\"stream\": True,"
+                        - generic [ref=e478]: "}"
+                        - generic [ref=e479]: "# 使用 httpx 向 Kimi 大模型发出 chat 请求，并获得响应 r"
+                        - generic [ref=e480]: r = httpx.post("https://api.moonshot.cn/v1/chat/completions", json=data)
+                        - generic [ref=e481]: "if r.status_code != 200:"
+                        - generic [ref=e482]: raise Exception(r.text)
+                        - generic [ref=e483]: "data: str"
+                        - generic [ref=e484]: "# 在这里，我们使用了 iter_lines 方法来逐行读取响应体"
+                        - generic [ref=e485]: "for line in r.iter_lines():"
+                        - generic [ref=e486]: "# 去除每一行收尾的空格，以便更好地处理数据块"
+                        - generic [ref=e487]: line = line.strip()
+                        - generic [ref=e488]: "# 接下来我们要处理三种不同的情况："
+                        - generic [ref=e489]: "# 1. 如果当前行是空行，则表明前一个数据块已接收完毕（即前文提到的，通过两个换行符结束数据块传输），我们可以对该数据块进行反序列化，并打印出对应的 content 内容；"
+                        - generic [ref=e490]: "# 2. 如果当前行为非空行，且以 data: 开头，则表明这是一个数据块传输的开始，我们去除 data: 前缀后，首先判断是否是结束符 [DONE]，如果不是，将数据内容保存到 data 变量；"
+                        - generic [ref=e491]: "# 3. 如果当前行为非空行，但不以 data: 开头，则表明当前行仍然归属上一个正在传输的数据块，我们将当前行的内容追加到 data 变量尾部；"
+                        - generic [ref=e492]: "if len(line) == 0:"
+                        - generic [ref=e493]: chunk = json.loads(data)
+                        - generic [ref=e494]: "# 这里的处理逻辑可以替换成你的业务逻辑，打印仅是为了展示处理流程"
+                        - generic [ref=e495]: choice = chunk["choices"][0]
+                        - generic [ref=e496]: usage = choice.get("usage")
+                        - generic [ref=e497]: "if usage:"
+                        - generic [ref=e498]: print("total_tokens:", usage["total_tokens"])
+                        - generic [ref=e499]: delta = choice["delta"]
+                        - generic [ref=e500]: role = delta.get("role")
+                        - generic [ref=e501]: "if role:"
+                        - generic [ref=e502]: print("role:", role)
+                        - generic [ref=e503]: content = delta.get("content")
+                        - generic [ref=e504]: "if content:"
+                        - generic [ref=e505]: print(content, end="")
+                        - generic [ref=e506]: "data = \"\" # 重置 data"
+                        - generic [ref=e507]: "elif line.startswith(\"data: \"):"
+                        - generic [ref=e508]: "data = line.lstrip(\"data: \")"
+                        - generic [ref=e509]: "# 当数据块内容为 [DONE] 时，则表明所有数据块已发送完毕，可断开网络连接"
+                        - generic [ref=e510]: "if data == \"[DONE]\":"
+                        - generic [ref=e511]: break
+                        - generic [ref=e512]: "else:"
+                        - generic [ref=e513]: "data = data + \"\\n\" + line # 我们仍然在追加内容时，为其添加一个换行符，因为这可能是该数据块有意将数据分行展示"
+                - generic [ref=e514]: 以上是以 Python 为例的流式输出处理流程，如果你使用其他语言，也可以正确处理流式输出的内容，其基本步骤如下：
+                - list [ref=e515]:
+                  - listitem [ref=e516]:
+                    - text: 发起 HTTP 请求，并在请求体中，将
+                    - code [ref=e517]: stream
+                    - text: 参数设置为
+                    - code [ref=e518]: "true"
+                    - text: ；
+                  - listitem [ref=e519]:
+                    - text: 接收服务端返回的响应，注意到响应
+                    - code [ref=e520]: Headers
+                    - text: 中的
+                    - code [ref=e521]: Content-Type
+                    - text: 为
+                    - code [ref=e522]: text/event-stream
+                    - text: ，则说明当前响应内容为流式输出；
+                  - listitem [ref=e523]:
+                    - text: 逐行读取响应内容并解析数据块（数据块以 JSON 格式呈现），注意通过
+                    - code [ref=e524]: "data:"
+                    - text: 前缀及换行符
+                    - code [ref=e525]: \n
+                    - text: 来判断数据块的开始位置和结束位置；
+                  - listitem [ref=e526]:
+                    - text: 通过判断当前数据块内容是否为
+                    - code [ref=e527]: "[DONE]"
+                    - text: 来判断是否已传输完成；
+                - emphasis [ref=e529]:
+                  - text: 注意，请始终使用
+                  - code [ref=e530]: "data: [DONE]"
+                  - text: 来判断数据是否已传输完成，而不是使用
+                  - code [ref=e531]: finish_reason
+                  - text: 或其他方式。如果未接收到
+                  - code [ref=e532]: "data: [DONE]"
+                  - text: 的消息块，即使已经获取了
+                  - code [ref=e533]: finish_reason=stop
+                  - text: 的信息，也不应视作数据块传输已完成。换句话说，在未接收到
+                  - code [ref=e534]: "data: [DONE]"
+                  - text: 的数据块前，都应视作
+                  - strong [ref=e535]: 消息是不完整的
+                  - text: 。
+                - generic [ref=e536]:
+                  - text: 在流式输出过程中，只有
+                  - code [ref=e537]: content
+                  - text: 字段会被流式输出，即每个数据块包含
+                  - code [ref=e538]: content
+                  - text: 的部分 Tokens，而对于不需要流式输出的字段，例如
+                  - code [ref=e539]: role
+                  - text: 和
+                  - code [ref=e540]: usage
+                  - text: ，我们通常会在第一个或最后一个数据块中一次呈现，而不会在每个数据块中都包含
+                  - code [ref=e541]: role
+                  - text: 和
+                  - code [ref=e542]: usage
+                  - text: 字段（具体的，
+                  - code [ref=e543]: role
+                  - text: 字段仅会在第一个数据块中出现，在后续数据块中不会包含
+                  - code [ref=e544]: role
+                  - text: 字段；而
+                  - code [ref=e545]: usage
+                  - text: 字段仅会在最后一个数据块中出现，而在前面的数据块中不会包含
+                  - code [ref=e546]: usage
+                  - text: 字段）。
+                - heading "导航到标题 n>1 时如何处理" [level=3] [ref=e547]:
+                  - link "导航到标题" [ref=e548] [cursor=pointer]:
+                    - /url: "#n>1-时如何处理"
+                    - img [ref=e550]
+                  - generic [ref=e552] [cursor=pointer]: n>1 时如何处理
+                - generic [ref=e553]:
+                  - text: 在某些场合，我们会希望输出多个结果以供选择，此时正确的做法是将请求参数中的
+                  - code [ref=e554]: "n"
+                  - text: 设置为比 1 大的一个值。在流式输出中，我们同样支持
+                  - code [ref=e555]: n>1
+                  - text: 的使用方式，在这种场合下，我们需要添加一些额外的代码来判断当前数据块的
+                  - code [ref=e556]: index
+                  - text: 值，来确定传输的数据块具体归属于第几个回复，我们用示例代码来说明：
+                - generic [ref=e557]:
+                  - tablist [ref=e558]:
+                    - tab "python" [selected] [ref=e559] [cursor=pointer]:
+                      - generic [ref=e560]: python
+                    - tab "node.js" [ref=e561] [cursor=pointer]:
+                      - generic [ref=e562]: node.js
+                  - tabpanel [ref=e564]:
+                    - generic [ref=e565]:
+                      - generic [ref=e566]:
+                        - button "报告错误代码" [ref=e568] [cursor=pointer]:
+                          - img [ref=e569]
+                        - button "复制代码块内容" [ref=e572] [cursor=pointer]:
+                          - img [ref=e573]
+                      - code [ref=e579]:
+                        - generic [ref=e580]: "import httpx # 我们使用 httpx 库来执行我们的 HTTP 请求"
+                        - generic [ref=e581]: "data = {"
+                        - generic [ref=e582]: "\"model\": \"kimi-k2.6\","
+                        - generic [ref=e583]: "\"messages\": ["
+                        - generic [ref=e584]: "# 具体的 messages"
+                        - generic [ref=e585]: "],"
+                        - generic [ref=e586]: "\"stream\": True,"
+                        - generic [ref=e587]: "\"n\": 2, # <-- 注意这里，我们要求 Kimi 大模型输出 2 个回复"
+                        - generic [ref=e588]: "}"
+                        - generic [ref=e589]: "# 使用 httpx 向 Kimi 大模型发出 chat 请求，并获得响应 r"
+                        - generic [ref=e590]: r = httpx.post("https://api.moonshot.cn/v1/chat/completions", json=data)
+                        - generic [ref=e591]: "if r.status_code != 200:"
+                        - generic [ref=e592]: raise Exception(r.text)
+                        - generic [ref=e593]: "data: str"
+                        - generic [ref=e594]: "# 在这里，我们预先构建一个 List，用于存放不同的回复消息，由于我们设置了 n=2，因此我们将 List 初始化为 2 个元素"
+                        - generic [ref=e595]: "messages = [{}, {}]"
+                        - generic [ref=e596]: "# 在这里，我们使用了 iter_lines 方法来逐行读取响应体"
+                        - generic [ref=e597]: "for line in r.iter_lines():"
+                        - generic [ref=e598]: line = line.strip()
+                        - generic [ref=e599]: "if len(line) == 0:"
+                        - generic [ref=e600]: chunk = json.loads(data)
+                        - generic [ref=e601]: "for choice in chunk[\"choices\"]:"
+                        - generic [ref=e602]: index = choice["index"]
+                        - generic [ref=e603]: message = messages[index]
+                        - generic [ref=e604]: usage = choice.get("usage")
+                        - generic [ref=e605]: "if usage:"
+                        - generic [ref=e606]: message["usage"] = usage
+                        - generic [ref=e607]: delta = choice["delta"]
+                        - generic [ref=e608]: role = delta.get("role")
+                        - generic [ref=e609]: "if role:"
+                        - generic [ref=e610]: message["role"] = role
+                        - generic [ref=e611]: content = delta.get("content")
+                        - generic [ref=e612]: "if content:"
+                        - generic [ref=e613]: message["content"] = message["content"] + content
+                        - generic [ref=e614]: "data = \"\" # 重置 data"
+                        - generic [ref=e615]: "elif line.startswith(\"data: \"):"
+                        - generic [ref=e616]: "data = line.lstrip(\"data: \")"
+                        - generic [ref=e617]: "if data == \"[DONE]\":"
+                        - generic [ref=e618]: break
+                        - generic [ref=e619]: "else:"
+                        - generic [ref=e620]: data = data + "\n" + line
+                        - generic [ref=e621]: "# 在组装完所有 messages 后，我们分别打印其内容"
+                        - generic [ref=e622]: "for index, message in enumerate(messages):"
+                        - generic [ref=e623]: print("index:", index)
+                        - generic [ref=e624]: print("message:", json.dumps(message, ensure_ascii=False))
+                - generic [ref=e625]:
+                  - text: 当
+                  - code [ref=e626]: n>1
+                  - text: 时，处理流式输出的要点在于，你需要先根据数据块的
+                  - code [ref=e627]: index
+                  - text: 值来判断当前数据块的内容归属于第几个回复消息，再进行后续的逻辑处理。
+              - generic [ref=e629]:
+                - paragraph [ref=e630]: 此页面对您有帮助吗？
+                - generic [ref=e632]:
+                  - button "是" [ref=e633] [cursor=pointer]:
+                    - img [ref=e634]
+                    - generic [ref=e636]: 是
+                  - button "否" [ref=e637] [cursor=pointer]:
+                    - img [ref=e638]
+                    - generic [ref=e640]: 否
+              - link "JSON Mode" [ref=e642] [cursor=pointer]:
+                - /url: /docs/guide/use-json-mode-feature-of-kimi-api
+                - generic [ref=e643]: JSON Mode
+                - img [ref=e644]
+              - link "github" [ref=e648] [cursor=pointer]:
+                - /url: https://github.com/MoonshotAI
+                - generic [ref=e649]: github
+                - img [ref=e650]
+  - alert [ref=e651]

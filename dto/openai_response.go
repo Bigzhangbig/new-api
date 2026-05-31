@@ -89,6 +89,7 @@ type ChatCompletionsStreamResponseChoiceDelta struct {
 	Content          *string            `json:"content,omitempty"`
 	ReasoningContent *string            `json:"reasoning_content,omitempty"`
 	Reasoning        *string            `json:"reasoning,omitempty"`
+	ReasoningDetails json.RawMessage    `json:"reasoning_details,omitempty"`
 	Role             string             `json:"role,omitempty"`
 	ToolCalls        []ToolCallResponse `json:"tool_calls,omitempty"`
 }
@@ -105,13 +106,20 @@ func (c *ChatCompletionsStreamResponseChoiceDelta) GetContentString() string {
 }
 
 func (c *ChatCompletionsStreamResponseChoiceDelta) GetReasoningContent() string {
-	if c.ReasoningContent == nil && c.Reasoning == nil {
-		return ""
-	}
 	if c.ReasoningContent != nil {
 		return *c.ReasoningContent
 	}
-	return *c.Reasoning
+	if c.Reasoning != nil {
+		return *c.Reasoning
+	}
+	// Try extracting from reasoning_details (MiniMax format).
+	if c.ReasoningDetails != nil {
+		if text := ExtractReasoningFromDetails(c.ReasoningDetails); text != "" {
+			c.ReasoningContent = &text
+			return text
+		}
+	}
+	return ""
 }
 
 func (c *ChatCompletionsStreamResponseChoiceDelta) SetReasoningContent(s string) {
@@ -338,16 +346,20 @@ type IncompleteDetails struct {
 }
 
 type ResponsesOutput struct {
-	Type      string                   `json:"type"`
-	ID        string                   `json:"id"`
-	Status    string                   `json:"status"`
-	Role      string                   `json:"role"`
-	Content   []ResponsesOutputContent `json:"content"`
-	Quality   string                   `json:"quality"`
-	Size      string                   `json:"size"`
-	CallId    string                   `json:"call_id,omitempty"`
-	Name      string                   `json:"name,omitempty"`
-	Arguments json.RawMessage          `json:"arguments,omitempty"`
+	Type             string                       `json:"type"`
+	ID               string                       `json:"id"`
+	Status           string                       `json:"status"`
+	Role             string                       `json:"role"`
+	Content          []ResponsesOutputContent     `json:"content"`
+	Summary          []ResponsesReasoningSummaryPart `json:"summary,omitempty"`
+	ReasoningDetails json.RawMessage              `json:"reasoning_details,omitempty"`
+	Quality          string                       `json:"quality"`
+	Size             string                       `json:"size"`
+	CallId           string                       `json:"call_id,omitempty"`
+	Name             string                       `json:"name,omitempty"`
+	Arguments        json.RawMessage              `json:"arguments,omitempty"`
+	// Input is used by custom_tool_call items (freeform text input).
+	Input            string                       `json:"input,omitempty"`
 }
 
 // ArgumentsString returns function call arguments in the string form expected by Chat Completions.

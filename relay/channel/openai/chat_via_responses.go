@@ -391,39 +391,50 @@ func OaiResponsesToChatStreamHandler(c *gin.Context, info *relaycommon.RelayInfo
 			if streamResp.Item == nil {
 				break
 			}
-			if streamResp.Item.Type != "function_call" {
-				break
-			}
-
-			itemID := strings.TrimSpace(streamResp.Item.ID)
-			callID := strings.TrimSpace(streamResp.Item.CallId)
-			if callID == "" {
-				callID = itemID
-			}
-			if itemID != "" && callID != "" {
-				toolCallCanonicalIDByItemID[itemID] = callID
-			}
-			name := strings.TrimSpace(streamResp.Item.Name)
-			if name != "" {
-				toolCallNameByID[callID] = name
-			}
-
-			newArgs := streamResp.Item.ArgumentsString()
-			prevArgs := toolCallArgsByID[callID]
-			argsDelta := ""
-			if newArgs != "" {
-				if strings.HasPrefix(newArgs, prevArgs) {
-					argsDelta = newArgs[len(prevArgs):]
-				} else {
-					argsDelta = newArgs
+			// Handle function_call items
+			if streamResp.Item.Type == "function_call" {
+				itemID := strings.TrimSpace(streamResp.Item.ID)
+				callID := strings.TrimSpace(streamResp.Item.CallId)
+				if callID == "" {
+					callID = itemID
 				}
-				toolCallArgsByID[callID] = newArgs
-			}
+				if itemID != "" && callID != "" {
+					toolCallCanonicalIDByItemID[itemID] = callID
+				}
+				name := strings.TrimSpace(streamResp.Item.Name)
+				if name != "" {
+					toolCallNameByID[callID] = name
+				}
 
-			if !sendToolCallDelta(callID, name, argsDelta) {
-				sr.Stop(streamErr)
-				return
+				newArgs := streamResp.Item.ArgumentsString()
+				prevArgs := toolCallArgsByID[callID]
+				argsDelta := ""
+				if newArgs != "" {
+					if strings.HasPrefix(newArgs, prevArgs) {
+						argsDelta = newArgs[len(prevArgs):]
+					} else {
+						argsDelta = newArgs
+					}
+					toolCallArgsByID[callID] = newArgs
+				}
+
+				if !sendToolCallDelta(callID, name, argsDelta) {
+					sr.Stop(streamErr)
+					return
+				}
+
+				// Cache the completed function_call for cross-request resolution.
+				if streamResp.Type == "response.output_item.done" && callID != "" {
+					relaycommon.GetFunctionCallCache().Store(responseId, []relaycommon.CachedFunctionCall{{
+						CallID:     callID,
+						Name:       toolCallNameByID[callID],
+						Arguments:  toolCallArgsByID[callID],
+						ResponseID: responseId,
+					}})
+				}
 			}
+			// function_call_output items are informational - they contain the tool result
+			// which will be sent back to the model in the next turn by the client
 
 		case "response.function_call_arguments.delta":
 			itemID := strings.TrimSpace(streamResp.ItemID)

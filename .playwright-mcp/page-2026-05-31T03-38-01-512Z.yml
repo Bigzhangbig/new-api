@@ -1,0 +1,726 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - link "跳转到主要内容" [ref=e3] [cursor=pointer]:
+      - /url: "#content-area"
+    - generic [ref=e5]:
+      - banner [ref=e6]:
+        - paragraph [ref=e10]: 🎉 Kimi K2.6 模型已正式发布，长程代码编写能力更强更稳。
+        - generic [ref=e13]:
+          - generic [ref=e16]:
+            - generic [ref=e17]:
+              - link "Kimi API 开放平台 home page light logo":
+                - /url: https://platform.kimi.com
+                - generic [ref=e18] [cursor=pointer]: Kimi API 开放平台 home page
+                - img "light logo"
+            - button "打开搜索" [ref=e20] [cursor=pointer]:
+              - generic [ref=e21]:
+                - img [ref=e22]
+                - generic [ref=e25]: 搜索...
+              - generic [ref=e26]: ⌘K
+            - generic [ref=e27]:
+              - navigation "Main" [ref=e28]:
+                - list [ref=e29]:
+                  - listitem [ref=e30]:
+                    - link "联系销售" [ref=e31] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/contact-sales
+                  - listitem [ref=e32]:
+                    - link "博客" [ref=e33] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/blog
+                  - listitem [ref=e34]:
+                    - link "开发工作台" [ref=e35] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/playground
+                  - listitem [ref=e36]:
+                    - link "用户中心" [ref=e37] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/console/account
+              - button "切换深色模式" [ref=e39] [cursor=pointer]:
+                - img [ref=e40]
+          - generic [ref=e48]:
+            - link "快速开始" [ref=e49] [cursor=pointer]:
+              - /url: /docs/overview
+              - text: 快速开始
+            - link "入门指南" [ref=e51] [cursor=pointer]:
+              - /url: /docs/guide/utilize-the-streaming-output-feature-of-kimi-api
+              - text: 入门指南
+            - link "API 接口说明" [ref=e53] [cursor=pointer]:
+              - /url: /docs/api/overview
+              - text: API 接口说明
+            - link "产品定价" [ref=e55] [cursor=pointer]:
+              - /url: /docs/pricing/chat
+              - text: 产品定价
+            - link "资源" [ref=e57] [cursor=pointer]:
+              - /url: /docs/guide/prompt-best-practice
+              - text: 资源
+      - generic [ref=e59]:
+        - navigation "Pages" [ref=e60]:
+          - generic [ref=e63]:
+            - generic [ref=e64]:
+              - heading "概述" [level=3] [ref=e66]
+              - list [ref=e67]:
+                - listitem [ref=e68]:
+                  - link "欢迎" [ref=e69] [cursor=pointer]:
+                    - /url: /docs/overview
+                    - generic [ref=e72]: 欢迎
+                - listitem [ref=e73]:
+                  - link "使用手册" [ref=e74] [cursor=pointer]:
+                    - /url: /docs/introduction
+                    - generic [ref=e77]: 使用手册
+                - listitem [ref=e78]:
+                  - link "模型列表" [ref=e79] [cursor=pointer]:
+                    - /url: /docs/models
+                    - generic [ref=e82]: 模型列表
+            - generic [ref=e83]:
+              - heading "快速上手" [level=3] [ref=e85]
+              - list [ref=e86]:
+                - listitem [ref=e87]:
+                  - link "开始使用 Kimi API" [ref=e88] [cursor=pointer]:
+                    - /url: /docs/guide/start-using-kimi-api
+                    - generic [ref=e91]: 开始使用 Kimi API
+                - listitem [ref=e92]:
+                  - link "Kimi K2.6 多模态模型" [ref=e93] [cursor=pointer]:
+                    - /url: /docs/guide/kimi-k2-6-quickstart
+                    - generic [ref=e96]: Kimi K2.6 多模态模型
+            - generic [ref=e97]:
+              - heading "下一步" [level=3] [ref=e99]
+              - list [ref=e100]:
+                - listitem [ref=e101]:
+                  - link "使用思考模型" [ref=e102] [cursor=pointer]:
+                    - /url: /docs/guide/use-kimi-k2-thinking-model
+                    - generic [ref=e105]: 使用思考模型
+                - listitem [ref=e106]:
+                  - link "多轮对话指南" [ref=e107] [cursor=pointer]:
+                    - /url: /docs/guide/engage-in-multi-turn-conversations-using-kimi-api
+                    - generic [ref=e110]: 多轮对话指南
+                - listitem [ref=e111]:
+                  - link "视觉模型" [ref=e112] [cursor=pointer]:
+                    - /url: /docs/guide/use-kimi-vision-model
+                    - generic [ref=e115]: 视觉模型
+        - main [ref=e116]:
+          - generic [ref=e117]:
+            - navigation "在此页面" [ref=e121]:
+              - heading "在此页面" [level=2] [ref=e122]:
+                - button "在此页面" [ref=e123] [cursor=pointer]:
+                  - img [ref=e124]
+                  - generic [ref=e125]: 在此页面
+              - list [ref=e127]:
+                - listitem [ref=e128]:
+                  - link "基本示例" [ref=e129] [cursor=pointer]:
+                    - /url: "#%E5%9F%BA%E6%9C%AC%E7%A4%BA%E4%BE%8B"
+                  - list [ref=e130]:
+                    - listitem [ref=e131]:
+                      - link "使用 Kimi K2.6 模型" [ref=e132] [cursor=pointer]:
+                        - /url: "#%E4%BD%BF%E7%94%A8-kimi-k2-6-%E6%A8%A1%E5%9E%8B"
+                    - listitem [ref=e133]:
+                      - link "使用 Kimi K2.6 模型启用思考能力" [ref=e134] [cursor=pointer]:
+                        - /url: "#%E4%BD%BF%E7%94%A8-kimi-k2-6-%E6%A8%A1%E5%9E%8B%E5%90%AF%E7%94%A8%E6%80%9D%E8%80%83%E8%83%BD%E5%8A%9B"
+                    - listitem [ref=e135]:
+                      - link "使用 Kimi K2.6 模型并禁用思考能力" [ref=e136] [cursor=pointer]:
+                        - /url: "#%E4%BD%BF%E7%94%A8-kimi-k2-6-%E6%A8%A1%E5%9E%8B%E5%B9%B6%E7%A6%81%E7%94%A8%E6%80%9D%E8%80%83%E8%83%BD%E5%8A%9B"
+                - listitem [ref=e137]:
+                  - link "输出思考内容" [ref=e138] [cursor=pointer]:
+                    - /url: "#%E8%BE%93%E5%87%BA%E6%80%9D%E8%80%83%E5%86%85%E5%AE%B9"
+                - listitem [ref=e139]:
+                  - link "多步工具调用" [ref=e140] [cursor=pointer]:
+                    - /url: "#%E5%A4%9A%E6%AD%A5%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8"
+                  - list [ref=e141]:
+                    - listitem [ref=e142]:
+                      - link "使用须知" [ref=e143] [cursor=pointer]:
+                        - /url: "#%E4%BD%BF%E7%94%A8%E9%A1%BB%E7%9F%A5"
+                    - listitem [ref=e144]:
+                      - link "完整示例" [ref=e145] [cursor=pointer]:
+                        - /url: "#%E5%AE%8C%E6%95%B4%E7%A4%BA%E4%BE%8B"
+                - listitem [ref=e146]:
+                  - link "Preserved Thinking" [ref=e147] [cursor=pointer]:
+                    - /url: "#preserved-thinking"
+                  - list [ref=e148]:
+                    - listitem [ref=e149]:
+                      - link "什么是 Preserved Thinking" [ref=e150] [cursor=pointer]:
+                        - /url: "#%E4%BB%80%E4%B9%88%E6%98%AF-preserved-thinking"
+                    - listitem [ref=e151]:
+                      - link "使用方式" [ref=e152] [cursor=pointer]:
+                        - /url: "#%E4%BD%BF%E7%94%A8%E6%96%B9%E5%BC%8F"
+                - listitem [ref=e153]:
+                  - link "常见问题" [ref=e154] [cursor=pointer]:
+                    - /url: "#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"
+                  - list [ref=e155]:
+                    - listitem [ref=e156]:
+                      - 'link "Q1: 为什么需要保留 reasoning_content？" [ref=e157] [cursor=pointer]':
+                        - /url: "#q1-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E4%BF%9D%E7%95%99-reasoning_content%EF%BC%9F"
+                    - listitem [ref=e158]:
+                      - 'link "Q2: reasoning_content 会消耗额外的 token 吗？" [ref=e159] [cursor=pointer]':
+                        - /url: "#q2-reasoning_content-%E4%BC%9A%E6%B6%88%E8%80%97%E9%A2%9D%E5%A4%96%E7%9A%84-token-%E5%90%97%EF%BC%9F"
+            - generic [ref=e160]:
+              - generic [ref=e162]:
+                - link "下一步" [ref=e165] [cursor=pointer]:
+                  - /url: /docs/guide/use-kimi-k2-thinking-model
+                - generic [ref=e166]:
+                  - heading "使用思考模型" [level=1] [ref=e167]
+                  - generic [ref=e168]:
+                    - button "复制页面" [ref=e169] [cursor=pointer]:
+                      - generic [ref=e170]:
+                        - img [ref=e171]
+                        - generic [ref=e174]: 复制页面
+                    - button "更多操作" [ref=e175] [cursor=pointer]:
+                      - img [ref=e176]
+              - generic [ref=e178]:
+                - blockquote [ref=e179]:
+                  - heading "Documentation Index" [level=2] [ref=e180]
+                  - paragraph [ref=e181]:
+                    - text: "Fetch the complete documentation index at:"
+                    - link "https://platform.kimi.com/docs/llms.txt" [ref=e182] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/docs/llms.txt
+                  - paragraph [ref=e183]: Use this file to discover all available pages before exploring further.
+                - blockquote [ref=e184]:
+                  - generic [ref=e185]:
+                    - strong [ref=e186]:
+                      - text: 推荐使用
+                      - code [ref=e187]: kimi-k2.6
+                      - text: 或
+                      - code [ref=e188]: kimi-k2.5
+                      - text: 的思考能力
+                    - text: ：默认启用，可通过
+                    - code [ref=e189]: "\"thinking\": {\"type\": \"disabled\"}"
+                    - text: 禁用思考能力。
+                - generic [ref=e190]:
+                  - text: 如果您使用 kimi api 进行基准测试，请参考这篇
+                  - link "基准测试最佳实践" [ref=e191] [cursor=pointer]:
+                    - /url: /docs/guide/benchmark-best-practice
+                - heading "导航到标题 基本示例" [level=2] [ref=e192]:
+                  - link "导航到标题" [ref=e193] [cursor=pointer]:
+                    - /url: "#基本示例"
+                    - img [ref=e195]
+                  - generic [ref=e197] [cursor=pointer]: 基本示例
+                - heading "导航到标题 使用 Kimi K2.6 模型" [level=3] [ref=e198]:
+                  - link "导航到标题" [ref=e199] [cursor=pointer]:
+                    - /url: "#使用-kimi-k2-6-模型"
+                    - img [ref=e201]
+                  - generic [ref=e203] [cursor=pointer]: 使用 Kimi K2.6 模型
+                - generic [ref=e204]:
+                  - text: 你可以通过
+                  - code [ref=e205]: kimi-k2.6
+                  - text: 使用思考能力：
+                - generic [ref=e206]:
+                  - tablist [ref=e207]:
+                    - tab "curl" [selected] [ref=e208] [cursor=pointer]:
+                      - generic [ref=e209]: curl
+                    - tab "python" [ref=e210] [cursor=pointer]:
+                      - generic [ref=e211]: python
+                  - 'tabpanel "curl python 报告错误代码 复制代码块内容 $ curl https://api.moonshot.cn/v1/chat/completions \\ -H \"Content-Type: application/json\" \\ -H \"Authorization: Bearer $MOONSHOT_API_KEY\" \\ -d ''{ \"model\": \"kimi-k2.6\", \"messages\": [ { \"role\": \"system\", \"content\": \"你是 Kimi。\" }, { \"role\": \"user\", \"content\": \"请解释 1+1=2。\" } ], \"temperature\": 1.0 }''" [ref=e213]':
+                    - generic [ref=e214]:
+                      - generic [ref=e215]:
+                        - button "报告错误代码" [ref=e217] [cursor=pointer]:
+                          - img [ref=e218]
+                        - button "复制代码块内容" [ref=e221] [cursor=pointer]:
+                          - img [ref=e222]
+                      - code [ref=e228]:
+                        - generic [ref=e229]: $ curl https://api.moonshot.cn/v1/chat/completions \
+                        - generic [ref=e230]: "-H \"Content-Type: application/json\" \\"
+                        - generic [ref=e231]: "-H \"Authorization: Bearer $MOONSHOT_API_KEY\" \\"
+                        - generic [ref=e232]: "-d '{"
+                        - generic [ref=e233]: "\"model\": \"kimi-k2.6\","
+                        - generic [ref=e234]: "\"messages\": ["
+                        - generic [ref=e235]: "{"
+                        - generic [ref=e236]: "\"role\": \"system\","
+                        - generic [ref=e237]: "\"content\": \"你是 Kimi。\""
+                        - generic [ref=e238]: "},"
+                        - generic [ref=e239]: "{"
+                        - generic [ref=e240]: "\"role\": \"user\","
+                        - generic [ref=e241]: "\"content\": \"请解释 1+1=2。\""
+                        - generic [ref=e242]: "}"
+                        - generic [ref=e243]: "],"
+                        - generic [ref=e244]: "\"temperature\": 1.0"
+                        - generic [ref=e245]: "}'"
+                - heading "导航到标题 使用 Kimi K2.6 模型启用思考能力" [level=3] [ref=e246]:
+                  - link "导航到标题" [ref=e247] [cursor=pointer]:
+                    - /url: "#使用-kimi-k2-6-模型启用思考能力"
+                    - img [ref=e249]
+                  - generic [ref=e251] [cursor=pointer]: 使用 Kimi K2.6 模型启用思考能力
+                - generic [ref=e252]:
+                  - text: 对于
+                  - code [ref=e253]: kimi-k2.6
+                  - text: ","
+                  - code [ref=e254]: kimi-k2.5
+                  - text: 模型，默认启用思考能力，无需在调用时手动指定：
+                - generic [ref=e255]:
+                  - tablist [ref=e256]:
+                    - tab "curl" [selected] [ref=e257] [cursor=pointer]:
+                      - generic [ref=e258]: curl
+                    - tab "python" [ref=e259] [cursor=pointer]:
+                      - generic [ref=e260]: python
+                  - 'tabpanel "curl python 报告错误代码 复制代码块内容 $ curl https://api.moonshot.cn/v1/chat/completions \\ -H \"Content-Type: application/json\" \\ -H \"Authorization: Bearer $MOONSHOT_API_KEY\" \\ -d ''{ \"model\": \"kimi-k2.6\", \"messages\": [ { \"role\": \"system\", \"content\": \"你是 Kimi。\" }, { \"role\": \"user\", \"content\": \"请解释 1+1=2。\" } ] }''" [ref=e262]':
+                    - generic [ref=e263]:
+                      - generic [ref=e264]:
+                        - button "报告错误代码" [ref=e266] [cursor=pointer]:
+                          - img [ref=e267]
+                        - button "复制代码块内容" [ref=e270] [cursor=pointer]:
+                          - img [ref=e271]
+                      - code [ref=e277]:
+                        - generic [ref=e278]: $ curl https://api.moonshot.cn/v1/chat/completions \
+                        - generic [ref=e279]: "-H \"Content-Type: application/json\" \\"
+                        - generic [ref=e280]: "-H \"Authorization: Bearer $MOONSHOT_API_KEY\" \\"
+                        - generic [ref=e281]: "-d '{"
+                        - generic [ref=e282]: "\"model\": \"kimi-k2.6\","
+                        - generic [ref=e283]: "\"messages\": ["
+                        - generic [ref=e284]: "{"
+                        - generic [ref=e285]: "\"role\": \"system\","
+                        - generic [ref=e286]: "\"content\": \"你是 Kimi。\""
+                        - generic [ref=e287]: "},"
+                        - generic [ref=e288]: "{"
+                        - generic [ref=e289]: "\"role\": \"user\","
+                        - generic [ref=e290]: "\"content\": \"请解释 1+1=2。\""
+                        - generic [ref=e291]: "}"
+                        - generic [ref=e292]: "]"
+                        - generic [ref=e293]: "}'"
+                - heading "导航到标题 使用 Kimi K2.6 模型并禁用思考能力" [level=3] [ref=e294]:
+                  - link "导航到标题" [ref=e295] [cursor=pointer]:
+                    - /url: "#使用-kimi-k2-6-模型并禁用思考能力"
+                    - img [ref=e297]
+                  - generic [ref=e299] [cursor=pointer]: 使用 Kimi K2.6 模型并禁用思考能力
+                - generic [ref=e300]:
+                  - text: 请参阅
+                  - link "k2.6 禁用思考能力示例" [ref=e301] [cursor=pointer]:
+                    - /url: /docs/guide/kimi-k2-6-quickstart#k26-%E7%A6%81%E7%94%A8%E6%80%9D%E8%80%83%E8%83%BD%E5%8A%9B%E7%A4%BA%E4%BE%8B
+                - heading "导航到标题 输出思考内容" [level=2] [ref=e302]:
+                  - link "导航到标题" [ref=e303] [cursor=pointer]:
+                    - /url: "#输出思考内容"
+                    - img [ref=e305]
+                  - generic [ref=e307] [cursor=pointer]: 输出思考内容
+                - generic [ref=e308]:
+                  - text: 注意到，在使用
+                  - code [ref=e309]: kimi-k2.6
+                  - text: 或
+                  - code [ref=e310]: kimi-k2.5
+                  - text: （启用思考能力时）模型时，我们的 API 响应中使用了
+                  - code [ref=e311]: reasoning_content
+                  - text: 字段作为模型思考内容的载体，对于
+                  - code [ref=e312]: reasoning_content
+                  - text: 字段：
+                - list [ref=e313]:
+                  - listitem [ref=e314]:
+                    - text: openai SDK 中的
+                    - code [ref=e315]: ChoiceDelta
+                    - text: 和
+                    - code [ref=e316]: ChatCompletionMessage
+                    - text: 类型并不提供
+                    - code [ref=e317]: reasoning_content
+                    - text: 字段，因此无法直接通过
+                    - code [ref=e318]: .reasoning_content
+                    - text: 的方式访问该字段，仅支持通过
+                    - code [ref=e319]: hasattr(obj, "reasoning_content")
+                    - text: 来判断是否存在字段，如果存在，则使用
+                    - code [ref=e320]: getattr(obj, "reasoning_content")
+                    - text: 获取字段值
+                  - listitem [ref=e321]:
+                    - text: 如果你使用其他框架或自行通过 HTTP 接口对接，可以直接获取与
+                    - code [ref=e322]: content
+                    - text: 字段同级的
+                    - code [ref=e323]: reasoning_content
+                    - text: 字段
+                  - listitem [ref=e324]:
+                    - text: 在流式输出（
+                    - code [ref=e325]: stream=True
+                    - text: ）的场合，
+                    - code [ref=e326]: reasoning_content
+                    - text: 字段一定会先于
+                    - code [ref=e327]: content
+                    - text: 字段出现，你可以在业务代码中通过判断是否出现
+                    - code [ref=e328]: content
+                    - text: 字段来识别思考内容（或称推理过程）是否结束
+                  - listitem [ref=e329]:
+                    - code [ref=e330]: reasoning_content
+                    - text: 中包含的 Tokens 也受
+                    - code [ref=e331]: max_tokens
+                    - text: 参数控制，
+                    - code [ref=e332]: reasoning_content
+                    - text: 的 Tokens 数加上
+                    - code [ref=e333]: content
+                    - text: 的 Tokens 数应小于等于
+                    - code [ref=e334]: max_tokens
+                - heading "导航到标题 多步工具调用" [level=2] [ref=e335]:
+                  - link "导航到标题" [ref=e336] [cursor=pointer]:
+                    - /url: "#多步工具调用"
+                    - img [ref=e338]
+                  - generic [ref=e340] [cursor=pointer]: 多步工具调用
+                - generic [ref=e341]:
+                  - code [ref=e342]: kimi-k2.6
+                  - text: 和
+                  - code [ref=e343]: kimi-k2.5
+                  - text: （启用思考能力时）都支持通过深度地推理进行多步工具调用，进而完成非常复杂的任务。
+                - heading "导航到标题 使用须知" [level=3] [ref=e344]:
+                  - link "导航到标题" [ref=e345] [cursor=pointer]:
+                    - /url: "#使用须知"
+                    - img [ref=e347]
+                  - generic [ref=e349] [cursor=pointer]: 使用须知
+                - generic [ref=e350]:
+                  - text: 为确保最佳效果，
+                  - strong [ref=e351]:
+                    - text: 使用
+                    - code [ref=e352]: kimi-k2.6
+                    - text: 或
+                    - code [ref=e353]: kimi-k2.5
+                    - text: （通过
+                    - code [ref=e354]: thinking
+                    - text: 参数启用思考能力）时，请务必按以下方式配置调用：
+                - list [ref=e355]:
+                  - listitem [ref=e356]: 输入应当包括上下文中所有的思考内容(reasoning_content字段)，模型会根据实际情况选择把必要的思考内容送到模型进行推理。
+                  - listitem [ref=e357]:
+                    - text: 设置
+                    - code [ref=e358]: max_tokens>=16000
+                    - text: 以避免无法输出完整的
+                    - code [ref=e359]: reasoning_content
+                    - text: 和
+                    - code [ref=e360]: content
+                    - text: 。
+                  - listitem [ref=e361]:
+                    - strong [ref=e362]:
+                      - text: 设置
+                      - code [ref=e363]: temperature=1.0
+                      - text: ，以获得最佳性能。
+                    - text: 其中
+                    - code [ref=e364]: kimi-k2.6
+                    - text: ","
+                    - code [ref=e365]: kimi-k2.5
+                    - text: 模型固定使用
+                    - code [ref=e366]: temperature=1.0
+                    - text: 。
+                  - listitem [ref=e367]:
+                    - text: 使用流式输出（
+                    - code [ref=e368]: stream=True
+                    - text: ）：思考模型的输出内容包含了
+                    - code [ref=e369]: reasoning_content
+                    - text: ，相比普通模型其输出内容更多，启用流式输出能获得更好的用户体验，同时一定程度避免网络超时问题。
+                - heading "导航到标题 完整示例" [level=3] [ref=e370]:
+                  - link "导航到标题" [ref=e371] [cursor=pointer]:
+                    - /url: "#完整示例"
+                    - img [ref=e373]
+                  - generic [ref=e375] [cursor=pointer]: 完整示例
+                - generic [ref=e376]:
+                  - text: 下面的示例展示了一个”今日新闻报告生成”的场景，模型会依次调用
+                  - code [ref=e377]: date
+                  - text: （获取日期）和
+                  - code [ref=e378]: web_search
+                  - text: （搜索今日新闻）等官方工具，并在这个过程中展现深度思考过程。
+                - generic [ref=e379]:
+                  - generic [ref=e380]:
+                    - button "报告错误代码" [ref=e382] [cursor=pointer]:
+                      - img [ref=e383]
+                    - button "复制代码块内容" [ref=e386] [cursor=pointer]:
+                      - img [ref=e387]
+                  - code [ref=e393]:
+                    - generic [ref=e394]: import os
+                    - generic [ref=e395]: import json
+                    - generic [ref=e396]: import httpx
+                    - generic [ref=e397]: import openai
+                    - generic [ref=e398]: "class FormulaChatClient:"
+                    - generic [ref=e399]: "def __init__(self, base_url: str, api_key: str):"
+                    - generic [ref=e400]: "\"\"\"初始化 Formula 客户端\"\"\""
+                    - generic [ref=e401]: self.base_url = base_url
+                    - generic [ref=e402]: self.api_key = api_key
+                    - generic [ref=e403]: self.openai = openai.Client(
+                    - generic [ref=e404]: base_url=base_url,
+                    - generic [ref=e405]: api_key=api_key,
+                    - generic [ref=e406]: )
+                    - generic [ref=e407]: self.httpx = httpx.Client(
+                    - generic [ref=e408]: base_url=base_url,
+                    - generic [ref=e409]: "headers={\"Authorization\": f\"Bearer {api_key}\"},"
+                    - generic [ref=e410]: timeout=30.0,
+                    - generic [ref=e411]: )
+                    - generic [ref=e412]: "# 使用 kimi-k2.6 模型，thinking 将默认启用"
+                    - generic [ref=e413]: self.model = "kimi-k2.6"
+                    - generic [ref=e414]: "def get_tools(self, formula_uri: str):"
+                    - generic [ref=e415]: "\"\"\"从 Formula API 获取工具定义\"\"\""
+                    - generic [ref=e416]: "response = self.httpx.get(f\"/formulas/{formula_uri}/tools\")"
+                    - generic [ref=e417]: "response.raise_for_status() # 检查 HTTP 状态码"
+                    - generic [ref=e418]: "try:"
+                    - generic [ref=e419]: return response.json().get("tools", [])
+                    - generic [ref=e420]: "except json.JSONDecodeError as e:"
+                    - generic [ref=e421]: "print(f\"错误: 无法解析响应为 JSON (状态码: {response.status_code})\")"
+                    - generic [ref=e422]: "print(f\"响应内容: {response.text[:500]}\")"
+                    - generic [ref=e423]: raise
+                    - generic [ref=e424]: "def call_tool(self, formula_uri: str, function: str, args: dict):"
+                    - generic [ref=e425]: "\"\"\"调用官方工具\"\"\""
+                    - generic [ref=e426]: response = self.httpx.post(
+                    - generic [ref=e427]: "f\"/formulas/{formula_uri}/fibers\","
+                    - generic [ref=e428]: "json={\"name\": function, \"arguments\": json.dumps(args)},"
+                    - generic [ref=e429]: )
+                    - generic [ref=e430]: "response.raise_for_status() # 检查 HTTP 状态码"
+                    - generic [ref=e431]: fiber = response.json()
+                    - generic [ref=e432]: "if fiber.get(\"status\", \"\") == \"succeeded\":"
+                    - generic [ref=e433]: return fiber["context"].get("output") or fiber["context"].get("encrypted_output")
+                    - generic [ref=e434]: "if \"error\" in fiber:"
+                    - generic [ref=e435]: "return f\"Error: {fiber['error']}\""
+                    - generic [ref=e436]: "if \"error\" in fiber.get(\"context\", {}):"
+                    - generic [ref=e437]: "return f\"Error: {fiber['context']['error']}\""
+                    - generic [ref=e438]: "return \"Error: Unknown error\""
+                    - generic [ref=e439]: "def close(self):"
+                    - generic [ref=e440]: "\"\"\"关闭客户端连接\"\"\""
+                    - generic [ref=e441]: self.httpx.close()
+                    - generic [ref=e442]: "# 初始化客户端"
+                    - generic [ref=e443]: base_url = os.getenv("MOONSHOT_BASE_URL", "https://api.moonshot.cn/v1")
+                    - generic [ref=e444]: api_key = os.getenv("MOONSHOT_API_KEY")
+                    - generic [ref=e445]: "if not api_key:"
+                    - generic [ref=e446]: raise ValueError("MOONSHOT_API_KEY 环境变量未设置，请先设置 API 密钥")
+                    - generic [ref=e447]: "print(f\"Base URL: {base_url}\")"
+                    - generic [ref=e448]: "print(f\"API Key: {api_key[:10]}...{api_key[-10:] if len(api_key) > 20 else api_key}\\n\")"
+                    - generic [ref=e449]: client = FormulaChatClient(base_url, api_key)
+                    - generic [ref=e450]: "# 定义要使用的官方工具 Formula URI"
+                    - generic [ref=e451]: formula_uris = [
+                    - generic [ref=e452]: "\"moonshot/date:latest\","
+                    - generic [ref=e453]: "\"moonshot/web-search:latest\""
+                    - generic [ref=e454]: "]"
+                    - generic [ref=e455]: "# 加载所有工具定义并建立映射"
+                    - generic [ref=e456]: print("正在加载官方工具...")
+                    - generic [ref=e457]: all_tools = []
+                    - generic [ref=e458]: "tool_to_uri = {} # function.name -> formula_uri 的映射"
+                    - generic [ref=e459]: "for uri in formula_uris:"
+                    - generic [ref=e460]: "try:"
+                    - generic [ref=e461]: tools = client.get_tools(uri)
+                    - generic [ref=e462]: "for tool in tools:"
+                    - generic [ref=e463]: func = tool.get("function")
+                    - generic [ref=e464]: "if func:"
+                    - generic [ref=e465]: func_name = func.get("name")
+                    - generic [ref=e466]: "if func_name:"
+                    - generic [ref=e467]: tool_to_uri[func_name] = uri
+                    - generic [ref=e468]: all_tools.append(tool)
+                    - generic [ref=e469]: "print(f\" 已加载工具: {func_name} from {uri}\")"
+                    - generic [ref=e470]: "except Exception as e:"
+                    - generic [ref=e471]: "print(f\" 警告: 加载工具 {uri} 失败: {e}\")"
+                    - generic [ref=e472]: continue
+                    - generic [ref=e473]: "print(f\"总共加载 {len(all_tools)} 个工具\\n\")"
+                    - generic [ref=e474]: "if not all_tools:"
+                    - generic [ref=e475]: raise ValueError("未能加载任何工具，请检查 API 密钥和网络连接")
+                    - generic [ref=e476]: "# 初始化消息列表"
+                    - generic [ref=e477]: messages = [
+                    - generic [ref=e478]: "{"
+                    - generic [ref=e479]: "\"role\": \"system\","
+                    - generic [ref=e480]: "\"content\": \"你是 Kimi，一个专业的新闻分析师。你擅长收集、分析和整理信息，生成高质量的新闻报告。\","
+                    - generic [ref=e481]: "},"
+                    - generic [ref=e482]: "]"
+                    - generic [ref=e483]: "# 用户请求生成今日新闻报告"
+                    - generic [ref=e484]: user_request = "请帮我生成一份今日新闻报告，包含重要的科技、经济和社会新闻。"
+                    - generic [ref=e485]: "messages.append({"
+                    - generic [ref=e486]: "\"role\": \"user\","
+                    - generic [ref=e487]: "\"content\": user_request"
+                    - generic [ref=e488]: "})"
+                    - generic [ref=e489]: "print(f\"用户请求: {user_request}\\n\")"
+                    - generic [ref=e490]: "max_iterations = 10 # 防止无限循环"
+                    - generic [ref=e491]: "for iteration in range(max_iterations):"
+                    - generic [ref=e492]: "# 调用模型"
+                    - generic [ref=e493]: "try:"
+                    - generic [ref=e494]: completion = client.openai.chat.completions.create(
+                    - generic [ref=e495]: model=client.model,
+                    - generic [ref=e496]: messages=messages,
+                    - generic [ref=e497]: max_tokens=1024 * 32,
+                    - generic [ref=e498]: tools=all_tools,
+                    - generic [ref=e499]: temperature=1.0,
+                    - generic [ref=e500]: )
+                    - generic [ref=e501]: "except openai.AuthenticationError as e:"
+                    - generic [ref=e502]: "print(f\"认证错误: {e}\")"
+                    - generic [ref=e503]: print("请检查 API key 是否正确，以及 API key 是否有权限访问该端点")
+                    - generic [ref=e504]: raise
+                    - generic [ref=e505]: "except Exception as e:"
+                    - generic [ref=e506]: "print(f\"调用模型时发生错误: {e}\")"
+                    - generic [ref=e507]: raise
+                    - generic [ref=e508]: "# 获取响应"
+                    - generic [ref=e509]: message = completion.choices[0].message
+                    - generic [ref=e510]: "# 打印思考过程"
+                    - generic [ref=e511]: "if hasattr(message, \"reasoning_content\"):"
+                    - generic [ref=e512]: "print(f\"=============第 {iteration + 1} 轮思考开始=============\")"
+                    - generic [ref=e513]: reasoning = getattr(message, "reasoning_content")
+                    - generic [ref=e514]: "if reasoning:"
+                    - generic [ref=e515]: print(reasoning[:500] + "..." if len(reasoning) > 500 else reasoning)
+                    - generic [ref=e516]: "print(f\"=============第 {iteration + 1} 轮思考结束=============\\n\")"
+                    - generic [ref=e517]: "# 添加 assistant 消息到上下文（保留 reasoning_content）"
+                    - generic [ref=e518]: messages.append(message)
+                    - generic [ref=e519]: "# 如果模型没有调用工具，说明对话结束"
+                    - generic [ref=e520]: "if not message.tool_calls:"
+                    - generic [ref=e521]: print("=============最终回答=============")
+                    - generic [ref=e522]: print(message.content)
+                    - generic [ref=e523]: break
+                    - generic [ref=e524]: "# 处理工具调用"
+                    - generic [ref=e525]: "print(f\"模型决定调用 {len(message.tool_calls)} 个工具:\\n\")"
+                    - generic [ref=e526]: "for tool_call in message.tool_calls:"
+                    - generic [ref=e527]: func_name = tool_call.function.name
+                    - generic [ref=e528]: args = json.loads(tool_call.function.arguments)
+                    - generic [ref=e529]: "print(f\"调用工具: {func_name}\")"
+                    - generic [ref=e530]: "print(f\"参数: {json.dumps(args, ensure_ascii=False, indent=2)}\")"
+                    - generic [ref=e531]: "# 获取对应的 formula_uri"
+                    - generic [ref=e532]: formula_uri = tool_to_uri.get(func_name)
+                    - generic [ref=e533]: "if not formula_uri:"
+                    - generic [ref=e534]: "print(f\"错误: 找不到工具 {func_name} 对应的 Formula URI\")"
+                    - generic [ref=e535]: continue
+                    - generic [ref=e536]: "# 调用工具"
+                    - generic [ref=e537]: result = client.call_tool(formula_uri, func_name, args)
+                    - generic [ref=e538]: "# 打印结果（截断过长内容）"
+                    - generic [ref=e539]: "if len(str(result)) > 200:"
+                    - generic [ref=e540]: "print(f\"工具结果: {str(result)[:200]}...\\n\")"
+                    - generic [ref=e541]: "else:"
+                    - generic [ref=e542]: "print(f\"工具结果: {result}\\n\")"
+                    - generic [ref=e543]: "# 添加工具结果到消息列表"
+                    - generic [ref=e544]: "tool_message = {"
+                    - generic [ref=e545]: "\"role\": \"tool\","
+                    - generic [ref=e546]: "\"tool_call_id\": tool_call.id,"
+                    - generic [ref=e547]: "\"name\": func_name,"
+                    - generic [ref=e548]: "\"content\": result"
+                    - generic [ref=e549]: "}"
+                    - generic [ref=e550]: messages.append(tool_message)
+                    - generic [ref=e551]: print("\n对话完成！")
+                    - generic [ref=e552]: "# 清理资源"
+                    - generic [ref=e553]: client.close()
+                - generic [ref=e554]:
+                  - text: 整个过程展现了
+                  - code [ref=e555]: kimi-k2.6
+                  - text: 或
+                  - code [ref=e556]: kimi-k2.5
+                  - text: （启用思考能力时）模型如何通过深度思考来规划和执行复杂的多步骤任务，每个步骤都有完整的推理过程（
+                  - code [ref=e557]: reasoning_content
+                  - text: ），并且思考内容会保留在上下文中以确保工具调用的准确性。
+                - heading "导航到标题 Preserved Thinking" [level=2] [ref=e558]:
+                  - link "导航到标题" [ref=e559] [cursor=pointer]:
+                    - /url: "#preserved-thinking"
+                    - img [ref=e561]
+                  - generic [ref=e563] [cursor=pointer]: Preserved Thinking
+                - heading "导航到标题 什么是 Preserved Thinking" [level=3] [ref=e564]:
+                  - link "导航到标题" [ref=e565] [cursor=pointer]:
+                    - /url: "#什么是-preserved-thinking"
+                    - img [ref=e567]
+                  - generic [ref=e569] [cursor=pointer]: 什么是 Preserved Thinking
+                - generic [ref=e570]:
+                  - text: Preserved Thinking 指在多轮对话中，把历史轮次（previous turns）的
+                  - code [ref=e571]: reasoning_content
+                  - text: 一并透传给模型，让模型在本轮推理时能延续之前的思考脉络。
+                - generic [ref=e572]:
+                  - text: 对于
+                  - code [ref=e573]: kimi-k2.6
+                  - text: 模型，可通过请求体中的
+                  - code [ref=e574]: thinking.keep
+                  - text: 参数控制是否保留历史思考：
+                - table [ref=e577]:
+                  - rowgroup [ref=e578]:
+                    - row "取值 行为" [ref=e579]:
+                      - columnheader "取值" [ref=e580]
+                      - columnheader "行为" [ref=e581]
+                  - rowgroup [ref=e582]:
+                    - row "null / 不传（默认） 忽略历史轮次的 reasoning_content，上下文更短、成本更低。" [ref=e583]:
+                      - cell "null / 不传（默认）" [ref=e584]:
+                        - code [ref=e585]: "null"
+                        - text: / 不传（默认）
+                      - cell "忽略历史轮次的 reasoning_content，上下文更短、成本更低。" [ref=e586]:
+                        - text: 忽略历史轮次的
+                        - code [ref=e587]: reasoning_content
+                        - text: ，上下文更短、成本更低。
+                    - row "\"all\" 完整保留历史轮次的 reasoning_content，启用 Preserved Thinking。" [ref=e588]:
+                      - cell "\"all\"" [ref=e589]:
+                        - code [ref=e590]: "\"all\""
+                      - cell "完整保留历史轮次的 reasoning_content，启用 Preserved Thinking。" [ref=e591]:
+                        - text: 完整保留历史轮次的
+                        - code [ref=e592]: reasoning_content
+                        - text: ，启用 Preserved Thinking。
+                - generic [ref=e593]:
+                  - img "注意" [ref=e595]
+                  - generic [ref=e598]:
+                    - code [ref=e599]: thinking.keep
+                    - text: 只影响历史轮次的
+                    - code [ref=e600]: reasoning_content
+                    - text: ，并
+                    - strong [ref=e601]: 不
+                    - text: 改变模型在当前轮次是否产生/输出思考内容（该行为由
+                    - code [ref=e602]: thinking.type
+                    - text: 控制）。推荐把
+                    - code [ref=e603]: "keep: \"all\""
+                    - text: 与
+                    - code [ref=e604]: "type: \"enabled\""
+                    - text: 搭配使用。
+                - heading "导航到标题 使用方式" [level=3] [ref=e605]:
+                  - link "导航到标题" [ref=e606] [cursor=pointer]:
+                    - /url: "#使用方式"
+                    - img [ref=e608]
+                  - generic [ref=e610] [cursor=pointer]: 使用方式
+                - generic [ref=e611]:
+                  - text: 使用
+                  - code [ref=e612]: "keep: \"all\""
+                  - text: 时，需要把每一轮历史 assistant 消息中的
+                  - code [ref=e613]: reasoning_content
+                  - text: 原样保留在
+                  - code [ref=e614]: messages
+                  - text: 中。最简单的做法是把上一轮 API 返回的 assistant message 直接 append 回
+                  - code [ref=e615]: messages
+                  - text: 。
+                - generic [ref=e616]:
+                  - tablist [ref=e617]:
+                    - tab "curl" [selected] [ref=e618] [cursor=pointer]:
+                      - generic [ref=e619]: curl
+                    - tab "python" [ref=e620] [cursor=pointer]:
+                      - generic [ref=e621]: python
+                  - 'tabpanel "curl python 报告错误代码 复制代码块内容 $ curl https://api.moonshot.cn/v1/chat/completions \\ -H \"Content-Type: application/json\" \\ -H \"Authorization: Bearer $MOONSHOT_API_KEY\" \\ -d ''{ \"model\": \"kimi-k2.6\", \"messages\": [ {\"role\": \"system\", \"content\": \"你是 Kimi。\"}, {\"role\": \"user\", \"content\": \"第一个问题...\"}, { \"role\": \"assistant\", \"reasoning_content\": \"<上一轮 API 返回的 reasoning_content>\", \"content\": \"<上一轮 API 返回的最终回答>\" }, {\"role\": \"user\", \"content\": \"请基于之前的分析继续推导下一步。\"} ], \"thinking\": { \"type\": \"enabled\", \"keep\": \"all\" } }''" [ref=e623]':
+                    - generic [ref=e624]:
+                      - generic [ref=e625]:
+                        - button "报告错误代码" [ref=e627] [cursor=pointer]:
+                          - img [ref=e628]
+                        - button "复制代码块内容" [ref=e631] [cursor=pointer]:
+                          - img [ref=e632]
+                      - code [ref=e638]:
+                        - generic [ref=e639]: $ curl https://api.moonshot.cn/v1/chat/completions \
+                        - generic [ref=e640]: "-H \"Content-Type: application/json\" \\"
+                        - generic [ref=e641]: "-H \"Authorization: Bearer $MOONSHOT_API_KEY\" \\"
+                        - generic [ref=e642]: "-d '{"
+                        - generic [ref=e643]: "\"model\": \"kimi-k2.6\","
+                        - generic [ref=e644]: "\"messages\": ["
+                        - generic [ref=e645]: "{\"role\": \"system\", \"content\": \"你是 Kimi。\"},"
+                        - generic [ref=e646]: "{\"role\": \"user\", \"content\": \"第一个问题...\"},"
+                        - generic [ref=e647]: "{"
+                        - generic [ref=e648]: "\"role\": \"assistant\","
+                        - generic [ref=e649]: "\"reasoning_content\": \"<上一轮 API 返回的 reasoning_content>\","
+                        - generic [ref=e650]: "\"content\": \"<上一轮 API 返回的最终回答>\""
+                        - generic [ref=e651]: "},"
+                        - generic [ref=e652]: "{\"role\": \"user\", \"content\": \"请基于之前的分析继续推导下一步。\"}"
+                        - generic [ref=e653]: "],"
+                        - generic [ref=e654]: "\"thinking\": {"
+                        - generic [ref=e655]: "\"type\": \"enabled\","
+                        - generic [ref=e656]: "\"keep\": \"all\""
+                        - generic [ref=e657]: "}"
+                        - generic [ref=e658]: "}'"
+                - generic [ref=e659]:
+                  - img "警告" [ref=e661]
+                  - generic [ref=e664]:
+                    - code [ref=e665]: reasoning_content
+                    - text: 会计入 token 消耗。开启 Preserved Thinking 后，历史思考内容会持续占用上下文长度并计费，请酌情使用。
+                - heading "导航到标题 常见问题" [level=2] [ref=e666]:
+                  - link "导航到标题" [ref=e667] [cursor=pointer]:
+                    - /url: "#常见问题"
+                    - img [ref=e669]
+                  - generic [ref=e671] [cursor=pointer]: 常见问题
+                - 'heading "导航到标题 Q1: 为什么需要保留 reasoning_content？" [level=3] [ref=e672]':
+                  - link "导航到标题" [ref=e673] [cursor=pointer]:
+                    - /url: "#q1-为什么需要保留-reasoning_content？"
+                    - img [ref=e675]
+                  - generic [ref=e677] [cursor=pointer]: "Q1: 为什么需要保留 reasoning_content？"
+                - generic [ref=e678]: "A: 保留 reasoning_content 可以确保模型在多步推理过程中保持推理的连贯性，特别是在工具调用过程中。服务器会自动处理这些字段，用户无需手动管理。"
+                - 'heading "导航到标题 Q2: reasoning_content 会消耗额外的 token 吗？" [level=3] [ref=e679]':
+                  - link "导航到标题" [ref=e680] [cursor=pointer]:
+                    - /url: "#q2-reasoning_content-会消耗额外的-token-吗？"
+                    - img [ref=e682]
+                  - generic [ref=e684] [cursor=pointer]: "Q2: reasoning_content 会消耗额外的 token 吗？"
+                - generic [ref=e685]: "A: 是的，reasoning_content 会计入输入/输出 token 消耗。具体计费方式请参考 MoonshotAI 的定价文档。"
+              - generic [ref=e687]:
+                - paragraph [ref=e688]: 此页面对您有帮助吗？
+                - generic [ref=e690]:
+                  - button "是" [ref=e691] [cursor=pointer]:
+                    - img [ref=e692]
+                    - generic [ref=e694]: 是
+                  - button "否" [ref=e695] [cursor=pointer]:
+                    - img [ref=e696]
+                    - generic [ref=e698]: 否
+              - generic [ref=e699]:
+                - link "Kimi K2.6 多模态模型" [ref=e700] [cursor=pointer]:
+                  - /url: /docs/guide/kimi-k2-6-quickstart
+                  - img [ref=e701]
+                  - generic [ref=e703]: Kimi K2.6 多模态模型
+                - link "多轮对话指南" [ref=e704] [cursor=pointer]:
+                  - /url: /docs/guide/engage-in-multi-turn-conversations-using-kimi-api
+                  - generic [ref=e705]: 多轮对话指南
+                  - img [ref=e706]
+              - link "github" [ref=e710] [cursor=pointer]:
+                - /url: https://github.com/MoonshotAI
+                - generic [ref=e711]: github
+                - img [ref=e712]
+  - alert [ref=e713]

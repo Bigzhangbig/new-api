@@ -1,0 +1,1241 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - link "跳转到主要内容" [ref=e3] [cursor=pointer]:
+      - /url: "#content-area"
+    - generic [ref=e5]:
+      - banner [ref=e6]:
+        - paragraph [ref=e10]: 🎉 Kimi K2.6 模型已正式发布，长程代码编写能力更强更稳。
+        - generic [ref=e13]:
+          - generic [ref=e16]:
+            - generic [ref=e17]:
+              - link "Kimi API 开放平台 home page light logo":
+                - /url: https://platform.kimi.com
+                - generic [ref=e18] [cursor=pointer]: Kimi API 开放平台 home page
+                - img "light logo"
+            - button "打开搜索" [ref=e20] [cursor=pointer]:
+              - generic [ref=e21]:
+                - img [ref=e22]
+                - generic [ref=e25]: 搜索...
+              - generic [ref=e26]: ⌘K
+            - generic [ref=e27]:
+              - navigation "Main" [ref=e28]:
+                - list [ref=e29]:
+                  - listitem [ref=e30]:
+                    - link "联系销售" [ref=e31] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/contact-sales
+                  - listitem [ref=e32]:
+                    - link "博客" [ref=e33] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/blog
+                  - listitem [ref=e34]:
+                    - link "开发工作台" [ref=e35] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/playground
+                  - listitem [ref=e36]:
+                    - link "用户中心" [ref=e37] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/console/account
+              - button "切换深色模式" [ref=e39] [cursor=pointer]:
+                - img [ref=e40]
+          - generic [ref=e48]:
+            - link "快速开始" [ref=e49] [cursor=pointer]:
+              - /url: /docs/overview
+              - text: 快速开始
+            - link "入门指南" [ref=e51] [cursor=pointer]:
+              - /url: /docs/guide/utilize-the-streaming-output-feature-of-kimi-api
+              - text: 入门指南
+            - link "API 接口说明" [ref=e53] [cursor=pointer]:
+              - /url: /docs/api/overview
+              - text: API 接口说明
+            - link "产品定价" [ref=e55] [cursor=pointer]:
+              - /url: /docs/pricing/chat
+              - text: 产品定价
+            - link "资源" [ref=e57] [cursor=pointer]:
+              - /url: /docs/guide/prompt-best-practice
+              - text: 资源
+      - generic [ref=e59]:
+        - navigation "Pages" [ref=e60]:
+          - generic [ref=e63]:
+            - generic [ref=e64]:
+              - heading "核心工作流" [level=3] [ref=e66]
+              - list [ref=e67]:
+                - listitem [ref=e68]:
+                  - link "流式输出指南" [ref=e69] [cursor=pointer]:
+                    - /url: /docs/guide/utilize-the-streaming-output-feature-of-kimi-api
+                    - generic [ref=e72]: 流式输出指南
+                - listitem [ref=e73]:
+                  - link "JSON Mode" [ref=e74] [cursor=pointer]:
+                    - /url: /docs/guide/use-json-mode-feature-of-kimi-api
+                    - generic [ref=e77]: JSON Mode
+                - listitem [ref=e78]:
+                  - link "Partial Mode" [ref=e79] [cursor=pointer]:
+                    - /url: /docs/guide/use-partial-mode-feature-of-kimi-api
+                    - generic [ref=e82]: Partial Mode
+                - listitem [ref=e83]:
+                  - link "自动断线重连" [ref=e84] [cursor=pointer]:
+                    - /url: /docs/guide/auto-reconnect
+                    - generic [ref=e87]: 自动断线重连
+                - listitem [ref=e88]:
+                  - link "文件问答指南" [ref=e89] [cursor=pointer]:
+                    - /url: /docs/guide/use-kimi-api-for-file-based-qa
+                    - generic [ref=e92]: 文件问答指南
+                - listitem [ref=e93]:
+                  - link "Batch API 指南" [ref=e94] [cursor=pointer]:
+                    - /url: /docs/guide/use-batch-api
+                    - generic [ref=e97]: Batch API 指南
+            - generic [ref=e98]:
+              - heading "工具调用" [level=3] [ref=e100]
+              - list [ref=e101]:
+                - listitem [ref=e102]:
+                  - link "Tool Calls 说明" [ref=e103] [cursor=pointer]:
+                    - /url: /docs/guide/use-kimi-api-to-complete-tool-calls
+                    - generic [ref=e106]: Tool Calls 说明
+                - listitem [ref=e107]:
+                  - link "联网搜索工具" [ref=e108] [cursor=pointer]:
+                    - /url: /docs/guide/use-web-search
+                    - generic [ref=e111]: 联网搜索工具
+                - listitem [ref=e112]:
+                  - link "官方工具集成" [ref=e113] [cursor=pointer]:
+                    - /url: /docs/guide/use-official-tools
+                    - generic [ref=e116]: 官方工具集成
+                - listitem [ref=e117]:
+                  - link "ModelScope MCP 配置" [ref=e118] [cursor=pointer]:
+                    - /url: /docs/guide/configure-the-modelscope-mcp-server
+                    - generic [ref=e121]: ModelScope MCP 配置
+            - generic [ref=e122]:
+              - heading "调试与运维" [level=3] [ref=e124]
+              - list [ref=e125]:
+                - listitem [ref=e126]:
+                  - link "调试工具" [ref=e127] [cursor=pointer]:
+                    - /url: /docs/guide/use-moonpalace
+                    - generic [ref=e130]: 调试工具
+                - listitem [ref=e131]:
+                  - link "开发工作台调试" [ref=e132] [cursor=pointer]:
+                    - /url: /docs/guide/use-playground-to-debug-the-model
+                    - generic [ref=e135]: 开发工作台调试
+                - listitem [ref=e136]:
+                  - link "组织管理最佳实践" [ref=e137] [cursor=pointer]:
+                    - /url: /docs/guide/org-best-practice
+                    - generic [ref=e140]: 组织管理最佳实践
+            - generic [ref=e141]:
+              - heading "集成" [level=3] [ref=e143]
+              - list [ref=e144]:
+                - listitem [ref=e145]:
+                  - link "OpenClaw 集成" [ref=e146] [cursor=pointer]:
+                    - /url: /docs/guide/use-kimi-in-openclaw
+                    - generic [ref=e149]: OpenClaw 集成
+                - listitem [ref=e150]:
+                  - link "编程工具集成" [ref=e151] [cursor=pointer]:
+                    - /url: /docs/guide/agent-support
+                    - generic [ref=e154]: 编程工具集成
+                - listitem [ref=e155]:
+                  - link "Kimi CLI 使用" [ref=e156] [cursor=pointer]:
+                    - /url: /docs/guide/kimi-cli-support
+                    - generic [ref=e159]: Kimi CLI 使用
+                - listitem [ref=e160]:
+                  - link "OpenAI 迁移指南" [ref=e161] [cursor=pointer]:
+                    - /url: /docs/guide/migrating-from-openai-to-kimi
+                    - generic [ref=e164]: OpenAI 迁移指南
+        - main [ref=e165]:
+          - generic [ref=e166]:
+            - navigation "在此页面" [ref=e170]:
+              - heading "在此页面" [level=2] [ref=e171]:
+                - button "在此页面" [ref=e172] [cursor=pointer]:
+                  - img [ref=e173]
+                  - generic [ref=e174]: 在此页面
+              - list [ref=e176]:
+                - listitem [ref=e177]:
+                  - link "什么是工具调用 tool_calls" [ref=e178] [cursor=pointer]:
+                    - /url: "#%E4%BB%80%E4%B9%88%E6%98%AF%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8-tool_calls"
+                - listitem [ref=e179]:
+                  - link "通过 tool_calls 让 Kimi 大模型拥有联网查询能力" [ref=e180] [cursor=pointer]:
+                    - /url: "#%E9%80%9A%E8%BF%87-tool_calls-%E8%AE%A9-kimi-%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%8B%A5%E6%9C%89%E8%81%94%E7%BD%91%E6%9F%A5%E8%AF%A2%E8%83%BD%E5%8A%9B"
+                  - list [ref=e181]:
+                    - listitem [ref=e182]:
+                      - link "定义工具" [ref=e183] [cursor=pointer]:
+                        - /url: "#%E5%AE%9A%E4%B9%89%E5%B7%A5%E5%85%B7"
+                    - listitem [ref=e184]:
+                      - link "注册工具" [ref=e185] [cursor=pointer]:
+                        - /url: "#%E6%B3%A8%E5%86%8C%E5%B7%A5%E5%85%B7"
+                    - listitem [ref=e186]:
+                      - link "执行工具" [ref=e187] [cursor=pointer]:
+                        - /url: "#%E6%89%A7%E8%A1%8C%E5%B7%A5%E5%85%B7"
+                - listitem [ref=e188]:
+                  - link "常见问题及注意事项" [ref=e189] [cursor=pointer]:
+                    - /url: "#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E5%8F%8A%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"
+                  - list [ref=e190]:
+                    - listitem [ref=e191]:
+                      - link "关于流式输出" [ref=e192] [cursor=pointer]:
+                        - /url: "#%E5%85%B3%E4%BA%8E%E6%B5%81%E5%BC%8F%E8%BE%93%E5%87%BA"
+                    - listitem [ref=e193]:
+                      - link "关于 tool_calls 和 function_call" [ref=e194] [cursor=pointer]:
+                        - /url: "#%E5%85%B3%E4%BA%8E-tool_calls-%E5%92%8C-function_call"
+                    - listitem [ref=e195]:
+                      - link "关于 content" [ref=e196] [cursor=pointer]:
+                        - /url: "#%E5%85%B3%E4%BA%8E-content"
+                    - listitem [ref=e197]:
+                      - link "关于 Tokens" [ref=e198] [cursor=pointer]:
+                        - /url: "#%E5%85%B3%E4%BA%8E-tokens"
+                    - listitem [ref=e199]:
+                      - link "关于消息布局" [ref=e200] [cursor=pointer]:
+                        - /url: "#%E5%85%B3%E4%BA%8E%E6%B6%88%E6%81%AF%E5%B8%83%E5%B1%80"
+                    - listitem [ref=e201]:
+                      - link "如果你遇到 tool_call_id not found 错误" [ref=e202] [cursor=pointer]:
+                        - /url: "#%E5%A6%82%E6%9E%9C%E4%BD%A0%E9%81%87%E5%88%B0-tool_call_id-not-found-%E9%94%99%E8%AF%AF"
+            - generic [ref=e203]:
+              - generic [ref=e205]:
+                - link "工具调用" [ref=e208] [cursor=pointer]:
+                  - /url: /docs/guide/use-kimi-api-to-complete-tool-calls
+                - generic [ref=e209]:
+                  - heading "使用 Kimi API 完成工具调用（tool_calls）" [level=1] [ref=e210]
+                  - generic [ref=e211]:
+                    - button "复制页面" [ref=e212] [cursor=pointer]:
+                      - generic [ref=e213]:
+                        - img [ref=e214]
+                        - generic [ref=e217]: 复制页面
+                    - button "更多操作" [ref=e218] [cursor=pointer]:
+                      - img [ref=e219]
+              - generic [ref=e221]:
+                - blockquote [ref=e222]:
+                  - heading "Documentation Index" [level=2] [ref=e223]
+                  - paragraph [ref=e224]:
+                    - text: "Fetch the complete documentation index at:"
+                    - link "https://platform.kimi.com/docs/llms.txt" [ref=e225] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/docs/llms.txt
+                  - paragraph [ref=e226]: Use this file to discover all available pages before exploring further.
+                - emphasis [ref=e228]:
+                  - text: 工具调用，即
+                  - code [ref=e229]: tool_calls
+                  - text: ，由函数调用（即
+                  - code [ref=e230]: function_call
+                  - text: ）进化而来，在某些特定的语境下，或在阅读一些兼容性代码时，你也可以将工具调用
+                  - code [ref=e231]: tool_calls
+                  - text: 与函数调用
+                  - code [ref=e232]: function_call
+                  - text: 划等号，函数调用
+                  - code [ref=e233]: function_call
+                  - text: 是工具调用
+                  - code [ref=e234]: tool_calls
+                  - text: 的子集。
+                - heading "导航到标题 什么是工具调用 tool_calls" [level=2] [ref=e235]:
+                  - link "导航到标题" [ref=e236] [cursor=pointer]:
+                    - /url: "#什么是工具调用-tool_calls"
+                    - img [ref=e238]
+                  - generic [ref=e240] [cursor=pointer]: 什么是工具调用 tool_calls
+                - generic [ref=e241]:
+                  - text: 工具调用
+                  - code [ref=e242]: tool_calls
+                  - text: 给予了 Kimi 大模型执行具体动作的能力。Kimi 大模型能进行对话聊天并回答用户提出的问题，这是“说”的能力，而通过工具调用
+                  - code [ref=e243]: tool_calls
+                  - text: ，Kimi 大模型也拥有了“做”的能力，借助
+                  - code [ref=e244]: tool_calls
+                  - text: ，Kimi 大模型能帮你搜索互联网内容、查询数据库，甚至操作智能家居。
+                - generic [ref=e245]:
+                  - text: 一次工具调用
+                  - code [ref=e246]: tool_calls
+                  - text: 包含了以下若干步骤：
+                - list [ref=e247]:
+                  - listitem [ref=e248]: 使用 JSON Schema 格式定义工具；
+                  - listitem [ref=e249]:
+                    - text: 通过
+                    - code [ref=e250]: tools
+                    - text: 参数将定义好的工具提交给 Kimi 大模型，你可以一次性提交多个工具；
+                  - listitem [ref=e251]: Kimi 大模型会根据当前聊天的上下文，决定使用哪个或哪几个工具，Kimi 大模型也可以选择不使用工具；
+                  - listitem [ref=e252]: Kimi 大模型会将调用工具所需要的参数和信息通过 JSON 格式输出；
+                  - listitem [ref=e253]: 使用 Kimi 大模型输出的参数，执行对应的工具，并将工具执行结果提交给 Kimi 大模型；
+                  - listitem [ref=e254]: Kimi 大模型根据工具执行结果，给予用户回复；
+                - generic [ref=e255]: 阅读上述步骤，你可能会产生这样的疑惑：
+                - blockquote [ref=e256]: 为什么 Kimi 大模型自己不能执行工具，还要我们根据 Kimi 大模型生成的工具参数“帮” Kimi 大模型执行工具？既然是我们在执行工具调用，还要 Kimi 大模型干什么？
+                - generic [ref=e257]:
+                  - text: 我们会用一个实际的工具调用
+                  - code [ref=e258]: tool_calls
+                  - text: 案例来试图向读者讲明白这些问题。
+                - heading "导航到标题 通过 tool_calls 让 Kimi 大模型拥有联网查询能力" [level=2] [ref=e259]:
+                  - link "导航到标题" [ref=e260] [cursor=pointer]:
+                    - /url: "#通过-tool_calls-让-kimi-大模型拥有联网查询能力"
+                    - img [ref=e262]
+                  - generic [ref=e264] [cursor=pointer]:
+                    - text: 通过
+                    - code [ref=e265]: tool_calls
+                    - text: 让 Kimi 大模型拥有联网查询能力
+                - generic [ref=e266]: Kimi 大模型的知识来源于它的训练数据，对于一些时效性强的问题，Kimi 大模型无法从自己已有的知识中获取答案，此时，我们希望 Kimi 大模型能自己在互联网上搜索查询最新的知识，并根据这些知识回答我们提出的问题。
+                - heading "导航到标题 定义工具" [level=3] [ref=e267]:
+                  - link "导航到标题" [ref=e268] [cursor=pointer]:
+                    - /url: "#定义工具"
+                    - img [ref=e270]
+                  - generic [ref=e272] [cursor=pointer]: 定义工具
+                - generic [ref=e273]: 想象一下，我们自己是如何在网络上找到自己想要的信息的：
+                - list [ref=e274]:
+                  - listitem [ref=e275]: 我们会先打开搜索引擎，例如百度或必应，在搜索引擎中搜索我们想要的内容，然后浏览搜索结果，根据网站标题和网站简介来决定点击哪个搜索结果；
+                  - listitem [ref=e276]: 我们可能会打开一个或多个搜索结果的网页，浏览网页并获取我们需要的知识；
+                - generic [ref=e277]: 回顾一下我们的动作，我们“使用搜索引擎搜索”和“打开搜索结果对应的网页”，而我们使用的工具是“搜索引擎”和“网页浏览器”，因此，我们需要将动作对应的工具抽象成 JSON Schema 的格式提交给 Kimi 大模型，让 Kimi 大模型也能和人一样使用搜索引擎并浏览网页。
+                - generic [ref=e278]: 在此之前，让我们先简单介绍一下 JSON Schema 格式：
+                - blockquote [ref=e279]:
+                  - generic [ref=e280]:
+                    - link "JSON Schema" [ref=e281] [cursor=pointer]:
+                      - /url: https://json-schema.org/
+                    - text: is a vocabulary that you can use to annotate and validate JSON documents.
+                  - generic [ref=e282]:
+                    - link "JSON Schema" [ref=e283] [cursor=pointer]:
+                      - /url: https://json-schema.org/
+                    - text: 是一种用于描述 JSON 数据格式的 JSON 文档。
+                - generic [ref=e284]: 我们定义以下 JSON Schema：
+                - generic [ref=e285]:
+                  - generic [ref=e286]:
+                    - button "报告错误代码" [ref=e288] [cursor=pointer]:
+                      - img [ref=e289]
+                    - button "复制代码块内容" [ref=e292] [cursor=pointer]:
+                      - img [ref=e293]
+                  - code [ref=e299]:
+                    - generic [ref=e300]: "{"
+                    - generic [ref=e301]: "\"type\": \"object\","
+                    - generic [ref=e302]: "\"properties\": {"
+                    - generic [ref=e303]: "\"name\": {"
+                    - generic [ref=e304]: "\"type\": \"string\""
+                    - generic [ref=e305]: "}"
+                    - generic [ref=e306]: "}"
+                    - generic [ref=e307]: "}"
+                - generic [ref=e308]:
+                  - text: 这个 JSON Schema 定义了一个 JSON Object，这个 JSON Object 中包含了一个名为
+                  - code [ref=e309]: name
+                  - text: 的字段，并且该字段的类型为
+                  - code [ref=e310]: string
+                  - text: ，例如：
+                - generic [ref=e311]:
+                  - generic [ref=e312]:
+                    - button "报告错误代码" [ref=e314] [cursor=pointer]:
+                      - img [ref=e315]
+                    - button "复制代码块内容" [ref=e318] [cursor=pointer]:
+                      - img [ref=e319]
+                  - code [ref=e325]:
+                    - generic [ref=e326]: "{"
+                    - generic [ref=e327]: "\"name\": \"Hei\""
+                    - generic [ref=e328]: "}"
+                - generic [ref=e329]: 通过 JSON Schema 来描述我们的工具定义，能让 Kimi 大模型更清晰和直观地知道我们的工具需要哪些参数，以及每个参数的类型和介绍。接下来让我们来定义前文提到的“搜索引擎”和“网页浏览器”这两个工具：
+                - generic [ref=e330]:
+                  - tablist [ref=e331]:
+                    - tab "python" [selected] [ref=e332] [cursor=pointer]:
+                      - generic [ref=e333]: python
+                    - tab "node.js" [ref=e334] [cursor=pointer]:
+                      - generic [ref=e335]: node.js
+                  - tabpanel [ref=e337]:
+                    - generic [ref=e338]:
+                      - generic [ref=e339]:
+                        - button "报告错误代码" [ref=e341] [cursor=pointer]:
+                          - img [ref=e342]
+                        - button "复制代码块内容" [ref=e345] [cursor=pointer]:
+                          - img [ref=e346]
+                      - code [ref=e352]:
+                        - generic [ref=e353]: tools = [
+                        - generic [ref=e354]: "{"
+                        - generic [ref=e355]: "\"type\": \"function\", # 约定的字段 type，目前支持 function 作为值"
+                        - generic [ref=e356]: "\"function\": { # 当 type 为 function 时，使用 function 字段定义具体的函数内容"
+                        - generic [ref=e357]: "\"name\": \"search\", # 函数的名称，请使用英文大小写字母、数据加上减号和下划线作为函数名称"
+                        - generic [ref=e358]: "\"description\": \"\"\""
+                        - generic [ref=e359]: 通过搜索引擎搜索互联网上的内容。
+                        - generic [ref=e360]: 当你的知识无法回答用户提出的问题，或用户请求你进行联网搜索时，调用此工具。请从与用户的对话中提取用户想要搜索的内容作为 query 参数的值。
+                        - generic [ref=e361]: 搜索结果包含网站的标题、网站的地址（URL）以及网站简介。
+                        - generic [ref=e362]: "\"\"\", # 函数的介绍，在这里写上函数的具体作用以及使用场景，以便 Kimi 大模型能正确地选择使用哪些函数"
+                        - generic [ref=e363]: "\"parameters\": { # 使用 parameters 字段来定义函数接收的参数"
+                        - generic [ref=e364]: "\"type\": \"object\", # 固定使用 type: object 来使 Kimi 大模型生成一个 JSON Object 参数"
+                        - generic [ref=e365]: "\"required\": [\"query\"], # 使用 required 字段告诉 Kimi 大模型哪些参数是必填项"
+                        - generic [ref=e366]: "\"properties\": { # properties 中是具体的参数定义，你可以定义多个参数"
+                        - generic [ref=e367]: "\"query\": { # 在这里，key 是参数名称，value 是参数的具体定义"
+                        - generic [ref=e368]: "\"type\": \"string\", # 使用 type 定义参数类型"
+                        - generic [ref=e369]: "\"description\": \"\"\""
+                        - generic [ref=e370]: 用户搜索的内容，请从用户的提问或聊天上下文中提取。
+                        - generic [ref=e371]: "\"\"\" # 使用 description 描述参数以便 Kimi 大模型更好地生成参数"
+                        - generic [ref=e372]: "}"
+                        - generic [ref=e373]: "}"
+                        - generic [ref=e374]: "}"
+                        - generic [ref=e375]: "}"
+                        - generic [ref=e376]: "},"
+                        - generic [ref=e377]: "{"
+                        - generic [ref=e378]: "\"type\": \"function\", # 约定的字段 type，目前支持 function 作为值"
+                        - generic [ref=e379]: "\"function\": { # 当 type 为 function 时，使用 function 字段定义具体的函数内容"
+                        - generic [ref=e380]: "\"name\": \"crawl\", # 函数的名称，请使用英文大小写字母、数据加上减号和下划线作为函数名称"
+                        - generic [ref=e381]: "\"description\": \"\"\""
+                        - generic [ref=e382]: 根据网站地址（URL）获取网页内容。
+                        - generic [ref=e383]: "\"\"\", # 函数的介绍，在这里写上函数的具体作用以及使用场景，以便 Kimi 大模型能正确地选择使用哪些函数"
+                        - generic [ref=e384]: "\"parameters\": { # 使用 parameters 字段来定义函数接收的参数"
+                        - generic [ref=e385]: "\"type\": \"object\", # 固定使用 type: object 来使 Kimi 大模型生成一个 JSON Object 参数"
+                        - generic [ref=e386]: "\"required\": [\"url\"], # 使用 required 字段告诉 Kimi 大模型哪些参数是必填项"
+                        - generic [ref=e387]: "\"properties\": { # properties 中是具体的参数定义，你可以定义多个参数"
+                        - generic [ref=e388]: "\"url\": { # 在这里，key 是参数名称，value 是参数的具体定义"
+                        - generic [ref=e389]: "\"type\": \"string\", # 使用 type 定义参数类型"
+                        - generic [ref=e390]: "\"description\": \"\"\""
+                        - generic [ref=e391]: 需要获取内容的网站地址（URL），通常情况下从搜索结果中可以获取网站的地址。
+                        - generic [ref=e392]: "\"\"\" # 使用 description 描述参数以便 Kimi 大模型更好地生成参数"
+                        - generic [ref=e393]: "}"
+                        - generic [ref=e394]: "}"
+                        - generic [ref=e395]: "}"
+                        - generic [ref=e396]: "}"
+                        - generic [ref=e397]: "}"
+                        - generic [ref=e398]: "]"
+                - generic [ref=e399]: 在使用 JSON Schema 定义工具时，我们使用以下固定的格式来定义一个工具：
+                - generic [ref=e400]:
+                  - generic [ref=e401]:
+                    - button "报告错误代码" [ref=e403] [cursor=pointer]:
+                      - img [ref=e404]
+                    - button "复制代码块内容" [ref=e407] [cursor=pointer]:
+                      - img [ref=e408]
+                  - code [ref=e414]:
+                    - generic [ref=e415]: "{"
+                    - generic [ref=e416]: "\"type\": \"function\","
+                    - generic [ref=e417]: "\"function\": {"
+                    - generic [ref=e418]: "\"name\": \"NAME\","
+                    - generic [ref=e419]: "\"description\": \"DESCRIPTION\","
+                    - generic [ref=e420]: "\"parameters\": {"
+                    - generic [ref=e421]: "\"type\": \"object\","
+                    - generic [ref=e422]: "\"properties\": {"
+                    - generic [ref=e424]: "}"
+                    - generic [ref=e425]: "}"
+                    - generic [ref=e426]: "}"
+                    - generic [ref=e427]: "}"
+                - generic [ref=e428]:
+                  - text: 其中，
+                  - code [ref=e429]: name
+                  - text: 、
+                  - code [ref=e430]: description
+                  - text: 、
+                  - code [ref=e431]: parameters.properties
+                  - text: 由工具提供方定义，其中
+                  - code [ref=e432]: description
+                  - text: 描述了工具的具体作用、以及在什么场合需要使用工具，
+                  - code [ref=e433]: parameters
+                  - text: 描述了成功调用工具所需要的具体参数，包括参数类型、参数介绍等；
+                  - strong [ref=e434]: 最终，Kimi 大模型会根据 JSON Schema 的定义，生成一个满足定义要求的 JSON Object 作为工具调用的参数（arguments）。
+                - heading "导航到标题 注册工具" [level=3] [ref=e435]:
+                  - link "导航到标题" [ref=e436] [cursor=pointer]:
+                    - /url: "#注册工具"
+                    - img [ref=e438]
+                  - generic [ref=e440] [cursor=pointer]: 注册工具
+                - generic [ref=e441]:
+                  - text: 让我们试试把
+                  - code [ref=e442]: search
+                  - text: 这个工具提交给 Kimi 大模型，看看 Kimi 大模型能否正确调用工具：
+                - generic [ref=e443]:
+                  - tablist [ref=e444]:
+                    - tab "python" [selected] [ref=e445] [cursor=pointer]:
+                      - generic [ref=e446]: python
+                    - tab "node.js" [ref=e447] [cursor=pointer]:
+                      - generic [ref=e448]: node.js
+                  - tabpanel [ref=e450]:
+                    - generic [ref=e451]:
+                      - generic [ref=e452]:
+                        - button "报告错误代码" [ref=e454] [cursor=pointer]:
+                          - img [ref=e455]
+                        - button "复制代码块内容" [ref=e458] [cursor=pointer]:
+                          - img [ref=e459]
+                      - code [ref=e465]:
+                        - generic [ref=e466]: from openai import OpenAI
+                        - generic [ref=e467]: client = OpenAI(
+                        - generic [ref=e468]: "api_key=\"MOONSHOT_API_KEY\", # 在这里将 MOONSHOT_API_KEY 替换为你从 Kimi 开放平台申请的 API Key"
+                        - generic [ref=e469]: base_url="https://api.moonshot.cn/v1",
+                        - generic [ref=e470]: )
+                        - generic [ref=e471]: tools = [
+                        - generic [ref=e472]: "{"
+                        - generic [ref=e473]: "\"type\": \"function\", # 约定的字段 type，目前支持 function 作为值"
+                        - generic [ref=e474]: "\"function\": { # 当 type 为 function 时，使用 function 字段定义具体的函数内容"
+                        - generic [ref=e475]: "\"name\": \"search\", # 函数的名称，请使用英文大小写字母、数据加上减号和下划线作为函数名称"
+                        - generic [ref=e476]: "\"description\": \"\"\""
+                        - generic [ref=e477]: 通过搜索引擎搜索互联网上的内容。
+                        - generic [ref=e478]: 当你的知识无法回答用户提出的问题，或用户请求你进行联网搜索时，调用此工具。请从与用户的对话中提取用户想要搜索的内容作为 query 参数的值。
+                        - generic [ref=e479]: 搜索结果包含网站的标题、网站的地址（URL）以及网站简介。
+                        - generic [ref=e480]: "\"\"\", # 函数的介绍，在这里写上函数的具体作用以及使用场景，以便 Kimi 大模型能正确地选择使用哪些函数"
+                        - generic [ref=e481]: "\"parameters\": { # 使用 parameters 字段来定义函数接收的参数"
+                        - generic [ref=e482]: "\"type\": \"object\", # 固定使用 type: object 来使 Kimi 大模型生成一个 JSON Object 参数"
+                        - generic [ref=e483]: "\"required\": [\"query\"], # 使用 required 字段告诉 Kimi 大模型哪些参数是必填项"
+                        - generic [ref=e484]: "\"properties\": { # properties 中是具体的参数定义，你可以定义多个参数"
+                        - generic [ref=e485]: "\"query\": { # 在这里，key 是参数名称，value 是参数的具体定义"
+                        - generic [ref=e486]: "\"type\": \"string\", # 使用 type 定义参数类型"
+                        - generic [ref=e487]: "\"description\": \"\"\""
+                        - generic [ref=e488]: 用户搜索的内容，请从用户的提问或聊天上下文中提取。
+                        - generic [ref=e489]: "\"\"\" # 使用 description 描述参数以便 Kimi 大模型更好地生成参数"
+                        - generic [ref=e490]: "}"
+                        - generic [ref=e491]: "}"
+                        - generic [ref=e492]: "}"
+                        - generic [ref=e493]: "}"
+                        - generic [ref=e494]: "},"
+                        - generic [ref=e495]: "# {"
+                        - generic [ref=e496]: "# \"type\": \"function\", # 约定的字段 type，目前支持 function 作为值"
+                        - generic [ref=e497]: "# \"function\": { # 当 type 为 function 时，使用 function 字段定义具体的函数内容"
+                        - generic [ref=e498]: "# \"name\": \"crawl\", # 函数的名称，请使用英文大小写字母、数据加上减号和下划线作为函数名称"
+                        - generic [ref=e499]: "# \"description\": \"\"\""
+                        - generic [ref=e500]: "# 根据网站地址（URL）获取网页内容。"
+                        - generic [ref=e501]: "# \"\"\", # 函数的介绍，在这里写上函数的具体作用以及使用场景，以便 Kimi 大模型能正确地选择使用哪些函数"
+                        - generic [ref=e502]: "# \"parameters\": { # 使用 parameters 字段来定义函数接收的参数"
+                        - generic [ref=e503]: "# \"type\": \"object\", # 固定使用 type: object 来使 Kimi 大模型生成一个 JSON Object 参数"
+                        - generic [ref=e504]: "# \"required\": [\"url\"], # 使用 required 字段告诉 Kimi 大模型哪些参数是必填项"
+                        - generic [ref=e505]: "# \"properties\": { # properties 中是具体的参数定义，你可以定义多个参数"
+                        - generic [ref=e506]: "# \"url\": { # 在这里，key 是参数名称，value 是参数的具体定义"
+                        - generic [ref=e507]: "# \"type\": \"string\", # 使用 type 定义参数类型"
+                        - generic [ref=e508]: "# \"description\": \"\"\""
+                        - generic [ref=e509]: "# 需要获取内容的网站地址（URL），通常情况下从搜索结果中可以获取网站的地址。"
+                        - generic [ref=e510]: "# \"\"\" # 使用 description 描述参数以便 Kimi 大模型更好地生成参数"
+                        - generic [ref=e511]: "# }"
+                        - generic [ref=e512]: "# }"
+                        - generic [ref=e513]: "# }"
+                        - generic [ref=e514]: "# }"
+                        - generic [ref=e515]: "# }"
+                        - generic [ref=e516]: "]"
+                        - generic [ref=e517]: completion = client.chat.completions.create(
+                        - generic [ref=e518]: model="kimi-k2.6",
+                        - generic [ref=e519]: messages=[
+                        - generic [ref=e520]: "{\"role\": \"system\", \"content\": \"你是 Kimi，由 Moonshot AI 提供的人工智能助手，你更擅长中文和英文的对话。你会为用户提供安全，有帮助，准确的回答。同时，你会拒绝一切涉及恐怖主义，种族歧视，黄色暴力等问题的回答。Moonshot AI 为专有名词，不可翻译成其他语言。\"},"
+                        - generic [ref=e521]: "{\"role\": \"user\", \"content\": \"请联网搜索 Context Caching，并告诉我它是什么。\"} # 在提问中要求 Kimi 大模型联网搜索"
+                        - generic [ref=e522]: "],"
+                        - generic [ref=e523]: "tools=tools, # <-- 我们通过 tools 参数，将定义好的 tools 提交给 Kimi 大模型"
+                        - generic [ref=e524]: )
+                        - generic [ref=e525]: print(completion.choices[0].model_dump_json(indent=4))
+                - generic [ref=e526]: 当上述代码运行成功时，我们获得 Kimi 大模型的返回内容：
+                - generic [ref=e527]:
+                  - generic [ref=e528]:
+                    - button "报告错误代码" [ref=e530] [cursor=pointer]:
+                      - img [ref=e531]
+                    - button "复制代码块内容" [ref=e534] [cursor=pointer]:
+                      - img [ref=e535]
+                  - code [ref=e541]:
+                    - generic [ref=e542]: "{"
+                    - generic [ref=e543]: "\"finish_reason\": \"tool_calls\","
+                    - generic [ref=e544]: "\"message\": {"
+                    - generic [ref=e545]: "\"content\": \"\","
+                    - generic [ref=e546]: "\"role\": \"assistant\","
+                    - generic [ref=e547]: "\"tool_calls\": ["
+                    - generic [ref=e548]: "{"
+                    - generic [ref=e549]: "\"id\": \"search:0\","
+                    - generic [ref=e550]: "\"function\": {"
+                    - generic [ref=e551]: "\"arguments\": \"{\\n \\\"query\\\": \\\"Context Caching\\\"\\n}\","
+                    - generic [ref=e552]: "\"name\": \"search\""
+                    - generic [ref=e553]: "},"
+                    - generic [ref=e554]: "\"type\": \"function\","
+                    - generic [ref=e555]: "}"
+                    - generic [ref=e556]: "]"
+                    - generic [ref=e557]: "}"
+                    - generic [ref=e558]: "}"
+                - generic [ref=e559]:
+                  - text: 注意看，在这次的回复中，
+                  - code [ref=e560]: finish_reason
+                  - text: 的值为
+                  - code [ref=e561]: tool_calls
+                  - text: ，这意味着本次请求返回的并不是 Kimi 大模型的回复，而是 Kimi 大模型选择执行工具。你可以通过
+                  - code [ref=e562]: finish_reason
+                  - text: 的值来判断当前 Kimi 大模型的回复是否是一次工具调用
+                  - code [ref=e563]: tool_calls
+                  - text: 。
+                - generic [ref=e564]:
+                  - text: 在
+                  - code [ref=e565]: meessage
+                  - text: 部分，
+                  - code [ref=e566]: content
+                  - text: 字段是空值，这是因为当前正在执行
+                  - code [ref=e567]: tool_calls
+                  - text: ，模型并没有生成面向用户的回复；同时新增了
+                  - code [ref=e568]: tool_calls
+                  - text: 字段，
+                  - code [ref=e569]: tool_calls
+                  - text: 字段是一个列表，其中包含了本次需要调用的所有工具调用信息，这同时也表明了
+                  - code [ref=e570]: tool_calls
+                  - text: 的另一个特性，即：
+                  - strong [ref=e571]: 模型可以一次性选择多个工具进行调用，可以是多个不同的工具，也可以是相同工具使用不同参数进行调用
+                  - text: 。
+                  - code [ref=e572]: tool_calls
+                  - text: 中的每个元素都代表了一次工具调用，Kimi 大模型会为每次工具调用生成一个唯一的
+                  - code [ref=e573]: id
+                  - text: ，通过
+                  - code [ref=e574]: function.name
+                  - text: 字段表明当前执行的工具函数名称，并把执行的参数放置在
+                  - code [ref=e575]: function.arguments
+                  - text: 中，
+                  - code [ref=e576]: arguments
+                  - text: 参数是一个合法的被序列化的 JSON Obejct（额外的，
+                  - code [ref=e577]: type
+                  - text: 参数在目前是固定值
+                  - code [ref=e578]: function
+                  - text: ）。
+                - generic [ref=e579]: 接下来，我们应该使用 Kimi 大模型生成的工具调用参数去执行具体的工具。
+                - heading "导航到标题 执行工具" [level=3] [ref=e580]:
+                  - link "导航到标题" [ref=e581] [cursor=pointer]:
+                    - /url: "#执行工具"
+                    - img [ref=e583]
+                  - generic [ref=e585] [cursor=pointer]: 执行工具
+                - generic [ref=e586]: Kimi 大模型并不会帮我们执行工具，需要由我们在接收到 Kimi 大模型生成的参数后自行执行参数，在讲述如何执行工具之前，让我们先解答之前提到的问题：
+                - blockquote [ref=e587]: 为什么 Kimi 大模型自己不能执行工具，还要我们根据 Kimi 大模型生成的工具参数“帮” Kimi 大模型执行工具？既然是我们在执行工具调用，还要 Kimi 大模型干什么？
+                - generic [ref=e588]:
+                  - text: 让我们设想一下我们使用 Kimi 大模型的应用场景：
+                  - strong [ref=e589]:
+                    - text: 我们向用户提供一个基于 Kimi 大模型的智能机器人，在这个场景有三个角色：用户、机器人、Kimi 大模型。用户向机器人提问，机器人调用 Kimi 大模型 API，并将 API 的结果返回给用户。当使用
+                    - code [ref=e590]: tool_calls
+                    - text: 时，用户向机器人提问，机器人带着
+                    - code [ref=e591]: tools
+                    - text: 调用 Kimi API，Kimi 大模型返回
+                    - code [ref=e592]: tool_calls
+                    - text: 参数，机器人执行完
+                    - code [ref=e593]: tool_calls
+                    - text: ，将结果再次提交给 Kimi API，Kimi 大模型生成返回给用户的消息（
+                    - code [ref=e594]: finish_reason=stop
+                    - text: ），此时机器人才会把消息返回给用户。
+                  - text: 在这个过程中，
+                  - code [ref=e595]: tool_calls
+                  - text: 的全过程对用户而言都是透明的、隐式的。
+                - generic [ref=e596]: 回到上述问题，作为用户的我们其实并没有在执行工具调用，也不会直接“看到”工具调用，而是给我们提供服务的机器人在完成工具调用，并将最终 Kimi 大模型生成的回复内容呈现给我们。
+                - generic [ref=e597]:
+                  - text: 让我们以“机器人”的视角来讲解如何执行 Kimi 大模型返回的
+                  - code [ref=e598]: tool_calls
+                  - text: ：
+                - generic [ref=e599]:
+                  - tablist [ref=e600]:
+                    - tab "python" [selected] [ref=e601] [cursor=pointer]:
+                      - generic [ref=e602]: python
+                    - tab "node.js" [ref=e603] [cursor=pointer]:
+                      - generic [ref=e604]: node.js
+                  - tabpanel [ref=e606]:
+                    - generic [ref=e607]:
+                      - generic [ref=e608]:
+                        - button "报告错误代码" [ref=e610] [cursor=pointer]:
+                          - img [ref=e611]
+                        - button "复制代码块内容" [ref=e614] [cursor=pointer]:
+                          - img [ref=e615]
+                      - code [ref=e621]:
+                        - generic [ref=e622]: from typing import *
+                        - generic [ref=e623]: import json
+                        - generic [ref=e624]: import httpx
+                        - generic [ref=e625]: from openai import OpenAI
+                        - generic [ref=e626]: client = OpenAI(
+                        - generic [ref=e627]: "api_key=\"MOONSHOT_API_KEY\", # 在这里将 MOONSHOT_API_KEY 替换为你从 Kimi 开放平台申请的 API Key"
+                        - generic [ref=e628]: base_url="https://api.moonshot.cn/v1",
+                        - generic [ref=e629]: )
+                        - generic [ref=e630]: tools = [
+                        - generic [ref=e631]: "{"
+                        - generic [ref=e632]: "\"type\": \"function\", # 约定的字段 type，目前支持 function 作为值"
+                        - generic [ref=e633]: "\"function\": { # 当 type 为 function 时，使用 function 字段定义具体的函数内容"
+                        - generic [ref=e634]: "\"name\": \"search\", # 函数的名称，请使用英文大小写字母、数据加上减号和下划线作为函数名称"
+                        - generic [ref=e635]: "\"description\": \"\"\""
+                        - generic [ref=e636]: 通过搜索引擎搜索互联网上的内容。
+                        - generic [ref=e637]: 当你的知识无法回答用户提出的问题，或用户请求你进行联网搜索时，调用此工具。请从与用户的对话中提取用户想要搜索的内容作为 query 参数的值。
+                        - generic [ref=e638]: 搜索结果包含网站的标题、网站的地址（URL）以及网站简介。
+                        - generic [ref=e639]: "\"\"\", # 函数的介绍，在这里写上函数的具体作用以及使用场景，以便 Kimi 大模型能正确地选择使用哪些函数"
+                        - generic [ref=e640]: "\"parameters\": { # 使用 parameters 字段来定义函数接收的参数"
+                        - generic [ref=e641]: "\"type\": \"object\", # 固定使用 type: object 来使 Kimi 大模型生成一个 JSON Object 参数"
+                        - generic [ref=e642]: "\"required\": [\"query\"], # 使用 required 字段告诉 Kimi 大模型哪些参数是必填项"
+                        - generic [ref=e643]: "\"properties\": { # properties 中是具体的参数定义，你可以定义多个参数"
+                        - generic [ref=e644]: "\"query\": { # 在这里，key 是参数名称，value 是参数的具体定义"
+                        - generic [ref=e645]: "\"type\": \"string\", # 使用 type 定义参数类型"
+                        - generic [ref=e646]: "\"description\": \"\"\""
+                        - generic [ref=e647]: 用户搜索的内容，请从用户的提问或聊天上下文中提取。
+                        - generic [ref=e648]: "\"\"\" # 使用 description 描述参数以便 Kimi 大模型更好地生成参数"
+                        - generic [ref=e649]: "}"
+                        - generic [ref=e650]: "}"
+                        - generic [ref=e651]: "}"
+                        - generic [ref=e652]: "}"
+                        - generic [ref=e653]: "},"
+                        - generic [ref=e654]: "{"
+                        - generic [ref=e655]: "\"type\": \"function\", # 约定的字段 type，目前支持 function 作为值"
+                        - generic [ref=e656]: "\"function\": { # 当 type 为 function 时，使用 function 字段定义具体的函数内容"
+                        - generic [ref=e657]: "\"name\": \"crawl\", # 函数的名称，请使用英文大小写字母、数据加上减号和下划线作为函数名称"
+                        - generic [ref=e658]: "\"description\": \"\"\""
+                        - generic [ref=e659]: 根据网站地址（URL）获取网页内容。
+                        - generic [ref=e660]: "\"\"\", # 函数的介绍，在这里写上函数的具体作用以及使用场景，以便 Kimi 大模型能正确地选择使用哪些函数"
+                        - generic [ref=e661]: "\"parameters\": { # 使用 parameters 字段来定义函数接收的参数"
+                        - generic [ref=e662]: "\"type\": \"object\", # 固定使用 type: object 来使 Kimi 大模型生成一个 JSON Object 参数"
+                        - generic [ref=e663]: "\"required\": [\"url\"], # 使用 required 字段告诉 Kimi 大模型哪些参数是必填项"
+                        - generic [ref=e664]: "\"properties\": { # properties 中是具体的参数定义，你可以定义多个参数"
+                        - generic [ref=e665]: "\"url\": { # 在这里，key 是参数名称，value 是参数的具体定义"
+                        - generic [ref=e666]: "\"type\": \"string\", # 使用 type 定义参数类型"
+                        - generic [ref=e667]: "\"description\": \"\"\""
+                        - generic [ref=e668]: 需要获取内容的网站地址（URL），通常情况下从搜索结果中可以获取网站的地址。
+                        - generic [ref=e669]: "\"\"\" # 使用 description 描述参数以便 Kimi 大模型更好地生成参数"
+                        - generic [ref=e670]: "}"
+                        - generic [ref=e671]: "}"
+                        - generic [ref=e672]: "}"
+                        - generic [ref=e673]: "}"
+                        - generic [ref=e674]: "}"
+                        - generic [ref=e675]: "]"
+                        - generic [ref=e676]: "def search_impl(query: str) -> List[Dict[str, Any]]:"
+                        - generic [ref=e677]: "\"\"\""
+                        - generic [ref=e678]: search_impl 使用搜索引擎对 query 进行搜索，目前主流的搜索引擎（例如 Bing）都提供了 API 调用方式，你可以自行选择
+                        - generic [ref=e679]: 你喜欢的搜索引擎 API 进行调用，并将返回结果中的网站标题、网站链接、网站简介信息放置在一个 dict 中返回。
+                        - generic [ref=e680]: 这里只是一个简单的示例，你可能需要编写一些鉴权、校验、解析的代码。
+                        - generic [ref=e681]: "\"\"\""
+                        - generic [ref=e682]: "r = httpx.get(\"https://your.search.api\", params={\"query\": query})"
+                        - generic [ref=e683]: return r.json()
+                        - generic [ref=e684]: "def search(arguments: Dict[str, Any]) -> Any:"
+                        - generic [ref=e685]: query = arguments["query"]
+                        - generic [ref=e686]: result = search_impl(query)
+                        - generic [ref=e687]: "return {\"result\": result}"
+                        - generic [ref=e688]: "def crawl_impl(url: str) -> str:"
+                        - generic [ref=e689]: "\"\"\""
+                        - generic [ref=e690]: crawl_url 根据 url 获取网页上的内容。
+                        - generic [ref=e691]: 这里只是一个简单的示例，在实际的网页抓取过程中，你可能需要编写更多的代码来适配复杂的情况，例如异步加载的数据等；同时，在获取
+                        - generic [ref=e692]: 网页内容后，你可以根据自己的需要对网页内容进行清洗，只保留文本或移除不必要的内容（例如广告信息等）。
+                        - generic [ref=e693]: "\"\"\""
+                        - generic [ref=e694]: r = httpx.get(url)
+                        - generic [ref=e695]: return r.text
+                        - generic [ref=e696]: "def crawl(arguments: dict) -> str:"
+                        - generic [ref=e697]: url = arguments["url"]
+                        - generic [ref=e698]: content = crawl_impl(url)
+                        - generic [ref=e699]: "return {\"content\": content}"
+                        - generic [ref=e700]: "# 通过 tool_map 将每个工具名称及其对应的函数进行映射，以便在 Kimi 大模型返回 tool_calls 时能快速找到应该执行的函数"
+                        - generic [ref=e701]: "tool_map = {"
+                        - generic [ref=e702]: "\"search\": search,"
+                        - generic [ref=e703]: "\"crawl\": crawl,"
+                        - generic [ref=e704]: "}"
+                        - generic [ref=e705]: messages = [
+                        - generic [ref=e706]: "{\"role\": \"system\","
+                        - generic [ref=e707]: "\"content\": \"你是 Kimi，由 Moonshot AI 提供的人工智能助手，你更擅长中文和英文的对话。你会为用户提供安全，有帮助，准确的回答。同时，你会拒绝一切涉及恐怖主义，种族歧视，黄色暴力等问题的回答。Moonshot AI 为专有名词，不可翻译成其他语言。\"},"
+                        - generic [ref=e708]: "{\"role\": \"user\", \"content\": \"请联网搜索 Context Caching，并告诉我它是什么。\"} # 在提问中要求 Kimi 大模型联网搜索"
+                        - generic [ref=e709]: "]"
+                        - generic [ref=e710]: finish_reason = None
+                        - generic [ref=e711]: "# 我们的基本流程是，带着用户的问题和 tools 向 Kimi 大模型提问，如果 Kimi 大模型返回了 finish_reason: tool_calls，则我们执行对应的 tool_calls，"
+                        - generic [ref=e712]: "# 将执行结果以 role=tool 的 message 的形式重新提交给 Kimi 大模型，Kimi 大模型根据 tool_calls 结果进行下一步内容的生成："
+                        - generic [ref=e713]: "#"
+                        - generic [ref=e714]: "# 1. 如果 Kimi 大模型认为当前的工具调用结果已经可以回答用户问题，则返回 finish_reason: stop，我们会跳出循环，打印出 message.content；"
+                        - generic [ref=e715]: "# 2. 如果 Kimi 大模型认为当前的工具调用结果无法回答用户问题，需要再次调用工具，我们会继续在循环中执行接下来的 tool_calls，直到 finish_reason 不再是 tool_calls；"
+                        - generic [ref=e716]: "#"
+                        - generic [ref=e717]: "# 在这个过程中，只有当 finish_reason 为 stop 时，我们才会将结果返回给用户。"
+                        - generic [ref=e718]: "while finish_reason is None or finish_reason == \"tool_calls\":"
+                        - generic [ref=e719]: completion = client.chat.completions.create(
+                        - generic [ref=e720]: model="kimi-k2.6",
+                        - generic [ref=e721]: messages=messages,
+                        - generic [ref=e722]: "tools=tools, # <-- 我们通过 tools 参数，将定义好的 tools 提交给 Kimi 大模型"
+                        - generic [ref=e723]: )
+                        - generic [ref=e724]: choice = completion.choices[0]
+                        - generic [ref=e725]: finish_reason = choice.finish_reason
+                        - generic [ref=e726]: "if finish_reason == \"tool_calls\": # <-- 判断当前返回内容是否包含 tool_calls"
+                        - generic [ref=e727]: "messages.append(choice.message) # <-- 我们将 Kimi 大模型返回给我们的 assistant 消息也添加到上下文中，以便于下次请求时 Kimi 大模型能理解我们的诉求"
+                        - generic [ref=e728]: "for tool_call in choice.message.tool_calls: # <-- tool_calls 可能是多个，因此我们使用循环逐个执行"
+                        - generic [ref=e729]: tool_call_name = tool_call.function.name
+                        - generic [ref=e730]: "tool_call_arguments = json.loads(tool_call.function.arguments) # <-- arguments 是序列化后的 JSON Object，我们需要使用 json.loads 反序列化一下"
+                        - generic [ref=e731]: "tool_function = tool_map[tool_call_name] # <-- 通过 tool_map 快速找到需要执行哪个函数"
+                        - generic [ref=e732]: tool_result = tool_function(tool_call_arguments)
+                        - generic [ref=e733]: "# 使用函数执行结果构造一个 role=tool 的 message，以此来向模型展示工具调用的结果；"
+                        - generic [ref=e734]: "# 注意，我们需要在 message 中提供 tool_call_id 和 name 字段，以便 Kimi 大模型"
+                        - generic [ref=e735]: "# 能正确匹配到对应的 tool_call。"
+                        - generic [ref=e736]: "messages.append({"
+                        - generic [ref=e737]: "\"role\": \"tool\","
+                        - generic [ref=e738]: "\"tool_call_id\": tool_call.id,"
+                        - generic [ref=e739]: "\"name\": tool_call_name,"
+                        - generic [ref=e740]: "\"content\": json.dumps(tool_result), # <-- 我们约定使用字符串格式向 Kimi 大模型提交工具调用结果，因此在这里使用 json.dumps 将执行结果序列化成字符串"
+                        - generic [ref=e741]: "})"
+                        - generic [ref=e742]: "print(choice.message.content) # <-- 在这里，我们才将模型生成的回复返回给用户"
+                - generic [ref=e743]:
+                  - text: 我们使用 while 循环来执行包含工具调用在内的代码逻辑，这是因为 Kimi 大模型通常不会只执行一次工具调用，尤其是在联网搜索这个场景，通常，Kimi 大模型会先选择调用
+                  - code [ref=e744]: search
+                  - text: 工具，通过
+                  - code [ref=e745]: search
+                  - text: 工具获取搜索结果后，再调用
+                  - code [ref=e746]: crawl
+                  - text: 工具将搜索结果中的
+                  - code [ref=e747]: url
+                  - text: 转换为具体的网页内容，整体的 messages 结构如下所示：
+                - generic [ref=e748]:
+                  - generic [ref=e749]:
+                    - button "报告错误代码" [ref=e751] [cursor=pointer]:
+                      - img [ref=e752]
+                    - button "复制代码块内容" [ref=e755] [cursor=pointer]:
+                      - img [ref=e756]
+                  - code [ref=e762]:
+                    - generic [ref=e763]: "system: prompt # 系统提示词"
+                    - generic [ref=e764]: "user: prompt # 用户提问"
+                    - generic [ref=e765]: "assistant: tool_call(name=search, arguments={query: query}) # Kimi 大模型返回 tool_call 调用（单个）"
+                    - generic [ref=e766]: "tool: search_result(tool_call_id=tool_call.id, name=search) # 提交 tool_call 执行结果"
+                    - generic [ref=e767]: "assistant: tool_call_1(name=crawl, arguments={url: url_1}), tool_call_2(name=crawl, arguments={url: url_2}) # Kimi 大模型继续返回 tool_calls 调用（多个）"
+                    - generic [ref=e768]: "tool: crawl_content(tool_call_id=tool_call_1.id, name=crawl) # 提交 tool_call_1 执行结果"
+                    - generic [ref=e769]: "tool: crawl_content(tool_call_id=tool_call_2.id, name=crawl) # 提交 tool_call_2 执行结果"
+                    - generic [ref=e770]: "assistant: message_content(finish_reason=stop) # Kimi 大模型生成面向用户的回复消息，本轮对话结束"
+                - generic [ref=e771]:
+                  - text: 至此，我们完成了“联网查询”工具调用的全过程，如果你实现了自己的
+                  - code [ref=e772]: search
+                  - text: 和
+                  - code [ref=e773]: crawl
+                  - text: 方法，那么当你向 Kimi 大模型要求联网查询时，它会调用
+                  - code [ref=e774]: search
+                  - text: 和
+                  - code [ref=e775]: crawl
+                  - text: 两个工具，并根据工具调用结果给予你正确的回复。
+                - heading "导航到标题 常见问题及注意事项" [level=2] [ref=e776]:
+                  - link "导航到标题" [ref=e777] [cursor=pointer]:
+                    - /url: "#常见问题及注意事项"
+                    - img [ref=e779]
+                  - generic [ref=e781] [cursor=pointer]: 常见问题及注意事项
+                - heading "导航到标题 关于流式输出" [level=3] [ref=e782]:
+                  - link "导航到标题" [ref=e783] [cursor=pointer]:
+                    - /url: "#关于流式输出"
+                    - img [ref=e785]
+                  - generic [ref=e787] [cursor=pointer]: 关于流式输出
+                - generic [ref=e788]:
+                  - text: 在流式输出模式（stream）下，
+                  - code [ref=e789]: tool_calls
+                  - text: 同样适用，但有一些需要额外注意的地方，列举如下：
+                - list [ref=e790]:
+                  - listitem [ref=e791]:
+                    - text: 在流式输出的过程中，由于
+                    - code [ref=e792]: finish_reason
+                    - text: 将会在最后的数据块中出现，因此建议使用
+                    - code [ref=e793]: delta.tool_calls
+                    - text: 字段是否存在来判断当前回复是否包含工具调用；
+                  - listitem [ref=e794]:
+                    - text: 在流式输出的过程中，会先输出
+                    - code [ref=e795]: delta.content
+                    - text: ，再输出
+                    - code [ref=e796]: delta.tool_calls
+                    - text: ，因此你必须等待
+                    - code [ref=e797]: delta.content
+                    - text: 输出完成后，才能判断和识别
+                    - code [ref=e798]: tool_calls
+                    - text: ；
+                  - listitem [ref=e799]:
+                    - text: 在流式输出的过程中，我们会在最初的数据块中，指明当前调用
+                    - code [ref=e800]: tool_calls
+                    - text: 的
+                    - code [ref=e801]: tool_call.id
+                    - text: 和
+                    - code [ref=e802]: tool_call.function.name
+                    - text: ，在后续的数据块中将只输出
+                    - code [ref=e803]: tool_call.function.arguments
+                    - text: ；
+                  - listitem [ref=e804]:
+                    - text: 在流式输出的过程中，如果 Kimi 大模型一次性返回多个
+                    - code [ref=e805]: tool_calls
+                    - text: ，那么我们会额外使用一个名为
+                    - code [ref=e806]: index
+                    - text: 的字段来标识当前
+                    - code [ref=e807]: tool_call
+                    - text: 的索引，以便于你能正确拼接
+                    - code [ref=e808]: tool_call.function.arguments
+                    - text: 参数，我们使用流式输出章节中的代码例子（不使用 SDK 的场合）来说明如何操作：
+                - generic [ref=e809]:
+                  - tablist [ref=e810]:
+                    - tab "python" [selected] [ref=e811] [cursor=pointer]:
+                      - generic [ref=e812]: python
+                    - tab "node.js" [ref=e813] [cursor=pointer]:
+                      - generic [ref=e814]: node.js
+                  - tabpanel [ref=e816]:
+                    - generic [ref=e817]:
+                      - generic [ref=e818]:
+                        - button "报告错误代码" [ref=e820] [cursor=pointer]:
+                          - img [ref=e821]
+                        - button "复制代码块内容" [ref=e824] [cursor=pointer]:
+                          - img [ref=e825]
+                      - code [ref=e831]:
+                        - generic [ref=e832]: tools = [
+                        - generic [ref=e833]: "{"
+                        - generic [ref=e834]: "\"type\": \"function\", # 约定的字段 type，目前支持 function 作为值"
+                        - generic [ref=e835]: "\"function\": { # 当 type 为 function 时，使用 function 字段定义具体的函数内容"
+                        - generic [ref=e836]: "\"name\": \"search\", # 函数的名称，请使用英文大小写字母、数据加上减号和下划线作为函数名称"
+                        - generic [ref=e837]: "\"description\": \"\"\""
+                        - generic [ref=e838]: 通过搜索引擎搜索互联网上的内容。
+                        - generic [ref=e839]: 当你的知识无法回答用户提出的问题，或用户请求你进行联网搜索时，调用此工具。请从与用户的对话中提取用户想要搜索的内容作为 query 参数的值。
+                        - generic [ref=e840]: 搜索结果包含网站的标题、网站的地址（URL）以及网站简介。
+                        - generic [ref=e841]: "\"\"\", # 函数的介绍，在这里写上函数的具体作用以及使用场景，以便 Kimi 大模型能正确地选择使用哪些函数"
+                        - generic [ref=e842]: "\"parameters\": { # 使用 parameters 字段来定义函数接收的参数"
+                        - generic [ref=e843]: "\"type\": \"object\", # 固定使用 type: object 来使 Kimi 大模型生成一个 JSON Object 参数"
+                        - generic [ref=e844]: "\"required\": [\"query\"], # 使用 required 字段告诉 Kimi 大模型哪些参数是必填项"
+                        - generic [ref=e845]: "\"properties\": { # properties 中是具体的参数定义，你可以定义多个参数"
+                        - generic [ref=e846]: "\"query\": { # 在这里，key 是参数名称，value 是参数的具体定义"
+                        - generic [ref=e847]: "\"type\": \"string\", # 使用 type 定义参数类型"
+                        - generic [ref=e848]: "\"description\": \"\"\""
+                        - generic [ref=e849]: 用户搜索的内容，请从用户的提问或聊天上下文中提取。
+                        - generic [ref=e850]: "\"\"\" # 使用 description 描述参数以便 Kimi 大模型更好地生成参数"
+                        - generic [ref=e851]: "}"
+                        - generic [ref=e852]: "}"
+                        - generic [ref=e853]: "}"
+                        - generic [ref=e854]: "}"
+                        - generic [ref=e855]: "},"
+                        - generic [ref=e856]: "]"
+                        - generic [ref=e857]: "header = {"
+                        - generic [ref=e858]: "\"Content-Type\": \"application/json\","
+                        - generic [ref=e859]: "\"Authorization\": f\"Bearer {os.environ.get('MOONSHOT_API_KEY')}\","
+                        - generic [ref=e860]: "}"
+                        - generic [ref=e861]: "data = {"
+                        - generic [ref=e862]: "\"model\": \"kimi-k2.6\","
+                        - generic [ref=e863]: "\"messages\": ["
+                        - generic [ref=e864]: "{\"role\": \"user\", \"content\": \"请联网搜索 Context Caching 技术。\"}"
+                        - generic [ref=e865]: "],"
+                        - generic [ref=e866]: "\"stream\": True,"
+                        - generic [ref=e867]: "\"tools\": tools, # <-- 添加工具调用"
+                        - generic [ref=e868]: "}"
+                        - generic [ref=e869]: "# 使用 httpx 向 Kimi 大模型发出 chat 请求，并获得响应 r"
+                        - generic [ref=e870]: r = httpx.post("https://api.moonshot.cn/v1/chat/completions",
+                        - generic [ref=e871]: headers=header,
+                        - generic [ref=e872]: json=data)
+                        - generic [ref=e873]: "if r.status_code != 200:"
+                        - generic [ref=e874]: raise Exception(r.text)
+                        - generic [ref=e875]: "data: str"
+                        - generic [ref=e876]: "# 在这里，我们预先构建一个 List，用于存放不同的回复消息，由于我们设置了 n=2，因此我们将 List 初始化为 2 个元素"
+                        - generic [ref=e877]: "messages = [{}, {}]"
+                        - generic [ref=e878]: "# 在这里，我们使用了 iter_lines 方法来逐行读取响应体"
+                        - generic [ref=e879]: "for line in r.iter_lines():"
+                        - generic [ref=e880]: "# 去除每一行收尾的空格，以便更好地处理数据块"
+                        - generic [ref=e881]: line = line.strip()
+                        - generic [ref=e882]: "# 接下来我们要处理三种不同的情况："
+                        - generic [ref=e883]: "# 1. 如果当前行是空行，则表明前一个数据块已接收完毕（即前文提到的，通过两个换行符结束数据块传输），我们可以对该数据块进行反序列化，并打印出对应的 content 内容；"
+                        - generic [ref=e884]: "# 2. 如果当前行为非空行，且以 data: 开头，则表明这是一个数据块传输的开始，我们去除 data: 前缀后，首先判断是否是结束符 [DONE]，如果不是，将数据内容保存到 data 变量；"
+                        - generic [ref=e885]: "# 3. 如果当前行为非空行，但不以 data: 开头，则表明当前行仍然归属上一个正在传输的数据块，我们将当前行的内容追加到 data 变量尾部；"
+                        - generic [ref=e886]: "if len(line) == 0:"
+                        - generic [ref=e887]: chunk = json.loads(data)
+                        - generic [ref=e888]: "# 通过循环获取每个数据块中所有的 choice，并获取 index 对应的 message 对象"
+                        - generic [ref=e889]: "for choice in chunk[\"choices\"]:"
+                        - generic [ref=e890]: index = choice["index"]
+                        - generic [ref=e891]: message = messages[index]
+                        - generic [ref=e892]: usage = choice.get("usage")
+                        - generic [ref=e893]: "if usage:"
+                        - generic [ref=e894]: message["usage"] = usage
+                        - generic [ref=e895]: delta = choice["delta"]
+                        - generic [ref=e896]: role = delta.get("role")
+                        - generic [ref=e897]: "if role:"
+                        - generic [ref=e898]: message["role"] = role
+                        - generic [ref=e899]: content = delta.get("content")
+                        - generic [ref=e900]: "if content:"
+                        - generic [ref=e901]: "if \"content\" not in message:"
+                        - generic [ref=e902]: message["content"] = content
+                        - generic [ref=e903]: "else:"
+                        - generic [ref=e904]: message["content"] = message["content"] + content
+                        - generic [ref=e905]: "# 从这里，我们开始处理 tool_calls"
+                        - generic [ref=e906]: "tool_calls = delta.get(\"tool_calls\") # <-- 先判断数据块中是否包含 tool_calls"
+                        - generic [ref=e907]: "if tool_calls:"
+                        - generic [ref=e908]: "if \"tool_calls\" not in message:"
+                        - generic [ref=e909]: "message[\"tool_calls\"] = [] # <-- 如果包含 tool_calls，我们初始化一个列表来保存这些 tool_calls，注意此时的列表中没有任何元素，长度为 0"
+                        - generic [ref=e910]: "for tool_call in tool_calls:"
+                        - generic [ref=e911]: "tool_call_index = tool_call[\"index\"] # <-- 获取当前 tool_call 的 index 索引"
+                        - generic [ref=e912]: if len(message["tool_calls"]) < (
+                        - generic [ref=e913]: "tool_call_index + 1): # <-- 根据 index 索引扩充 tool_calls 列表，以便于我们能通过下标访问到对应的 tool_call"
+                        - generic [ref=e914]: "message[\"tool_calls\"].extend([{}] * (tool_call_index + 1 - len(message[\"tool_calls\"])))"
+                        - generic [ref=e915]: "tool_call_object = message[\"tool_calls\"][tool_call_index] # <-- 根据下标访问对应的 tool_call"
+                        - generic [ref=e916]: tool_call_object["index"] = tool_call_index
+                        - generic [ref=e917]: "# 下面的步骤，是根据数据块中的信息填充每个 tool_call 的 id、type、function 字段"
+                        - generic [ref=e918]: "# 在 function 字段中，又包括 name 和 arguments 字段，arguments 字段会由每个数据块"
+                        - generic [ref=e919]: "# 依次补充，如同 delta.content 字段一般。"
+                        - generic [ref=e920]: tool_call_id = tool_call.get("id")
+                        - generic [ref=e921]: "if tool_call_id:"
+                        - generic [ref=e922]: tool_call_object["id"] = tool_call_id
+                        - generic [ref=e923]: tool_call_type = tool_call.get("type")
+                        - generic [ref=e924]: "if tool_call_type:"
+                        - generic [ref=e925]: tool_call_object["type"] = tool_call_type
+                        - generic [ref=e926]: tool_call_function = tool_call.get("function")
+                        - generic [ref=e927]: "if tool_call_function:"
+                        - generic [ref=e928]: "if \"function\" not in tool_call_object:"
+                        - generic [ref=e929]: "tool_call_object[\"function\"] = {}"
+                        - generic [ref=e930]: tool_call_function_name = tool_call_function.get("name")
+                        - generic [ref=e931]: "if tool_call_function_name:"
+                        - generic [ref=e932]: tool_call_object["function"]["name"] = tool_call_function_name
+                        - generic [ref=e933]: tool_call_function_arguments = tool_call_function.get("arguments")
+                        - generic [ref=e934]: "if tool_call_function_arguments:"
+                        - generic [ref=e935]: "if \"arguments\" not in tool_call_object[\"function\"]:"
+                        - generic [ref=e936]: tool_call_object["function"]["arguments"] = tool_call_function_arguments
+                        - generic [ref=e937]: "else:"
+                        - generic [ref=e938]: tool_call_object["function"]["arguments"] = tool_call_object["function"][
+                        - generic [ref=e939]: "\"arguments\"] + tool_call_function_arguments # <-- 依次补充 function.arguments 字段的值"
+                        - generic [ref=e940]: message["tool_calls"][tool_call_index] = tool_call_object
+                        - generic [ref=e941]: "data = \"\" # 重置 data"
+                        - generic [ref=e942]: "elif line.startswith(\"data: \"):"
+                        - generic [ref=e943]: "data = line.lstrip(\"data: \")"
+                        - generic [ref=e944]: "# 当数据块内容为 [DONE] 时，则表明所有数据块已发送完毕，可断开网络连接"
+                        - generic [ref=e945]: "if data == \"[DONE]\":"
+                        - generic [ref=e946]: break
+                        - generic [ref=e947]: "else:"
+                        - generic [ref=e948]: "data = data + \"\\n\" + line # 我们仍然在追加内容时，为其添加一个换行符，因为这可能是该数据块有意将数据分行展示"
+                        - generic [ref=e949]: "# 在组装完所有 messages 后，我们分别打印其内容"
+                        - generic [ref=e950]: "for index, message in enumerate(messages):"
+                        - generic [ref=e951]: print("index:", index)
+                        - generic [ref=e952]: print("message:", json.dumps(message, ensure_ascii=False))
+                        - generic [ref=e953]: print("")
+                - generic [ref=e954]:
+                  - text: 以下是使用 openai SDK 处理流式输出中的
+                  - code [ref=e955]: tool_calls
+                  - text: 的代码示例：
+                - generic [ref=e956]:
+                  - tablist [ref=e957]:
+                    - tab "python" [selected] [ref=e958] [cursor=pointer]:
+                      - generic [ref=e959]: python
+                    - tab "node.js" [ref=e960] [cursor=pointer]:
+                      - generic [ref=e961]: node.js
+                  - tabpanel [ref=e963]:
+                    - generic [ref=e964]:
+                      - generic [ref=e965]:
+                        - button "报告错误代码" [ref=e967] [cursor=pointer]:
+                          - img [ref=e968]
+                        - button "复制代码块内容" [ref=e971] [cursor=pointer]:
+                          - img [ref=e972]
+                      - code [ref=e978]:
+                        - generic [ref=e979]: from openai import OpenAI
+                        - generic [ref=e980]: client = OpenAI(
+                        - generic [ref=e981]: api_key=os.environ.get("MOONSHOT_API_KEY"),
+                        - generic [ref=e982]: base_url="https://api.moonshot.cn/v1",
+                        - generic [ref=e983]: )
+                        - generic [ref=e984]: tools = [
+                        - generic [ref=e985]: "{"
+                        - generic [ref=e986]: "\"type\": \"function\", # 约定的字段 type，目前支持 function 作为值"
+                        - generic [ref=e987]: "\"function\": { # 当 type 为 function 时，使用 function 字段定义具体的函数内容"
+                        - generic [ref=e988]: "\"name\": \"search\", # 函数的名称，请使用英文大小写字母、数据加上减号和下划线作为函数名称"
+                        - generic [ref=e989]: "\"description\": \"\"\""
+                        - generic [ref=e990]: 通过搜索引擎搜索互联网上的内容。
+                        - generic [ref=e991]: 当你的知识无法回答用户提出的问题，或用户请求你进行联网搜索时，调用此工具。请从与用户的对话中提取用户想要搜索的内容作为 query 参数的值。
+                        - generic [ref=e992]: 搜索结果包含网站的标题、网站的地址（URL）以及网站简介。
+                        - generic [ref=e993]: "\"\"\", # 函数的介绍，在这里写上函数的具体作用以及使用场景，以便 Kimi 大模型能正确地选择使用哪些函数"
+                        - generic [ref=e994]: "\"parameters\": { # 使用 parameters 字段来定义函数接收的参数"
+                        - generic [ref=e995]: "\"type\": \"object\", # 固定使用 type: object 来使 Kimi 大模型生成一个 JSON Object 参数"
+                        - generic [ref=e996]: "\"required\": [\"query\"], # 使用 required 字段告诉 Kimi 大模型哪些参数是必填项"
+                        - generic [ref=e997]: "\"properties\": { # properties 中是具体的参数定义，你可以定义多个参数"
+                        - generic [ref=e998]: "\"query\": { # 在这里，key 是参数名称，value 是参数的具体定义"
+                        - generic [ref=e999]: "\"type\": \"string\", # 使用 type 定义参数类型"
+                        - generic [ref=e1000]: "\"description\": \"\"\""
+                        - generic [ref=e1001]: 用户搜索的内容，请从用户的提问或聊天上下文中提取。
+                        - generic [ref=e1002]: "\"\"\" # 使用 description 描述参数以便 Kimi 大模型更好地生成参数"
+                        - generic [ref=e1003]: "}"
+                        - generic [ref=e1004]: "}"
+                        - generic [ref=e1005]: "}"
+                        - generic [ref=e1006]: "}"
+                        - generic [ref=e1007]: "},"
+                        - generic [ref=e1008]: "]"
+                        - generic [ref=e1009]: completion = client.chat.completions.create(
+                        - generic [ref=e1010]: model="kimi-k2.6",
+                        - generic [ref=e1011]: messages=[
+                        - generic [ref=e1012]: "{\"role\": \"user\", \"content\": \"请联网搜索 Context Caching 技术。\"}"
+                        - generic [ref=e1013]: "],"
+                        - generic [ref=e1014]: stream=True,
+                        - generic [ref=e1015]: "tools=tools, # <-- 添加工具调用"
+                        - generic [ref=e1016]: )
+                        - generic [ref=e1017]: "# 在这里，我们预先构建一个 List，用于存放不同的回复消息，由于我们设置了 n=2，因此我们将 List 初始化为 2 个元素"
+                        - generic [ref=e1018]: "messages = [{}, {}]"
+                        - generic [ref=e1019]: "for chunk in completion:"
+                        - generic [ref=e1020]: "# 通过循环获取每个数据块中所有的 choice，并获取 index 对应的 message 对象"
+                        - generic [ref=e1021]: "for choice in chunk.choices:"
+                        - generic [ref=e1022]: index = choice.index
+                        - generic [ref=e1023]: message = messages[index]
+                        - generic [ref=e1024]: delta = choice.delta
+                        - generic [ref=e1025]: role = delta.role
+                        - generic [ref=e1026]: "if role:"
+                        - generic [ref=e1027]: message["role"] = role
+                        - generic [ref=e1028]: content = delta.content
+                        - generic [ref=e1029]: "if content:"
+                        - generic [ref=e1030]: "if \"content\" not in message:"
+                        - generic [ref=e1031]: message["content"] = content
+                        - generic [ref=e1032]: "else:"
+                        - generic [ref=e1033]: message["content"] = message["content"] + content
+                        - generic [ref=e1034]: "# 从这里，我们开始处理 tool_calls"
+                        - generic [ref=e1035]: "tool_calls = delta.tool_calls # <-- 先判断数据块中是否包含 tool_calls"
+                        - generic [ref=e1036]: "if tool_calls:"
+                        - generic [ref=e1037]: "if \"tool_calls\" not in message:"
+                        - generic [ref=e1038]: "message[\"tool_calls\"] = [] # <-- 如果包含 tool_calls，我们初始化一个列表来保存这些 tool_calls，注意此时的列表中没有任何元素，长度为 0"
+                        - generic [ref=e1039]: "for tool_call in tool_calls:"
+                        - generic [ref=e1040]: "tool_call_index = tool_call.index # <-- 获取当前 tool_call 的 index 索引"
+                        - generic [ref=e1041]: if len(message["tool_calls"]) < (
+                        - generic [ref=e1042]: "tool_call_index + 1): # <-- 根据 index 索引扩充 tool_calls 列表，以便于我们能通过下标访问到对应的 tool_call"
+                        - generic [ref=e1043]: "message[\"tool_calls\"].extend([{}] * (tool_call_index + 1 - len(message[\"tool_calls\"])))"
+                        - generic [ref=e1044]: "tool_call_object = message[\"tool_calls\"][tool_call_index] # <-- 根据下标访问对应的 tool_call"
+                        - generic [ref=e1045]: tool_call_object["index"] = tool_call_index
+                        - generic [ref=e1046]: "# 下面的步骤，是根据数据块中的信息填充每个 tool_call 的 id、type、function 字段"
+                        - generic [ref=e1047]: "# 在 function 字段中，又包括 name 和 arguments 字段，arguments 字段会由每个数据块"
+                        - generic [ref=e1048]: "# 依次补充，如同 delta.content 字段一般。"
+                        - generic [ref=e1049]: tool_call_id = tool_call.id
+                        - generic [ref=e1050]: "if tool_call_id:"
+                        - generic [ref=e1051]: tool_call_object["id"] = tool_call_id
+                        - generic [ref=e1052]: tool_call_type = tool_call.type
+                        - generic [ref=e1053]: "if tool_call_type:"
+                        - generic [ref=e1054]: tool_call_object["type"] = tool_call_type
+                        - generic [ref=e1055]: tool_call_function = tool_call.function
+                        - generic [ref=e1056]: "if tool_call_function:"
+                        - generic [ref=e1057]: "if \"function\" not in tool_call_object:"
+                        - generic [ref=e1058]: "tool_call_object[\"function\"] = {}"
+                        - generic [ref=e1059]: tool_call_function_name = tool_call_function.name
+                        - generic [ref=e1060]: "if tool_call_function_name:"
+                        - generic [ref=e1061]: tool_call_object["function"]["name"] = tool_call_function_name
+                        - generic [ref=e1062]: tool_call_function_arguments = tool_call_function.arguments
+                        - generic [ref=e1063]: "if tool_call_function_arguments:"
+                        - generic [ref=e1064]: "if \"arguments\" not in tool_call_object[\"function\"]:"
+                        - generic [ref=e1065]: tool_call_object["function"]["arguments"] = tool_call_function_arguments
+                        - generic [ref=e1066]: "else:"
+                        - generic [ref=e1067]: tool_call_object["function"]["arguments"] = tool_call_object["function"][
+                        - generic [ref=e1068]: "\"arguments\"] + tool_call_function_arguments # <-- 依次补充 function.arguments 字段的值"
+                        - generic [ref=e1069]: message["tool_calls"][tool_call_index] = tool_call_object
+                        - generic [ref=e1070]: "# 在组装完所有 messages 后，我们分别打印其内容"
+                        - generic [ref=e1071]: "for index, message in enumerate(messages):"
+                        - generic [ref=e1072]: print("index:", index)
+                        - generic [ref=e1073]: print("message:", json.dumps(message, ensure_ascii=False))
+                        - generic [ref=e1074]: print("")
+                - heading "导航到标题 关于 tool_calls 和 function_call" [level=3] [ref=e1075]:
+                  - link "导航到标题" [ref=e1076] [cursor=pointer]:
+                    - /url: "#关于-tool_calls-和-function_call"
+                    - img [ref=e1078]
+                  - generic [ref=e1080] [cursor=pointer]:
+                    - text: 关于
+                    - code [ref=e1081]: tool_calls
+                    - text: 和
+                    - code [ref=e1082]: function_call
+                - generic [ref=e1083]:
+                  - code [ref=e1084]: tool_calls
+                  - text: 是
+                  - code [ref=e1085]: function_call
+                  - text: 的进阶版，由于 openai 已将
+                  - code [ref=e1086]: function_call
+                  - text: 等参数（例如
+                  - code [ref=e1087]: functions
+                  - text: ）标记为“已废弃”，因此我们的 API 将不再支持
+                  - code [ref=e1088]: function_call
+                  - text: 。你可以考虑用
+                  - code [ref=e1089]: tool_calls
+                  - text: 代替
+                  - code [ref=e1090]: function_call
+                  - text: ，相比于
+                  - code [ref=e1091]: function_call
+                  - text: ，
+                  - code [ref=e1092]: tool_calls
+                  - text: 有以下几个优点：
+                - list [ref=e1093]:
+                  - listitem [ref=e1094]:
+                    - text: 支持并行调用，Kimi 大模型可以一次返回多个
+                    - code [ref=e1095]: tool_calls
+                    - text: ，你可以在代码中使用并发的方式同时调用这些
+                    - code [ref=e1096]: tool_call
+                    - text: 以减少时间消耗；
+                  - listitem [ref=e1097]:
+                    - text: 对于没有依赖关系的
+                    - code [ref=e1098]: tool_calls
+                    - text: ，Kimi 大模型也会倾向于并行调用，这相比于原顺序调用的
+                    - code [ref=e1099]: function_call
+                    - text: ，在一定程度上降低了 Tokens 消耗；
+                - heading "导航到标题 关于 content" [level=3] [ref=e1100]:
+                  - link "导航到标题" [ref=e1101] [cursor=pointer]:
+                    - /url: "#关于-content"
+                    - img [ref=e1103]
+                  - generic [ref=e1105] [cursor=pointer]:
+                    - text: 关于
+                    - code [ref=e1106]: content
+                - generic [ref=e1107]:
+                  - text: 在使用工具调用
+                  - code [ref=e1108]: tool_calls
+                  - text: 的过程中，你可能会发现，在
+                  - code [ref=e1109]: finish_reason=tool_calls
+                  - text: 的情况下，偶尔会出现
+                  - code [ref=e1110]: message.content
+                  - text: 字段不为空的情况，通常这里的
+                  - code [ref=e1111]: content
+                  - text: 内容是 Kimi 大模型在解释当前需要调用哪些工具和为什么需要调用这些工具。它的意义在于，如果你的工具调用过程耗时很长，或是完成一轮对话需要串行调用多次工具，那么在调用工具前给予用户一段描述性的语句，能减少用户因为等待而产生的焦虑或不满情绪，同时，向用户说明当前调用了哪些工具和为什么调用工具，也有助于用户理解整个工具调用的流程，并及时给予干预和矫正（例如用户认为当前工具选择错误，可以及时终止工具调用，或是在下轮对话中通过提示词矫正模型的工具选择）。
+                - heading "导航到标题 关于 Tokens" [level=3] [ref=e1112]:
+                  - link "导航到标题" [ref=e1113] [cursor=pointer]:
+                    - /url: "#关于-tokens"
+                    - img [ref=e1115]
+                  - generic [ref=e1117] [cursor=pointer]: 关于 Tokens
+                - generic [ref=e1118]:
+                  - code [ref=e1119]: tools
+                  - text: 参数中的内容也会被计算在总 Tokens 中，请确保
+                  - code [ref=e1120]: tools
+                  - text: 、
+                  - code [ref=e1121]: messages
+                  - text: 中的 Tokens 总数合计不超过模型的上下文窗口大小。
+                - heading "导航到标题 关于消息布局" [level=3] [ref=e1122]:
+                  - link "导航到标题" [ref=e1123] [cursor=pointer]:
+                    - /url: "#关于消息布局"
+                    - img [ref=e1125]
+                  - generic [ref=e1127] [cursor=pointer]: 关于消息布局
+                - generic [ref=e1128]: 在使用工具调用的场景下，我们的消息不再是：
+                - generic [ref=e1129]:
+                  - generic [ref=e1130]:
+                    - button "报告错误代码" [ref=e1132] [cursor=pointer]:
+                      - img [ref=e1133]
+                    - button "复制代码块内容" [ref=e1136] [cursor=pointer]:
+                      - img [ref=e1137]
+                  - code [ref=e1143]:
+                    - generic [ref=e1144]: "system: ..."
+                    - generic [ref=e1145]: "user: ..."
+                    - generic [ref=e1146]: "assistant: ..."
+                    - generic [ref=e1147]: "user: ..."
+                    - generic [ref=e1148]: "assistant: ..."
+                - generic [ref=e1149]: 这样排布，而是会变成形似
+                - generic [ref=e1150]:
+                  - generic [ref=e1151]:
+                    - button "报告错误代码" [ref=e1153] [cursor=pointer]:
+                      - img [ref=e1154]
+                    - button "复制代码块内容" [ref=e1157] [cursor=pointer]:
+                      - img [ref=e1158]
+                  - code [ref=e1164]:
+                    - generic [ref=e1165]: "system: ..."
+                    - generic [ref=e1166]: "user: ..."
+                    - generic [ref=e1167]: "assistant: ..."
+                    - generic [ref=e1168]: "tool: ..."
+                    - generic [ref=e1169]: "tool: ..."
+                    - generic [ref=e1170]: "assistant: ..."
+                - generic [ref=e1171]:
+                  - text: 这样的排布，需要注意的是，当 Kimi 大模型生成了
+                  - code [ref=e1172]: tool_calls
+                  - text: 时，请确保每一个
+                  - code [ref=e1173]: tool_call
+                  - text: 都有对应的
+                  - code [ref=e1174]: role=tool
+                  - text: 的 message，并且这条 message 设置了正确的
+                  - code [ref=e1175]: tool_call_id
+                  - text: ，如果
+                  - code [ref=e1176]: role=tool
+                  - text: 的 messages 消息数量与
+                  - code [ref=e1177]: tool_calls
+                  - text: 的数量不一致会导致错误；如果
+                  - code [ref=e1178]: role=tool
+                  - text: 的 messages 中的
+                  - code [ref=e1179]: tool_call_id
+                  - text: 与
+                  - code [ref=e1180]: tool_calls
+                  - text: 中的
+                  - code [ref=e1181]: tool_call.id
+                  - text: 无法对应也会导致错误。
+                - heading "导航到标题 如果你遇到 tool_call_id not found 错误" [level=3] [ref=e1182]:
+                  - link "导航到标题" [ref=e1183] [cursor=pointer]:
+                    - /url: "#如果你遇到-tool_call_id-not-found-错误"
+                    - img [ref=e1185]
+                  - generic [ref=e1187] [cursor=pointer]:
+                    - text: 如果你遇到
+                    - code [ref=e1188]: tool_call_id not found
+                    - text: 错误
+                - generic [ref=e1189]:
+                  - text: 如果你遇到
+                  - code [ref=e1190]: tool_call_id not found
+                  - text: 错误，可能是由于你未将 Kimi API 返回的
+                  - code [ref=e1191]: role=assistant
+                  - text: 消息添加到 messages 列表中，正确的消息序列应该看起来像这样：
+                - generic [ref=e1192]:
+                  - generic [ref=e1193]:
+                    - button "报告错误代码" [ref=e1195] [cursor=pointer]:
+                      - img [ref=e1196]
+                    - button "复制代码块内容" [ref=e1199] [cursor=pointer]:
+                      - img [ref=e1200]
+                  - code [ref=e1206]:
+                    - generic [ref=e1207]: "system: ..."
+                    - generic [ref=e1208]: "user: ..."
+                    - generic [ref=e1209]: "assistant: ... # <-- 也许你并未将这一条 assistant message 添加到 messages 列表中"
+                    - generic [ref=e1210]: "tool: ..."
+                    - generic [ref=e1211]: "tool: ..."
+                    - generic [ref=e1212]: "assistant: ..."
+                - generic [ref=e1213]:
+                  - text: 你可以在每次收到 Kimi API 的返回值后，都执行
+                  - code [ref=e1214]: messages.append(message)
+                  - text: 来将 Kimi API 返回的消息添加到消息列表中，以避免出现
+                  - code [ref=e1215]: tool_call_id not found
+                  - text: 错误。
+                - emphasis [ref=e1217]:
+                  - text: 注意：添加到 messages 列表中位于
+                  - code [ref=e1218]: role=tool
+                  - text: 的 message 之前的 assistant messages，必须完整包含 Kimi API 返回的
+                  - code [ref=e1219]: tool_calls
+                  - text: 字段及字段值。我们推荐直接将 Kimi API 返回的
+                  - code [ref=e1220]: choice.message
+                  - text: “原封不动”地添加到 messages 列表中，以避免可能产生的错误。
+              - generic [ref=e1222]:
+                - paragraph [ref=e1223]: 此页面对您有帮助吗？
+                - generic [ref=e1225]:
+                  - button "是" [ref=e1226] [cursor=pointer]:
+                    - img [ref=e1227]
+                    - generic [ref=e1229]: 是
+                  - button "否" [ref=e1230] [cursor=pointer]:
+                    - img [ref=e1231]
+                    - generic [ref=e1233]: 否
+              - generic [ref=e1234]:
+                - link "Batch API 指南" [ref=e1235] [cursor=pointer]:
+                  - /url: /docs/guide/use-batch-api
+                  - img [ref=e1236]
+                  - generic [ref=e1238]: Batch API 指南
+                - link "联网搜索工具" [ref=e1239] [cursor=pointer]:
+                  - /url: /docs/guide/use-web-search
+                  - generic [ref=e1240]: 联网搜索工具
+                  - img [ref=e1241]
+              - link "github" [ref=e1245] [cursor=pointer]:
+                - /url: https://github.com/MoonshotAI
+                - generic [ref=e1246]: github
+                - img [ref=e1247]
+  - alert [ref=e1248]

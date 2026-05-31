@@ -219,6 +219,31 @@ func OpenaiHandler(c *gin.Context, info *relaycommon.RelayInfo, resp *http.Respo
 		return nil, types.NewOpenAIError(err, types.ErrorCodeBadResponseBody, http.StatusInternalServerError)
 	}
 
+	// Extract reasoning from reasoning_details (MiniMax) and <think> tags in content.
+	for i := range simpleResponse.Choices {
+		msg := &simpleResponse.Choices[i].Message
+		// Populate ReasoningContent from reasoning_details if not already set.
+		if msg.ReasoningContent == nil && msg.Reasoning == nil && msg.ReasoningDetails != nil {
+			if text := dto.ExtractReasoningFromDetails(msg.ReasoningDetails); text != "" {
+				msg.ReasoningContent = &text
+			}
+		}
+		// Extract <think>...</think> block from content as reasoning.
+		if msg.ReasoningContent == nil && msg.Reasoning == nil {
+			if contentStr, ok := msg.Content.(string); ok {
+				if thinkStart := strings.Index(contentStr, "<think>"); thinkStart >= 0 {
+					if thinkEnd := strings.Index(contentStr[thinkStart:], "</think>"); thinkEnd > 0 {
+						thinkContent := contentStr[thinkStart+len("<think>") : thinkStart+thinkEnd]
+						rest := contentStr[thinkStart+thinkEnd+len("</think>"):]
+						rest = strings.TrimLeft(rest, "\n")
+						msg.ReasoningContent = &thinkContent
+						msg.Content = rest
+					}
+				}
+			}
+		}
+	}
+
 	if oaiError := simpleResponse.GetOpenAIError(); oaiError != nil && oaiError.Type != "" {
 		return nil, types.WithOpenAIError(*oaiError, resp.StatusCode)
 	}

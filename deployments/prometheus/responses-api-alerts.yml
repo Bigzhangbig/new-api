@@ -1,0 +1,133 @@
+groups:
+  - name: responses-api
+    rules:
+      # High error rate alert
+      - alert: ResponsesAPIHighErrorRate
+        expr: |
+          sum(rate(newapi_responses_requests_total{status="error"}[5m])) by (model)
+          /
+          sum(rate(newapi_responses_requests_total[5m])) by (model)
+          > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Responses API high error rate for {{ $labels.model }}"
+          description: |
+            Error rate is {{ $value | humanizePercentage }} (threshold: 5%)
+            Model: {{ $labels.model }}
+
+      # Very high error rate alert
+      - alert: ResponsesAPICriticalErrorRate
+        expr: |
+          sum(rate(newapi_responses_requests_total{status="error"}[5m])) by (model)
+          /
+          sum(rate(newapi_responses_requests_total[5m])) by (model)
+          > 0.20
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Responses API critical error rate for {{ $labels.model }}"
+          description: |
+            Error rate is {{ $value | humanizePercentage }} (threshold: 20%)
+            Model: {{ $labels.model }}
+
+      # High latency alert
+      - alert: ResponsesAPIHighLatency
+        expr: |
+          histogram_quantile(0.95, sum(rate(newapi_responses_request_duration_seconds_bucket[5m])) by (le, model))
+          > 30
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Responses API high latency for {{ $labels.model }}"
+          description: |
+            P95 latency is {{ $value }}s (threshold: 30s)
+            Model: {{ $labels.model }}
+
+      # Very high latency alert
+      - alert: ResponsesAPICriticalLatency
+        expr: |
+          histogram_quantile(0.95, sum(rate(newapi_responses_request_duration_seconds_bucket[5m])) by (le, model))
+          > 60
+        for: 3m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Responses API critical latency for {{ $labels.model }}"
+          description: |
+            P95 latency is {{ $value }}s (threshold: 60s)
+            Model: {{ $labels.model }}
+
+      # Low conversion success rate alert
+      - alert: ResponsesAPILowConversionRate
+        expr: |
+          sum(rate(newapi_responses_conversion_success_total[5m])) by (model)
+          /
+          (sum(rate(newapi_responses_conversion_success_total[5m])) by (model) + sum(rate(newapi_responses_conversion_error_total[5m])) by (model))
+          < 0.95
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Responses API low conversion success rate for {{ $labels.model }}"
+          description: |
+            Conversion success rate is {{ $value | humanizePercentage }} (threshold: 95%)
+            Model: {{ $labels.model }}
+
+      # No requests for 10 minutes (potential service down)
+      - alert: ResponsesAPINoTraffic
+        expr: |
+          sum(rate(newapi_responses_requests_total[5m])) by (model) == 0
+        for: 10m
+        labels:
+          severity: info
+        annotations:
+          summary: "No traffic for Responses API model {{ $labels.model }}"
+          description: |
+            No requests received for model {{ $labels.model }} in the last 10 minutes.
+
+      # Tool execution errors
+      - alert: ResponsesAPIToolExecutionErrors
+        expr: |
+          sum(rate(newapi_responses_tool_executions_total{status="error"}[5m])) by (tool_name)
+          > 0.1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High tool execution error rate for {{ $labels.tool_name }}"
+          description: |
+            Tool error rate is {{ $value }} ops/s (threshold: 0.1 ops/s)
+            Tool: {{ $labels.tool_name }}
+
+      # Session load/save failures
+      - alert: ResponsesAPISessionFailures
+        expr: |
+          sum(rate(newapi_responses_session_load_total{status="error"}[5m]))
+          + sum(rate(newapi_responses_session_save_total{status="error"}[5m]))
+          > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Responses API session operation failures"
+          description: |
+            Session operation error rate is {{ $value }} ops/s (threshold: 0.05 ops/s)
+
+      # High iteration count (possible infinite loop)
+      - alert: ResponsesAPILoopDetected
+        expr: |
+          histogram_quantile(0.95, sum(rate(newapi_responses_iteration_count_bucket[5m])) by (le, model))
+          > 8
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High tool loop iteration count for {{ $labels.model }}"
+          description: |
+            P95 iteration count is {{ $value }} (threshold: 8)
+            Model: {{ $labels.model }}
+            This may indicate a tool execution loop issue.

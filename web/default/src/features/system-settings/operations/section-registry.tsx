@@ -23,6 +23,7 @@ import { WorkerSettingsSection } from '../integrations/worker-settings-section'
 import { LogSettingsSection } from '../maintenance/log-settings-section'
 import { PerformanceSection } from '../maintenance/performance-section'
 import { UpdateCheckerSection } from '../maintenance/update-checker-section'
+import { ToolkitSettingsSection } from './toolkit-settings-section'
 import type { OperationsSettings } from '../types'
 import { createSectionRegistry } from '../utils/section-registry'
 
@@ -149,6 +150,13 @@ const OPERATIONS_SECTIONS = [
         currentVersion={currentVersion}
         startTime={startTime}
       />
+    ),
+  },
+  {
+    id: 'toolkit',
+    titleKey: 'Built-in Toolkit',
+    build: (settings: OperationsSettings) => (
+      <ToolkitSettingsSection defaultValues={settings} />
     ),
   },
 ] as const

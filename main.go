@@ -21,6 +21,7 @@ import (
 	"github.com/QuantumNous/new-api/oauth"
 	perfmetrics "github.com/QuantumNous/new-api/pkg/perf_metrics"
 	"github.com/QuantumNous/new-api/relay"
+	"github.com/QuantumNous/new-api/relay/toolkit"
 	"github.com/QuantumNous/new-api/router"
 	"github.com/QuantumNous/new-api/service"
 	_ "github.com/QuantumNous/new-api/setting/performance_setting"
@@ -65,6 +66,7 @@ func main() {
 	}
 
 	defer func() {
+		toolkit.Manager.Shutdown()
 		err := model.CloseDB()
 		if err != nil {
 			common.FatalLog("failed to close database: " + err.Error())
@@ -99,6 +101,12 @@ func main() {
 
 	// 热更新配置
 	go model.SyncOptions(common.SyncFrequency)
+
+	// Initialize toolkit manager (config persistence, hot-reload, usage tracking)
+	toolkit.Manager.Init()
+
+	// Start background cleanup of expired responses sessions
+	service.StartSessionCleanup()
 
 	// 数据看板
 	go model.UpdateQuotaData()

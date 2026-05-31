@@ -243,38 +243,14 @@ func (a *Adaptor) ConvertOpenAIRequest(c *gin.Context, info *relaycommon.RelayIn
 			info.UpstreamModelName = strings.TrimSuffix(info.UpstreamModelName, "-thinking")
 			request.Model = info.UpstreamModelName
 			if len(request.Reasoning) == 0 {
-				reasoning := map[string]any{
-					"enabled": true,
-				}
-				if request.ReasoningEffort != "" && request.ReasoningEffort != "none" {
-					reasoning["effort"] = request.ReasoningEffort
-				}
-				marshal, err := common.Marshal(reasoning)
-				if err != nil {
-					return nil, fmt.Errorf("error marshalling reasoning: %w", err)
-				}
-				request.Reasoning = marshal
-			}
-			// 清空多余的ReasoningEffort
-			request.ReasoningEffort = ""
-		} else {
-			if len(request.Reasoning) == 0 {
-				// 适配 OpenAI 的 ReasoningEffort 格式
-				if request.ReasoningEffort != "" {
-					reasoning := map[string]any{
-						"enabled": true,
-					}
-					if request.ReasoningEffort != "none" {
-						reasoning["effort"] = request.ReasoningEffort
-						marshal, err := common.Marshal(reasoning)
-						if err != nil {
-							return nil, fmt.Errorf("error marshalling reasoning: %w", err)
-						}
-						request.Reasoning = marshal
-					}
+				if request.ReasoningEffort == "" || request.ReasoningEffort == "none" {
+					request.ReasoningEffort = "high"
 				}
 			}
-			request.ReasoningEffort = ""
+		}
+		// 使用统一的 reasoning config 系统转换 ReasoningEffort → Reasoning
+		if len(request.Reasoning) == 0 {
+			channel.ApplyReasoningToChatRequest(channel.GetProviderReasoningConfig(info.ChannelType), request, request.ReasoningEffort)
 		}
 
 		// https://docs.anthropic.com/en/api/openai-sdk#extended-thinking-support

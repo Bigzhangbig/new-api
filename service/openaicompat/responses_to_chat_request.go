@@ -5,9 +5,11 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"strings"
 
 	"github.com/QuantumNous/new-api/common"
 	"github.com/QuantumNous/new-api/dto"
+	relaycommon "github.com/QuantumNous/new-api/relay/common"
 )
 
 // ResponsesRequestToChatCompletionsRequest converts an OpenAI Responses API request
@@ -86,6 +88,14 @@ func ResponsesRequestToChatCompletionsRequest(req *dto.OpenAIResponsesRequest, p
 	// tool_choice: direct passthrough
 	if len(req.ToolChoice) > 0 {
 		out.ToolChoice = req.ToolChoice
+	}
+
+	// parallel_tool_calls: pass through to Chat Completions
+	if len(req.ParallelToolCalls) > 0 {
+		var parallel bool
+		if err := common.Unmarshal(req.ParallelToolCalls, &parallel); err == nil {
+			out.ParallelTooCalls = &parallel
+		}
 	}
 
 	// max_output_tokens -> max_completion_tokens
@@ -170,6 +180,11 @@ func convertResponsesInputToMessages(input json.RawMessage) ([]dto.Message, erro
 	}
 
 	var messages []dto.Message
+	// lateSystem collects system/developer messages that appear mid-sequence
+	// (between tool_calls and their outputs). These are relocated to the front
+	// to avoid breaking the assistant(tool_calls) -> tool message ordering
+	// required by most Chat Completions providers.
+	var lateSystem []string
 
 	for _, item := range items {
 		itemType, _ := item["type"].(string)
@@ -193,8 +208,71 @@ func convertResponsesInputToMessages(input json.RawMessage) ([]dto.Message, erro
 			continue
 		}
 
+		// custom_tool_call -> same as function_call (freeform tool wrapped as tool_call)
+		if itemType == "custom_tool_call" {
+			tc := buildToolCallFromCustomToolCall(item)
+			if tc == nil {
+				continue
+			}
+			if len(messages) > 0 && messages[len(messages)-1].Role == "assistant" {
+				appendToolCall(&messages[len(messages)-1], tc)
+			} else {
+				msg := dto.Message{Role: "assistant", Content: ""}
+				appendToolCall(&msg, tc)
+				messages = append(messages, msg)
+			}
+			continue
+		}
+
 		// function_call_output -> tool role message
 		if itemType == "function_call_output" {
+			callID, _ := item["call_id"].(string)
+			output := extractOutputText(item["output"])
+
+			// If no preceding function_call for this call_id, restore from cache.
+			if callID != "" {
+				hasPrecedingCall := false
+				for _, prevMsg := range messages {
+					if prevMsg.Role != "assistant" {
+						continue
+					}
+					for _, tc := range prevMsg.ParseToolCalls() {
+						if tc.ID == callID {
+							hasPrecedingCall = true
+							break
+						}
+					}
+					if hasPrecedingCall {
+						break
+					}
+				}
+
+				if !hasPrecedingCall {
+					if cached := relaycommon.GetFunctionCallCache().LookupByCallID(callID); cached != nil {
+						msg := dto.Message{Role: "assistant", Content: ""}
+						appendToolCall(&msg, &dto.ToolCallRequest{
+							ID:   cached.CallID,
+							Type: "function",
+							Function: dto.FunctionRequest{
+								Name:      cached.Name,
+								Arguments: cached.Arguments,
+							},
+						})
+						messages = append(messages, msg)
+					}
+				}
+			}
+
+			messages = append(messages, dto.Message{
+				Role:       "tool",
+				ToolCallId: callID,
+				Content:    output,
+			})
+			continue
+		}
+
+		// custom_tool_call_output -> tool role message (same as function_call_output)
+		if itemType == "custom_tool_call_output" {
 			callID, _ := item["call_id"].(string)
 			output := extractOutputText(item["output"])
 			messages = append(messages, dto.Message{
@@ -208,6 +286,17 @@ func convertResponsesInputToMessages(input json.RawMessage) ([]dto.Message, erro
 		// Message items (role=user or role=assistant)
 		if role == "" {
 			// Items without a role and without a known type are skipped.
+			continue
+		}
+
+		// System/developer messages interspersed in tool call sequences are
+		// collected as "late system" and relocated to the front of the messages
+		// array to avoid breaking assistant(tool_calls) -> tool ordering.
+		if role == "system" || role == "developer" {
+			text := extractTextContent(item["content"])
+			if text != "" {
+				lateSystem = append(lateSystem, text)
+			}
 			continue
 		}
 
@@ -247,6 +336,30 @@ func convertResponsesInputToMessages(input json.RawMessage) ([]dto.Message, erro
 				msg.Content = content
 			}
 			messages = append(messages, msg)
+		}
+	}
+
+	// Relocate late system/developer messages to the front.
+	// These are system messages that appeared mid-sequence in the input array
+	// (between tool_calls and their outputs). Moving them to the front prevents
+	// breaking the assistant(tool_calls) -> tool message ordering.
+	if len(lateSystem) > 0 {
+		merged := strings.Join(lateSystem, "\n\n")
+		// Find the first system message and merge into it, or prepend a new one.
+		found := false
+		for i := range messages {
+			if messages[i].Role == "system" {
+				if existing, ok := messages[i].Content.(string); ok && existing != "" {
+					messages[i].Content = existing + "\n\n" + merged
+				} else {
+					messages[i].Content = merged
+				}
+				found = true
+				break
+			}
+		}
+		if !found {
+			messages = append([]dto.Message{{Role: "system", Content: merged}}, messages...)
 		}
 	}
 
@@ -405,6 +518,65 @@ func buildToolCallFromFunctionCall(item map[string]any) *dto.ToolCallRequest {
 	}
 }
 
+// buildToolCallFromCustomToolCall converts a custom_tool_call input item to a
+// ToolCallRequest. The freeform input text is wrapped as {"input": "..."} JSON
+// arguments, matching the proxy tool schema used during request conversion.
+func buildToolCallFromCustomToolCall(item map[string]any) *dto.ToolCallRequest {
+	name, _ := item["name"].(string)
+	if name == "" {
+		return nil
+	}
+	callID, _ := item["call_id"].(string)
+	input := extractTextContent(item["input"])
+	// Wrap freeform input as JSON {"input": "..."} to match the proxy tool schema
+	wrappedArgs, _ := common.Marshal(map[string]string{"input": input})
+
+	return &dto.ToolCallRequest{
+		ID:   callID,
+		Type: "function",
+		Function: dto.FunctionRequest{
+			Name:      name,
+			Arguments: string(wrappedArgs),
+		},
+	}
+}
+
+// extractTextContent extracts a plain string from a content value that may be
+// a string, a content part array, or other type.
+func extractTextContent(content any) string {
+	if content == nil {
+		return ""
+	}
+	switch v := content.(type) {
+	case string:
+		return v
+	case []any:
+		// Extract text from input_text/text content parts
+		var parts []string
+		for _, part := range v {
+			pm, ok := part.(map[string]any)
+			if !ok {
+				continue
+			}
+			if text, ok := pm["text"].(string); ok {
+				parts = append(parts, text)
+			}
+		}
+		return strings.Join(parts, "")
+	default:
+		b, err := common.Marshal(content)
+		if err != nil {
+			return ""
+		}
+		if common.GetJsonType(b) == "string" {
+			var s string
+			_ = common.Unmarshal(b, &s)
+			return s
+		}
+		return ""
+	}
+}
+
 // appendToolCall appends a tool call to a message's ToolCalls field.
 func appendToolCall(msg *dto.Message, tc *dto.ToolCallRequest) {
 	existing := msg.ParseToolCalls()
@@ -432,12 +604,21 @@ func extractOutputText(v any) string {
 	return string(b)
 }
 
+// maxNamespaceDepth prevents infinite recursion when expanding nested namespaces.
+const maxNamespaceDepth = 5
+
 // convertResponsesToolsToChatToolsFiltered converts Responses API tools to Chat
 // Completions format. Known non-function tool types (web_search_preview,
 // web_search, local_shell, shell, file_search, code_interpreter) are converted
 // to equivalent function tools. Truly unknown tool types are filtered out.
 // It returns the converted tools and a list of filtered tool type names.
 func convertResponsesToolsToChatToolsFiltered(tools json.RawMessage) ([]dto.ToolCallRequest, []string, error) {
+	return convertResponsesToolsToChatToolsFilteredWithDepth(tools, 0)
+}
+
+// convertResponsesToolsToChatToolsFilteredWithDepth is the recursive implementation
+// with depth tracking to prevent infinite namespace nesting.
+func convertResponsesToolsToChatToolsFilteredWithDepth(tools json.RawMessage, depth int) ([]dto.ToolCallRequest, []string, error) {
 	var toolMaps []map[string]any
 	if err := common.Unmarshal(tools, &toolMaps); err != nil {
 		return nil, nil, err
@@ -474,6 +655,11 @@ func convertResponsesToolsToChatToolsFiltered(tools json.RawMessage) ([]dto.Tool
 				filtered = append(filtered, toolType)
 				continue
 			}
+			// Validate server_label and name contain only safe characters
+			if !isValidToolIdentifier(serverLabel) || !isValidToolIdentifier(name) {
+				filtered = append(filtered, toolType)
+				continue
+			}
 			fn := dto.FunctionRequest{
 				Name: fmt.Sprintf("mcp__%s__%s", serverLabel, name),
 			}
@@ -490,6 +676,10 @@ func convertResponsesToolsToChatToolsFiltered(tools json.RawMessage) ([]dto.Tool
 
 		case "namespace":
 			// Namespace -> recursively expand tools with prefix "{namespace_name}__{tool_name}"
+			if depth >= maxNamespaceDepth {
+				filtered = append(filtered, toolType)
+				continue
+			}
 			nsName, _ := tool["name"].(string)
 			if nsName == "" {
 				filtered = append(filtered, toolType)
@@ -505,7 +695,7 @@ func convertResponsesToolsToChatToolsFiltered(tools json.RawMessage) ([]dto.Tool
 				filtered = append(filtered, toolType)
 				continue
 			}
-			childTools, childFiltered, err := convertResponsesToolsToChatToolsFiltered(nsToolsBytes)
+			childTools, childFiltered, err := convertResponsesToolsToChatToolsFilteredWithDepth(nsToolsBytes, depth+1)
 			if err != nil {
 				filtered = append(filtered, toolType)
 				continue
@@ -517,18 +707,13 @@ func convertResponsesToolsToChatToolsFiltered(tools json.RawMessage) ([]dto.Tool
 			result = append(result, childTools...)
 
 		case "web_search_preview", "web_search":
+			// Pass through all tool fields as-is for upstream handling
 			result = append(result, dto.ToolCallRequest{
 				Type: "function",
 				Function: dto.FunctionRequest{
 					Name:        "_builtin_web_search",
-					Description: "Search the web for information",
-					Parameters: map[string]any{
-						"type": "object",
-						"properties": map[string]any{
-							"query": map[string]any{"type": "string", "description": "Search query"},
-						},
-						"required": []string{"query"},
-					},
+					Description: "Search the web for real-time information",
+					Parameters:  map[string]any{"type": "object", "properties": map[string]any{}},
 				},
 			})
 
@@ -537,14 +722,8 @@ func convertResponsesToolsToChatToolsFiltered(tools json.RawMessage) ([]dto.Tool
 				Type: "function",
 				Function: dto.FunctionRequest{
 					Name:        "_builtin_shell",
-					Description: "Execute a shell command",
-					Parameters: map[string]any{
-						"type": "object",
-						"properties": map[string]any{
-							"command": map[string]any{"type": "string", "description": "Shell command to execute"},
-						},
-						"required": []string{"command"},
-					},
+					Description: "Execute a shell command on the host machine",
+					Parameters:  map[string]any{"type": "object", "properties": map[string]any{}},
 				},
 			})
 
@@ -553,15 +732,8 @@ func convertResponsesToolsToChatToolsFiltered(tools json.RawMessage) ([]dto.Tool
 				Type: "function",
 				Function: dto.FunctionRequest{
 					Name:        "_builtin_file_search",
-					Description: "Search files by content",
-					Parameters: map[string]any{
-						"type": "object",
-						"properties": map[string]any{
-							"query":    map[string]any{"type": "string", "description": "Search query"},
-							"file_ids": map[string]any{"type": "array", "items": map[string]any{"type": "string"}},
-						},
-						"required": []string{"query"},
-					},
+					Description: "Search through uploaded files using semantic search",
+					Parameters:  map[string]any{"type": "object", "properties": map[string]any{}},
 				},
 			})
 
@@ -570,20 +742,22 @@ func convertResponsesToolsToChatToolsFiltered(tools json.RawMessage) ([]dto.Tool
 				Type: "function",
 				Function: dto.FunctionRequest{
 					Name:        "_builtin_code_interpreter",
-					Description: "Execute Python code",
-					Parameters: map[string]any{
-						"type": "object",
-						"properties": map[string]any{
-							"code": map[string]any{"type": "string", "description": "Python code to execute"},
-						},
-						"required": []string{"code"},
-					},
+					Description: "Execute Python code in a sandboxed environment",
+					Parameters:  map[string]any{"type": "object", "properties": map[string]any{}},
 				},
 			})
 
 		default:
-			// Unknown tool types are filtered out.
-			filtered = append(filtered, toolType)
+			// Unknown/custom tool types -> wrap as generic proxy tool
+			// so that Codex's apply_patch and similar freeform tools
+			// can pass through Chat Completions upstream.
+			name, _ := tool["name"].(string)
+			if name == "" || !isValidToolIdentifier(name) {
+				filtered = append(filtered, toolType)
+				continue
+			}
+			desc, _ := tool["description"].(string)
+			result = append(result, customProxyTool(name, desc))
 		}
 	}
 
@@ -634,4 +808,50 @@ func toAnySlice(parts []dto.MediaContent) []any {
 		result[i] = p
 	}
 	return result
+}
+
+// isValidToolIdentifier checks if a string contains only alphanumeric characters,
+// hyphens, underscores, and dots (valid for MCP server labels and tool names).
+func isValidToolIdentifier(s string) bool {
+	if len(s) == 0 || len(s) > 128 {
+		return false
+	}
+	for _, c := range s {
+		if !((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '_' || c == '.') {
+			return false
+		}
+	}
+	return true
+}
+
+// customProxyTool wraps a Responses API custom/freeform tool as a Chat Completions
+// function tool with a single "input" string parameter. This allows tools like
+// apply_patch (which accept freeform text, not JSON) to pass through Chat Completions
+// upstream providers. The response side extracts the "input" field to reconstruct
+// the original custom_tool_call.
+func customProxyTool(name string, description string) dto.ToolCallRequest {
+	desc := strings.TrimSpace(description)
+	if desc == "" {
+		desc = fmt.Sprintf("FREEFORM custom tool: %s. Put only the tool input text here.", name)
+	} else {
+		desc = desc + "\n\nThis is a FREEFORM tool. Do not wrap the input in JSON or markdown."
+	}
+	return dto.ToolCallRequest{
+		Type: "function",
+		Function: dto.FunctionRequest{
+			Name:        name,
+			Description: desc,
+			Parameters: map[string]any{
+				"type":                 "object",
+				"additionalProperties": false,
+				"properties": map[string]any{
+					"input": map[string]any{
+						"type":        "string",
+						"description": "Raw freeform input for this custom tool.",
+					},
+				},
+				"required": []string{"input"},
+			},
+		},
+	}
 }

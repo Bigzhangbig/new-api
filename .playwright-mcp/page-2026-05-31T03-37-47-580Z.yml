@@ -1,0 +1,330 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - link "跳转到主要内容" [ref=e3] [cursor=pointer]:
+      - /url: "#content-area"
+    - generic [ref=e5]:
+      - banner [ref=e6]:
+        - paragraph [ref=e10]: 🎉 Kimi K2.6 模型已正式发布，长程代码编写能力更强更稳。
+        - generic [ref=e13]:
+          - generic [ref=e16]:
+            - generic [ref=e17]:
+              - link "Kimi API 开放平台 home page light logo":
+                - /url: https://platform.kimi.com
+                - generic [ref=e18] [cursor=pointer]: Kimi API 开放平台 home page
+                - img "light logo"
+            - button "打开搜索" [ref=e20] [cursor=pointer]:
+              - generic [ref=e21]:
+                - img [ref=e22]
+                - generic [ref=e25]: 搜索...
+              - generic [ref=e26]: ⌘K
+            - generic [ref=e27]:
+              - navigation "Main" [ref=e28]:
+                - list [ref=e29]:
+                  - listitem [ref=e30]:
+                    - link "联系销售" [ref=e31] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/contact-sales
+                  - listitem [ref=e32]:
+                    - link "博客" [ref=e33] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/blog
+                  - listitem [ref=e34]:
+                    - link "开发工作台" [ref=e35] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/playground
+                  - listitem [ref=e36]:
+                    - link "用户中心" [ref=e37] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/console/account
+              - button "切换深色模式" [ref=e39] [cursor=pointer]:
+                - img [ref=e40]
+          - generic [ref=e48]:
+            - link "快速开始" [ref=e49] [cursor=pointer]:
+              - /url: /docs/overview
+              - text: 快速开始
+            - link "入门指南" [ref=e51] [cursor=pointer]:
+              - /url: /docs/guide/utilize-the-streaming-output-feature-of-kimi-api
+              - text: 入门指南
+            - link "API 接口说明" [ref=e53] [cursor=pointer]:
+              - /url: /docs/api/overview
+              - text: API 接口说明
+            - link "产品定价" [ref=e55] [cursor=pointer]:
+              - /url: /docs/pricing/chat
+              - text: 产品定价
+            - link "资源" [ref=e57] [cursor=pointer]:
+              - /url: /docs/guide/prompt-best-practice
+              - text: 资源
+      - generic [ref=e59]:
+        - navigation "Pages" [ref=e60]:
+          - generic [ref=e63]:
+            - generic [ref=e64]:
+              - heading "使用 API" [level=3] [ref=e66]
+              - list [ref=e67]:
+                - listitem [ref=e68]:
+                  - link "API 概述" [ref=e69] [cursor=pointer]:
+                    - /url: /docs/api/overview
+                    - generic [ref=e72]: API 概述
+                - listitem [ref=e73]:
+                  - link "快速开始" [ref=e74] [cursor=pointer]:
+                    - /url: /docs/api/quickstart
+                    - generic [ref=e77]: 快速开始
+                - listitem [ref=e78]:
+                  - link "模型参数参考" [ref=e79] [cursor=pointer]:
+                    - /url: /docs/api/models-overview
+                    - generic [ref=e82]: 模型参数参考
+                - listitem [ref=e83]:
+                  - link "错误说明" [ref=e84] [cursor=pointer]:
+                    - /url: /docs/api/errors
+                    - generic [ref=e87]: 错误说明
+            - generic [ref=e88]:
+              - heading "核心能力" [level=3] [ref=e90]
+              - list [ref=e91]:
+                - listitem [ref=e92]:
+                  - link "工具调用" [ref=e93] [cursor=pointer]:
+                    - /url: /docs/api/tool-use
+                    - generic [ref=e96]: 工具调用
+                - listitem [ref=e97]:
+                  - link "Partial Mode" [ref=e98] [cursor=pointer]:
+                    - /url: /docs/api/partial
+                    - generic [ref=e101]: Partial Mode
+            - generic [ref=e102]:
+              - heading "API Reference" [level=3] [ref=e104]
+              - list [ref=e105]:
+                - listitem [ref=e106]:
+                  - link "POST 对话补全" [ref=e107] [cursor=pointer]:
+                    - /url: /docs/api/chat
+                    - generic [ref=e110]: POST
+                    - generic [ref=e113]: 对话补全
+                - listitem [ref=e114]:
+                  - link "GET 模型列表" [ref=e115] [cursor=pointer]:
+                    - /url: /docs/api/list-models
+                    - generic [ref=e118]: GET
+                    - generic [ref=e121]: 模型列表
+                - listitem [ref=e122]:
+                  - link "POST 计算 Token" [ref=e123] [cursor=pointer]:
+                    - /url: /docs/api/estimate
+                    - generic [ref=e126]: POST
+                    - generic [ref=e129]: 计算 Token
+                - listitem [ref=e130]:
+                  - link "GET 查询余额" [ref=e131] [cursor=pointer]:
+                    - /url: /docs/api/balance
+                    - generic [ref=e134]: GET
+                    - generic [ref=e137]: 查询余额
+            - generic [ref=e138]:
+              - heading "文件接口" [level=3] [ref=e140]
+              - list [ref=e141]:
+                - listitem [ref=e142]:
+                  - link "文件接口" [ref=e143] [cursor=pointer]:
+                    - /url: /docs/api/files
+                    - generic [ref=e146]: 文件接口
+                - listitem [ref=e147]:
+                  - link "POST 上传文件" [ref=e148] [cursor=pointer]:
+                    - /url: /docs/api/files-upload
+                    - generic [ref=e151]: POST
+                    - generic [ref=e154]: 上传文件
+                - listitem [ref=e155]:
+                  - link "GET 列出文件" [ref=e156] [cursor=pointer]:
+                    - /url: /docs/api/files-list
+                    - generic [ref=e159]: GET
+                    - generic [ref=e162]: 列出文件
+                - listitem [ref=e163]:
+                  - link "GET 文件详情" [ref=e164] [cursor=pointer]:
+                    - /url: /docs/api/files-retrieve
+                    - generic [ref=e167]: GET
+                    - generic [ref=e170]: 文件详情
+                - listitem [ref=e171]:
+                  - link "DEL 删除文件" [ref=e172] [cursor=pointer]:
+                    - /url: /docs/api/files-delete
+                    - generic [ref=e175]: DEL
+                    - generic [ref=e178]: 删除文件
+                - listitem [ref=e179]:
+                  - link "GET 文件内容" [ref=e180] [cursor=pointer]:
+                    - /url: /docs/api/files-content
+                    - generic [ref=e183]: GET
+                    - generic [ref=e186]: 文件内容
+            - generic [ref=e187]:
+              - heading "批处理接口" [level=3] [ref=e189]
+              - list [ref=e190]:
+                - listitem [ref=e191]:
+                  - link "POST 创建任务" [ref=e192] [cursor=pointer]:
+                    - /url: /docs/api/batch-create
+                    - generic [ref=e195]: POST
+                    - generic [ref=e198]: 创建任务
+                - listitem [ref=e199]:
+                  - link "GET 列出任务" [ref=e200] [cursor=pointer]:
+                    - /url: /docs/api/batch-list
+                    - generic [ref=e203]: GET
+                    - generic [ref=e206]: 列出任务
+                - listitem [ref=e207]:
+                  - link "GET 任务详情" [ref=e208] [cursor=pointer]:
+                    - /url: /docs/api/batch-retrieve
+                    - generic [ref=e211]: GET
+                    - generic [ref=e214]: 任务详情
+                - listitem [ref=e215]:
+                  - link "POST 取消任务" [ref=e216] [cursor=pointer]:
+                    - /url: /docs/api/batch-cancel
+                    - generic [ref=e219]: POST
+                    - generic [ref=e222]: 取消任务
+        - main [ref=e223]:
+          - generic [ref=e224]:
+            - navigation "在此页面" [ref=e228]:
+              - heading "在此页面" [level=2] [ref=e229]:
+                - button "在此页面" [ref=e230] [cursor=pointer]:
+                  - img [ref=e231]
+                  - generic [ref=e232]: 在此页面
+              - list [ref=e234]:
+                - listitem [ref=e235]:
+                  - link "参数对比" [ref=e236] [cursor=pointer]:
+                    - /url: "#%E5%8F%82%E6%95%B0%E5%AF%B9%E6%AF%94"
+                - listitem [ref=e237]:
+                  - link "Kimi K2.6 — thinking 参数" [ref=e238] [cursor=pointer]:
+                    - /url: "#kimi-k2-6-%E2%80%94-thinking-%E5%8F%82%E6%95%B0"
+            - generic [ref=e239]:
+              - generic [ref=e241]:
+                - link "使用 API" [ref=e244] [cursor=pointer]:
+                  - /url: /docs/api/overview
+                - generic [ref=e245]:
+                  - heading "模型参数参考" [level=1] [ref=e246]
+                  - generic [ref=e247]:
+                    - button "复制页面" [ref=e248] [cursor=pointer]:
+                      - generic [ref=e249]:
+                        - img [ref=e250]
+                        - generic [ref=e253]: 复制页面
+                    - button "更多操作" [ref=e254] [cursor=pointer]:
+                      - img [ref=e255]
+              - generic [ref=e257]:
+                - blockquote [ref=e258]:
+                  - heading "Documentation Index" [level=2] [ref=e259]
+                  - paragraph [ref=e260]:
+                    - text: "Fetch the complete documentation index at:"
+                    - link "https://platform.kimi.com/docs/llms.txt" [ref=e261] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/docs/llms.txt
+                  - paragraph [ref=e262]: Use this file to discover all available pages before exploring further.
+                - generic [ref=e263]:
+                  - text: 不同模型系列对 Chat Completions API 参数有不同的默认值和约束。完整的模型列表请参阅
+                  - link "模型列表" [ref=e264] [cursor=pointer]:
+                    - /url: /docs/models
+                  - text: 。
+                - heading "导航到标题 参数对比" [level=2] [ref=e265]:
+                  - link "导航到标题" [ref=e266] [cursor=pointer]:
+                    - /url: "#参数对比"
+                    - img [ref=e268]
+                  - generic [ref=e270] [cursor=pointer]: 参数对比
+                - table [ref=e274]:
+                  - rowgroup [ref=e279]:
+                    - row "参数 kimi-k2.6 moonshot-v1 系列" [ref=e280]:
+                      - columnheader "参数" [ref=e281]
+                      - columnheader "kimi-k2.6" [ref=e282]
+                      - columnheader "moonshot-v1 系列" [ref=e283]
+                  - rowgroup [ref=e284]:
+                    - row "temperature 不可修改 0.0" [ref=e285]:
+                      - cell "temperature" [ref=e286]:
+                        - code [ref=e287]: temperature
+                      - cell "不可修改" [ref=e288]:
+                        - strong [ref=e289]: 不可修改
+                      - cell "0.0" [ref=e290]
+                    - row "top_p 0.95 不可改 1.0" [ref=e291]:
+                      - cell "top_p" [ref=e292]:
+                        - code [ref=e293]: top_p
+                      - cell "0.95 不可改" [ref=e294]:
+                        - text: "0.95"
+                        - strong [ref=e295]: 不可改
+                      - cell "1.0" [ref=e296]
+                    - row "n 1 不可改 1（最大 5）" [ref=e297]:
+                      - cell "n" [ref=e298]:
+                        - code [ref=e299]: "n"
+                      - cell "1 不可改" [ref=e300]:
+                        - text: "1"
+                        - strong [ref=e301]: 不可改
+                      - cell "1（最大 5）" [ref=e302]
+                    - row "presence_penalty 0 不可改 0（可修改）" [ref=e303]:
+                      - cell "presence_penalty" [ref=e304]:
+                        - code [ref=e305]: presence_penalty
+                      - cell "0 不可改" [ref=e306]:
+                        - text: "0"
+                        - strong [ref=e307]: 不可改
+                      - cell "0（可修改）" [ref=e308]
+                    - row "frequency_penalty 0 不可改 0（可修改）" [ref=e309]:
+                      - cell "frequency_penalty" [ref=e310]:
+                        - code [ref=e311]: frequency_penalty
+                      - cell "0 不可改" [ref=e312]:
+                        - text: "0"
+                        - strong [ref=e313]: 不可改
+                      - cell "0（可修改）" [ref=e314]
+                    - row "thinking 支持 —" [ref=e315]:
+                      - cell "thinking" [ref=e316]:
+                        - code [ref=e317]: thinking
+                      - cell "支持" [ref=e318]
+                      - cell "—" [ref=e319]
+                - generic [ref=e320]:
+                  - img "注意" [ref=e322]
+                  - generic [ref=e325]:
+                    - text: 当
+                    - code [ref=e326]: temperature
+                    - text: 接近 0 时，
+                    - code [ref=e327]: "n"
+                    - text: 只能为 1，否则将返回
+                    - code [ref=e328]: invalid_request_error
+                    - text: 。
+                - heading "导航到标题 Kimi K2.6 — thinking 参数" [level=2] [ref=e329]:
+                  - link "导航到标题" [ref=e330] [cursor=pointer]:
+                    - /url: "#kimi-k2-6-—-thinking-参数"
+                    - img [ref=e332]
+                  - generic [ref=e334] [cursor=pointer]: Kimi K2.6 — thinking 参数
+                - generic [ref=e335]:
+                  - text: Kimi K2.6 支持通过
+                  - code [ref=e336]: thinking
+                  - text: 参数控制是否启用深度思考。接受
+                  - code [ref=e337]: "{\"type\": \"enabled\"}"
+                  - text: 或
+                  - code [ref=e338]: "{\"type\": \"disabled\"}"
+                  - text: 。
+                - generic [ref=e339]:
+                  - text: 由于 OpenAI SDK 没有原生的
+                  - code [ref=e340]: thinking
+                  - text: 参数，需要使用
+                  - code [ref=e341]: extra_body
+                  - text: 传递：
+                - generic [ref=e342]:
+                  - generic [ref=e343]:
+                    - tablist [ref=e344]:
+                      - tab "Python" [selected] [ref=e345] [cursor=pointer]:
+                        - generic [ref=e346]: Python
+                      - tab "cURL" [ref=e348] [cursor=pointer]:
+                        - generic [ref=e349]: cURL
+                    - generic [ref=e350]:
+                      - button "报告错误代码" [ref=e352] [cursor=pointer]:
+                        - img [ref=e353]
+                      - button "复制代码块内容" [ref=e356] [cursor=pointer]:
+                        - img [ref=e357]
+                  - tabpanel "Python" [ref=e361]:
+                    - code [ref=e365]:
+                      - generic [ref=e366]: completion = client.chat.completions.create(
+                      - generic [ref=e367]: model="kimi-k2.6",
+                      - generic [ref=e368]: messages=[
+                      - generic [ref=e369]: "{\"role\": \"user\", \"content\": \"你好\"}"
+                      - generic [ref=e370]: "],"
+                      - generic [ref=e371]: "extra_body={"
+                      - generic [ref=e372]: "\"thinking\": {\"type\": \"disabled\"}"
+                      - generic [ref=e373]: "},"
+                      - generic [ref=e374]: max_tokens=1024*32,
+                      - generic [ref=e375]: )
+              - generic [ref=e377]:
+                - paragraph [ref=e378]: 此页面对您有帮助吗？
+                - generic [ref=e380]:
+                  - button "是" [ref=e381] [cursor=pointer]:
+                    - img [ref=e382]
+                    - generic [ref=e384]: 是
+                  - button "否" [ref=e385] [cursor=pointer]:
+                    - img [ref=e386]
+                    - generic [ref=e388]: 否
+              - generic [ref=e389]:
+                - link "快速开始" [ref=e390] [cursor=pointer]:
+                  - /url: /docs/api/quickstart
+                  - img [ref=e391]
+                  - generic [ref=e393]: 快速开始
+                - link "错误说明" [ref=e394] [cursor=pointer]:
+                  - /url: /docs/api/errors
+                  - generic [ref=e395]: 错误说明
+                  - img [ref=e396]
+              - link "github" [ref=e400] [cursor=pointer]:
+                - /url: https://github.com/MoonshotAI
+                - generic [ref=e401]: github
+                - img [ref=e402]
+  - alert [ref=e403]

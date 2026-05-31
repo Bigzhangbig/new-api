@@ -281,6 +281,7 @@ type Message struct {
 	Prefix           *bool           `json:"prefix,omitempty"`
 	ReasoningContent *string         `json:"reasoning_content,omitempty"`
 	Reasoning        *string         `json:"reasoning,omitempty"`
+	ReasoningDetails json.RawMessage `json:"reasoning_details,omitempty"`
 	ToolCalls        json.RawMessage `json:"tool_calls,omitempty"`
 	ToolCallId       string          `json:"tool_call_id,omitempty"`
 	parsedContent    []MediaContent
@@ -432,13 +433,45 @@ const (
 )
 
 func (m *Message) GetReasoningContent() string {
-	if m.ReasoningContent == nil && m.Reasoning == nil {
-		return ""
-	}
 	if m.ReasoningContent != nil {
 		return *m.ReasoningContent
 	}
-	return *m.Reasoning
+	if m.Reasoning != nil {
+		return *m.Reasoning
+	}
+	// Try extracting from reasoning_details (MiniMax format).
+	if m.ReasoningDetails != nil {
+		if text := ExtractReasoningFromDetails(m.ReasoningDetails); text != "" {
+			m.ReasoningContent = &text
+			return text
+		}
+	}
+	return ""
+}
+
+// ExtractReasoningFromDetails extracts text from a reasoning_details JSON array.
+// MiniMax format: [{"type":"reasoning.text","id":"...","text":"thinking content..."}]
+func ExtractReasoningFromDetails(details json.RawMessage) string {
+	if len(details) == 0 {
+		return ""
+	}
+	var items []struct {
+		Type string `json:"type"`
+		Text string `json:"text"`
+	}
+	if err := common.Unmarshal(details, &items); err != nil {
+		return ""
+	}
+	var sb strings.Builder
+	for _, item := range items {
+		if item.Text != "" {
+			if sb.Len() > 0 {
+				sb.WriteString("\n\n")
+			}
+			sb.WriteString(item.Text)
+		}
+	}
+	return sb.String()
 }
 
 func (m *Message) GetPrefix() bool {

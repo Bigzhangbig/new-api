@@ -140,6 +140,7 @@ export type ModelSettings = {
   'global.pass_through_request_enabled': boolean
   'global.thinking_model_blacklist': string
   'global.chat_completions_to_responses_policy': string
+  'global.responses_to_chat_completions_policy': string
   'general_setting.ping_interval_enabled': boolean
   'general_setting.ping_interval_seconds': number
   'gemini.safety_settings': string
@@ -181,6 +182,11 @@ export type ModelSettings = {
   'channel_affinity_setting.rules': string
   'model_deployment.ionet.api_key': string
   'model_deployment.ionet.enabled': boolean
+  'responses_session.enabled': boolean
+  'responses_session.ttl_minutes': number
+  'responses_session.cleanup_interval_minutes': number
+  'responses_session.max_sessions_per_user': number
+  'responses_session.archive_after_hours': number
 }
 
 export type BillingSettings = {

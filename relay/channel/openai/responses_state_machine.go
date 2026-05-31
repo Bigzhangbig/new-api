@@ -84,12 +84,14 @@ func (m *ReasoningStateMachine) ProcessChunk(reasoningDelta string, contentDelta
 			m.state = ReasoningStateReasoning
 			m.reasoningText += reasoningDelta
 			events = append(events, m.makeOutputItemAdded("reasoning"))
+			events = append(events, m.makeReasoningSummaryPartAdded())
 			events = append(events, m.makeReasoningSummaryTextDelta(reasoningDelta))
 		} else if contentDelta != "" {
 			// IDLE -> TEXT
 			m.state = ReasoningStateText
 			m.contentText += contentDelta
 			events = append(events, m.makeOutputItemAdded("message"))
+			events = append(events, m.makeContentPartAdded())
 			events = append(events, m.makeOutputTextDelta(contentDelta))
 		}
 
@@ -104,8 +106,10 @@ func (m *ReasoningStateMachine) ProcessChunk(reasoningDelta string, contentDelta
 			m.state = ReasoningStateText
 			m.contentText += contentDelta
 			m.outputIndex++
+			events = append(events, m.makeReasoningSummaryPartDone())
 			events = append(events, m.makeReasoningItemDone())
 			events = append(events, m.makeOutputItemAdded("message"))
+			events = append(events, m.makeContentPartAdded())
 			events = append(events, m.makeOutputTextDelta(contentDelta))
 		}
 
@@ -132,9 +136,12 @@ func (m *ReasoningStateMachine) Finish(usage *dto.Usage) []ResponsesStreamEvent 
 		// Nothing was received; still emit a minimal completed event
 	case ReasoningStateReasoning:
 		// Only reasoning was received, close the reasoning item
+		events = append(events, m.makeReasoningSummaryPartDone())
 		events = append(events, m.makeReasoningItemDone())
 	case ReasoningStateText:
 		// Normal path: close the message item
+		events = append(events, m.makeOutputTextDone())
+		events = append(events, m.makeContentPartDone())
 		events = append(events, m.makeMessageItemDone())
 	case ReasoningStateDone:
 		// Already done
@@ -192,6 +199,76 @@ func (m *ReasoningStateMachine) makeOutputTextDelta(delta string) ResponsesStrea
 			"output_index":  m.outputIndex,
 			"content_index": 0,
 			"delta":         delta,
+		},
+	}
+}
+
+// makeOutputTextDone creates a response.output_text.done event.
+func (m *ReasoningStateMachine) makeOutputTextDone() ResponsesStreamEvent {
+	return ResponsesStreamEvent{
+		Event: "response.output_text.done",
+		Data: map[string]any{
+			"type":          "response.output_text.done",
+			"item_id":       m.msgItemId,
+			"output_index":  m.outputIndex,
+			"content_index": 0,
+			"text":          m.contentText,
+		},
+	}
+}
+
+// makeContentPartAdded creates a response.content_part.added event for a message item.
+func (m *ReasoningStateMachine) makeContentPartAdded() ResponsesStreamEvent {
+	return ResponsesStreamEvent{
+		Event: "response.content_part.added",
+		Data: map[string]any{
+			"type":          "response.content_part.added",
+			"output_index":  m.outputIndex,
+			"content_index": 0,
+			"part": map[string]any{
+				"type": "output_text",
+				"text": "",
+			},
+		},
+	}
+}
+
+// makeContentPartDone creates a response.content_part.done event for a message item.
+func (m *ReasoningStateMachine) makeContentPartDone() ResponsesStreamEvent {
+	return ResponsesStreamEvent{
+		Event: "response.content_part.done",
+		Data: map[string]any{
+			"type":          "response.content_part.done",
+			"output_index":  m.outputIndex,
+			"content_index": 0,
+			"part": map[string]any{
+				"type": "output_text",
+				"text": m.contentText,
+			},
+		},
+	}
+}
+
+// makeReasoningSummaryPartAdded creates a response.reasoning_summary_part.added event.
+func (m *ReasoningStateMachine) makeReasoningSummaryPartAdded() ResponsesStreamEvent {
+	return ResponsesStreamEvent{
+		Event: "response.reasoning_summary_part.added",
+		Data: map[string]any{
+			"type":         "response.reasoning_summary_part.added",
+			"output_index": m.outputIndex,
+			"summary_index": 0,
+		},
+	}
+}
+
+// makeReasoningSummaryPartDone creates a response.reasoning_summary_part.done event.
+func (m *ReasoningStateMachine) makeReasoningSummaryPartDone() ResponsesStreamEvent {
+	return ResponsesStreamEvent{
+		Event: "response.reasoning_summary_part.done",
+		Data: map[string]any{
+			"type":         "response.reasoning_summary_part.done",
+			"output_index": m.outputIndex,
+			"summary_index": 0,
 		},
 	}
 }

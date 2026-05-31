@@ -28,6 +28,7 @@ const defaultModelSettings: ModelSettings = {
   'global.pass_through_request_enabled': false,
   'global.thinking_model_blacklist': '[]',
   'global.chat_completions_to_responses_policy': '{}',
+  'global.responses_to_chat_completions_policy': '{}',
   'general_setting.ping_interval_enabled': false,
   'general_setting.ping_interval_seconds': 60,
   'gemini.safety_settings': '',
@@ -69,6 +70,11 @@ const defaultModelSettings: ModelSettings = {
   'channel_affinity_setting.rules': '[]',
   'model_deployment.ionet.api_key': '',
   'model_deployment.ionet.enabled': false,
+  'responses_session.enabled': true,
+  'responses_session.ttl_minutes': 30,
+  'responses_session.cleanup_interval_minutes': 5,
+  'responses_session.max_sessions_per_user': 100,
+  'responses_session.archive_after_hours': 24,
 }
 
 export function ModelSettings() {

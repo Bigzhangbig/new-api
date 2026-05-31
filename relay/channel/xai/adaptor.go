@@ -85,8 +85,9 @@ func (a *Adaptor) ConvertOpenAIRequest(c *gin.Context, info *relaycommon.RelayIn
 			request.ReasoningEffort = "low"
 			request.Model = strings.TrimSuffix(request.Model, "-low")
 		}
-		info.ReasoningEffort = request.ReasoningEffort
 		info.UpstreamModelName = request.Model
+		info.ReasoningEffort = request.ReasoningEffort
+		channel.ApplyReasoningToChatRequest(channel.GetProviderReasoningConfig(info.ChannelType), request, request.ReasoningEffort)
 	}
 	return request, nil
 }

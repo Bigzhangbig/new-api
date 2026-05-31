@@ -1,0 +1,493 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - link "跳转到主要内容" [ref=e3] [cursor=pointer]:
+      - /url: "#content-area"
+    - generic [ref=e5]:
+      - banner [ref=e6]:
+        - paragraph [ref=e10]: 🎉 Kimi K2.6 模型已正式发布，长程代码编写能力更强更稳。
+        - generic [ref=e13]:
+          - generic [ref=e16]:
+            - link "Kimi API 开放平台 home page light logo" [ref=e741] [cursor=pointer]:
+              - /url: https://platform.kimi.com
+              - generic [ref=e18]: Kimi API 开放平台 home page
+              - img "light logo" [ref=e742]
+            - button "打开搜索" [ref=e20] [cursor=pointer]:
+              - generic [ref=e21]:
+                - img [ref=e22]
+                - generic [ref=e25]: 搜索...
+              - generic [ref=e26]: ⌘K
+            - generic [ref=e27]:
+              - navigation "Main" [ref=e28]:
+                - list [ref=e29]:
+                  - listitem [ref=e30]:
+                    - link "联系销售" [ref=e31] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/contact-sales
+                  - listitem [ref=e32]:
+                    - link "博客" [ref=e33] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/blog
+                  - listitem [ref=e34]:
+                    - link "开发工作台" [ref=e35] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/playground
+                  - listitem [ref=e36]:
+                    - link "用户中心" [ref=e37] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/console/account
+              - button "切换深色模式" [ref=e39] [cursor=pointer]:
+                - img [ref=e40]
+          - generic [ref=e48]:
+            - link "快速开始" [ref=e49] [cursor=pointer]:
+              - /url: /docs/overview
+              - text: 快速开始
+            - link "入门指南" [ref=e51] [cursor=pointer]:
+              - /url: /docs/guide/utilize-the-streaming-output-feature-of-kimi-api
+              - text: 入门指南
+            - link "API 接口说明" [ref=e53] [cursor=pointer]:
+              - /url: /docs/api/overview
+              - text: API 接口说明
+            - link "产品定价" [ref=e55] [cursor=pointer]:
+              - /url: /docs/pricing/chat
+              - text: 产品定价
+            - link "资源" [ref=e57] [cursor=pointer]:
+              - /url: /docs/guide/prompt-best-practice
+              - text: 资源
+      - generic [ref=e59]:
+        - navigation "Pages" [ref=e60]:
+          - generic [ref=e63]:
+            - generic [ref=e64]:
+              - heading "使用 API" [level=3] [ref=e66]
+              - list [ref=e67]:
+                - listitem [ref=e68]:
+                  - link "API 概述" [ref=e69] [cursor=pointer]:
+                    - /url: /docs/api/overview
+                    - generic [ref=e72]: API 概述
+                - listitem [ref=e73]:
+                  - link "快速开始" [ref=e74] [cursor=pointer]:
+                    - /url: /docs/api/quickstart
+                    - generic [ref=e77]: 快速开始
+                - listitem [ref=e78]:
+                  - link "模型参数参考" [ref=e79] [cursor=pointer]:
+                    - /url: /docs/api/models-overview
+                    - generic [ref=e82]: 模型参数参考
+                - listitem [ref=e83]:
+                  - link "错误说明" [ref=e84] [cursor=pointer]:
+                    - /url: /docs/api/errors
+                    - generic [ref=e87]: 错误说明
+            - generic [ref=e88]:
+              - heading "核心能力" [level=3] [ref=e90]
+              - list [ref=e91]:
+                - listitem [ref=e92]:
+                  - link "工具调用" [ref=e93] [cursor=pointer]:
+                    - /url: /docs/api/tool-use
+                    - generic [ref=e96]: 工具调用
+                - listitem [ref=e97]:
+                  - link "Partial Mode" [ref=e98] [cursor=pointer]:
+                    - /url: /docs/api/partial
+                    - generic [ref=e101]: Partial Mode
+            - generic [ref=e102]:
+              - heading "API Reference" [level=3] [ref=e104]
+              - list [ref=e105]:
+                - listitem [ref=e106]:
+                  - link "POST 对话补全" [ref=e107] [cursor=pointer]:
+                    - /url: /docs/api/chat
+                    - generic [ref=e110]: POST
+                    - generic [ref=e113]: 对话补全
+                - listitem [ref=e114]:
+                  - link "GET 模型列表" [ref=e115] [cursor=pointer]:
+                    - /url: /docs/api/list-models
+                    - generic [ref=e118]: GET
+                    - generic [ref=e121]: 模型列表
+                - listitem [ref=e122]:
+                  - link "POST 计算 Token" [ref=e123] [cursor=pointer]:
+                    - /url: /docs/api/estimate
+                    - generic [ref=e126]: POST
+                    - generic [ref=e129]: 计算 Token
+                - listitem [ref=e130]:
+                  - link "GET 查询余额" [ref=e131] [cursor=pointer]:
+                    - /url: /docs/api/balance
+                    - generic [ref=e134]: GET
+                    - generic [ref=e137]: 查询余额
+            - generic [ref=e138]:
+              - heading "文件接口" [level=3] [ref=e140]
+              - list [ref=e141]:
+                - listitem [ref=e142]:
+                  - link "文件接口" [ref=e143] [cursor=pointer]:
+                    - /url: /docs/api/files
+                    - generic [ref=e146]: 文件接口
+                - listitem [ref=e147]:
+                  - link "POST 上传文件" [ref=e148] [cursor=pointer]:
+                    - /url: /docs/api/files-upload
+                    - generic [ref=e151]: POST
+                    - generic [ref=e154]: 上传文件
+                - listitem [ref=e155]:
+                  - link "GET 列出文件" [ref=e156] [cursor=pointer]:
+                    - /url: /docs/api/files-list
+                    - generic [ref=e159]: GET
+                    - generic [ref=e162]: 列出文件
+                - listitem [ref=e163]:
+                  - link "GET 文件详情" [ref=e164] [cursor=pointer]:
+                    - /url: /docs/api/files-retrieve
+                    - generic [ref=e167]: GET
+                    - generic [ref=e170]: 文件详情
+                - listitem [ref=e171]:
+                  - link "DEL 删除文件" [ref=e172] [cursor=pointer]:
+                    - /url: /docs/api/files-delete
+                    - generic [ref=e175]: DEL
+                    - generic [ref=e178]: 删除文件
+                - listitem [ref=e179]:
+                  - link "GET 文件内容" [ref=e180] [cursor=pointer]:
+                    - /url: /docs/api/files-content
+                    - generic [ref=e183]: GET
+                    - generic [ref=e186]: 文件内容
+            - generic [ref=e187]:
+              - heading "批处理接口" [level=3] [ref=e189]
+              - list [ref=e190]:
+                - listitem [ref=e191]:
+                  - link "POST 创建任务" [ref=e192] [cursor=pointer]:
+                    - /url: /docs/api/batch-create
+                    - generic [ref=e195]: POST
+                    - generic [ref=e198]: 创建任务
+                - listitem [ref=e199]:
+                  - link "GET 列出任务" [ref=e200] [cursor=pointer]:
+                    - /url: /docs/api/batch-list
+                    - generic [ref=e203]: GET
+                    - generic [ref=e206]: 列出任务
+                - listitem [ref=e207]:
+                  - link "GET 任务详情" [ref=e208] [cursor=pointer]:
+                    - /url: /docs/api/batch-retrieve
+                    - generic [ref=e211]: GET
+                    - generic [ref=e214]: 任务详情
+                - listitem [ref=e215]:
+                  - link "POST 取消任务" [ref=e216] [cursor=pointer]:
+                    - /url: /docs/api/batch-cancel
+                    - generic [ref=e219]: POST
+                    - generic [ref=e222]: 取消任务
+        - main [ref=e223]:
+          - generic [ref=e225]:
+            - generic [ref=e226]:
+              - generic [ref=e227]:
+                - link "API Reference" [ref=e230] [cursor=pointer]:
+                  - /url: /docs/api/chat
+                - generic [ref=e231]:
+                  - heading "创建对话补全" [level=1] [ref=e232]
+                  - generic [ref=e233]:
+                    - button "复制页面" [ref=e234] [cursor=pointer]:
+                      - generic [ref=e235]:
+                        - img [ref=e236]
+                        - generic [ref=e239]: 复制页面
+                    - button "更多操作" [ref=e240] [cursor=pointer]:
+                      - img [ref=e241]
+              - paragraph [ref=e244]: 为聊天消息创建补全结果。支持标准聊天、Partial Mode 和 Tool Use（函数调用）。
+            - generic [ref=e245]:
+              - generic [ref=e248]:
+                - generic [ref=e249] [cursor=pointer]:
+                  - generic [ref=e250]: POST
+                  - generic [ref=e252]:
+                    - generic [ref=e253]: /
+                    - generic [ref=e254]: v1
+                    - generic [ref=e255]: /
+                    - generic [ref=e256]: chat
+                    - generic [ref=e257]: /
+                    - generic [ref=e258]: completions
+                - button "试一试" [ref=e259] [cursor=pointer]:
+                  - generic [ref=e260]: 试一试
+                  - img [ref=e261]
+              - generic [ref=e262]:
+                - blockquote [ref=e263]:
+                  - heading "Documentation Index" [level=2] [ref=e264]
+                  - paragraph [ref=e265]:
+                    - text: "Fetch the complete documentation index at:"
+                    - link "https://platform.kimi.com/docs/llms.txt" [ref=e266] [cursor=pointer]:
+                      - /url: https://platform.kimi.com/docs/llms.txt
+                  - paragraph [ref=e267]: Use this file to discover all available pages before exploring further.
+                - generic [ref=e268]: 创建一个对话补全请求，模型将根据输入的消息列表生成回复。
+                - group [ref=e269]:
+                  - generic "content 字段说明" [ref=e270] [cursor=pointer]:
+                    - img [ref=e272]
+                    - paragraph [ref=e274]: content 字段说明
+                - group [ref=e275]:
+                  - generic "响应格式" [ref=e276] [cursor=pointer]:
+                    - img [ref=e278]
+                    - paragraph [ref=e280]: 响应格式
+                - generic [ref=e281]:
+                  - generic [ref=e282]:
+                    - heading "授权" [level=4] [ref=e285]
+                    - generic [ref=e287]:
+                      - generic [ref=e290]:
+                        - link "导航到标题" [ref=e291] [cursor=pointer]:
+                          - /url: "#authorization-authorization"
+                          - img [ref=e293]
+                        - generic [ref=e296] [cursor=pointer]: Authorization
+                        - generic [ref=e297]:
+                          - generic [ref=e298]: string
+                          - generic [ref=e299]: header
+                          - text: 必填
+                      - paragraph [ref=e302]:
+                        - text: Authorization 请求头需要一个 Bearer 令牌。使用 MOONSHOT_API_KEY 作为令牌。这是一个服务端密钥，请在
+                        - link "API 密钥页面" [ref=e303] [cursor=pointer]:
+                          - /url: https://platform.kimi.com/console/api-keys
+                        - text: 生成。
+                  - generic [ref=e304]:
+                    - generic [ref=e306]:
+                      - heading "请求体" [level=4] [ref=e307]
+                      - generic [ref=e309]: application/json
+                    - generic [ref=e313]:
+                      - generic [ref=e315]:
+                        - tablist "Tabs" [ref=e316]:
+                          - tab "kimi-k2.6" [selected] [ref=e317] [cursor=pointer]:
+                            - generic [ref=e318]: kimi-k2.6
+                          - tab "kimi-k2.5" [ref=e319] [cursor=pointer]:
+                            - generic [ref=e320]: kimi-k2.5
+                          - tab "kimi-k2" [ref=e321] [cursor=pointer]:
+                            - generic [ref=e322]: kimi-k2
+                          - tab "kimi-k2-thinking" [ref=e323] [cursor=pointer]:
+                            - generic [ref=e324]: kimi-k2-thinking
+                          - tab "moonshot-v1" [ref=e325] [cursor=pointer]:
+                            - generic [ref=e326]: moonshot-v1
+                        - generic:
+                          - tabpanel "kimi-k2.6"
+                      - generic [ref=e327]:
+                        - generic [ref=e329]:
+                          - generic [ref=e332]:
+                            - link "导航到标题" [ref=e333] [cursor=pointer]:
+                              - /url: "#body-one-of-0-messages"
+                              - img [ref=e335]
+                            - generic [ref=e338] [cursor=pointer]: messages
+                            - generic [ref=e339]:
+                              - generic [ref=e340]: object[]
+                              - text: 必填
+                          - generic [ref=e341]:
+                            - paragraph [ref=e343]: "包含迄今为止对话的消息列表。每个元素格式为 {\"role\": \"user\", \"content\": \"你好\"}。role 支持 system、user、assistant 其一，content 不得为空。content 字段可以是 string，也可以是 array[object]（用于多模态输入）"
+                            - group [ref=e349]:
+                              - generic "Show child attributes" [ref=e350] [cursor=pointer]:
+                                - img [ref=e351]
+                                - paragraph [ref=e353]: Show child attributes
+                        - generic [ref=e355]:
+                          - generic [ref=e358]:
+                            - link "导航到标题" [ref=e359] [cursor=pointer]:
+                              - /url: "#body-one-of-0-model"
+                              - img [ref=e361]
+                            - generic [ref=e364] [cursor=pointer]: model
+                            - generic [ref=e365]:
+                              - generic [ref=e366]: enum<string>
+                              - generic [ref=e367]: 默认值:kimi-k2.6
+                              - text: 必填
+                          - generic [ref=e368]:
+                            - paragraph [ref=e370]: 模型 ID
+                            - generic [ref=e371]:
+                              - text: "可用选项:"
+                              - code [ref=e373]: kimi-k2.6
+                        - generic [ref=e375]:
+                          - generic [ref=e378]:
+                            - link "导航到标题" [ref=e379] [cursor=pointer]:
+                              - /url: "#body-one-of-0-max-tokens"
+                              - img [ref=e381]
+                            - generic [ref=e384] [cursor=pointer]: max_tokens
+                            - generic [ref=e385]:
+                              - generic [ref=e386]: integer
+                              - text: 已弃用
+                          - paragraph [ref=e389]: 已弃用，请使用 max_completion_tokens
+                        - generic [ref=e391]:
+                          - generic [ref=e394]:
+                            - link "导航到标题" [ref=e395] [cursor=pointer]:
+                              - /url: "#body-one-of-0-max-completion-tokens"
+                              - img [ref=e397]
+                            - generic [ref=e400] [cursor=pointer]: max_completion_tokens
+                            - generic [ref=e402]: integer
+                          - paragraph [ref=e405]: 聊天补全生成的最大 Token 数量。如果不给的话，默认给一个不错的整数比如 1024。如果结果达到最大 Token 数而未结束，finish reason 将为 "length"；否则为 "stop"。此值为期望返回的 Token 长度，而非输入加输出的总长度。如果输入加 max_completion_tokens 超出模型上下文窗口，将返回 invalid_request_error。
+                        - generic [ref=e407]:
+                          - generic [ref=e410]:
+                            - link "导航到标题" [ref=e411] [cursor=pointer]:
+                              - /url: "#body-one-of-0-response-format"
+                              - img [ref=e413]
+                            - generic [ref=e416] [cursor=pointer]: response_format
+                            - generic [ref=e418]: object
+                          - generic [ref=e420]:
+                            - paragraph [ref=e423]:
+                              - text: "控制模型输出格式。默认值为 {\"type\": \"text\"}，即纯文本输出。设置为 {\"type\": \"json_object\"} 可启用 JSON 模式，确保输出为合法 JSON 对象（需在 prompt 中引导模型输出 JSON 并指定格式）。设置为 {\"type\": \"json_schema\"} 可启用 Structured Output，按指定的 JSON Schema 约束输出结构（推荐，需配合 json_schema 字段使用）。如果您在使用 JSON Schema 时遇到校验问题，欢迎到 walle GitHub Issues ("
+                              - link "https://github.com/MoonshotAI/walle/issues" [ref=e424] [cursor=pointer]:
+                                - /url: https://github.com/MoonshotAI/walle/issues
+                              - text: ) 提交反馈。
+                            - group [ref=e426]:
+                              - generic "Show child attributes" [ref=e427] [cursor=pointer]:
+                                - img [ref=e428]
+                                - paragraph [ref=e430]: Show child attributes
+                        - generic [ref=e432]:
+                          - generic [ref=e435]:
+                            - link "导航到标题" [ref=e436] [cursor=pointer]:
+                              - /url: "#body-one-of-0-stop-one-of-0"
+                              - img [ref=e438]
+                            - generic [ref=e441] [cursor=pointer]: stop
+                            - generic [ref=e444]:
+                              - generic [ref=e445]:
+                                - combobox "选择架构类型" [ref=e446] [cursor=pointer]:
+                                  - option "string" [selected]
+                                  - option "string[]"
+                                - generic [ref=e447]: string
+                              - img
+                          - paragraph [ref=e450]: 停用词，完全匹配时将停止输出。匹配到的词本身不会被输出。最多允许 5 个字符串，每个不超过 32 字节
+                        - generic [ref=e452]:
+                          - generic [ref=e455]:
+                            - link "导航到标题" [ref=e456] [cursor=pointer]:
+                              - /url: "#body-one-of-0-stream"
+                              - img [ref=e458]
+                            - generic [ref=e461] [cursor=pointer]: stream
+                            - generic [ref=e462]:
+                              - generic [ref=e463]: boolean
+                              - generic [ref=e464]: 默认值:false
+                          - paragraph [ref=e467]: 是否以流式方式返回响应，默认 false
+                        - generic [ref=e469]:
+                          - generic [ref=e472]:
+                            - link "导航到标题" [ref=e473] [cursor=pointer]:
+                              - /url: "#body-one-of-0-stream-options"
+                              - img [ref=e475]
+                            - generic [ref=e478] [cursor=pointer]: stream_options
+                            - generic [ref=e480]: object
+                          - generic [ref=e482]:
+                            - paragraph [ref=e485]: 流式响应选项
+                            - group [ref=e487]:
+                              - generic "Show child attributes" [ref=e488] [cursor=pointer]:
+                                - img [ref=e489]
+                                - paragraph [ref=e491]: Show child attributes
+                        - generic [ref=e493]:
+                          - generic [ref=e496]:
+                            - link "导航到标题" [ref=e497] [cursor=pointer]:
+                              - /url: "#body-one-of-0-tools"
+                              - img [ref=e499]
+                            - generic [ref=e502] [cursor=pointer]: tools
+                            - generic [ref=e504]: object[]
+                          - generic [ref=e505]:
+                            - paragraph [ref=e507]: 模型可调用的工具列表
+                            - generic [ref=e508]:
+                              - text: "Maximum array length:"
+                              - code [ref=e509]: "128"
+                            - group [ref=e515]:
+                              - generic "Show child attributes" [ref=e516] [cursor=pointer]:
+                                - img [ref=e517]
+                                - paragraph [ref=e519]: Show child attributes
+                        - generic [ref=e521]:
+                          - generic [ref=e524]:
+                            - link "导航到标题" [ref=e525] [cursor=pointer]:
+                              - /url: "#body-one-of-0-prompt-cache-key"
+                              - img [ref=e527]
+                            - generic [ref=e530] [cursor=pointer]: prompt_cache_key
+                            - generic [ref=e532]: string
+                          - paragraph [ref=e535]: 用于缓存相似请求的响应以优化缓存命中率。对于 Coding Agent，通常是代表单个会话的 session id 或 task id；退出并恢复会话时应保持不变。对于 Kimi Code Plan，此字段为必填以提高缓存命中率。对于其他多轮对话 Agent，也建议使用此字段
+                        - generic [ref=e537]:
+                          - generic [ref=e540]:
+                            - link "导航到标题" [ref=e541] [cursor=pointer]:
+                              - /url: "#body-one-of-0-safety-identifier"
+                              - img [ref=e543]
+                            - generic [ref=e546] [cursor=pointer]: safety_identifier
+                            - generic [ref=e548]: string
+                          - paragraph [ref=e551]: 用于检测可能违反使用政策的用户的稳定标识符。应为唯一标识每个用户的字符串。建议对用户名或邮箱进行哈希处理以避免发送可识别信息
+                        - generic [ref=e553]:
+                          - generic [ref=e556]:
+                            - link "导航到标题" [ref=e557] [cursor=pointer]:
+                              - /url: "#body-one-of-0-thinking"
+                              - img [ref=e559]
+                            - generic [ref=e562] [cursor=pointer]: thinking
+                            - generic [ref=e564]: object
+                          - generic [ref=e566]:
+                            - paragraph [ref=e569]: "控制 kimi-k2.6 模型是否启用思考能力，以及是否完整保留多轮对话中的 reasoning_content。可选参数，默认值为 {\"type\": \"enabled\"}。"
+                            - group [ref=e571]:
+                              - generic "Show child attributes" [ref=e572] [cursor=pointer]:
+                                - img [ref=e573]
+                                - paragraph [ref=e575]: Show child attributes
+                  - generic [ref=e576]:
+                    - generic [ref=e577]:
+                      - generic [ref=e578]:
+                        - heading "响应" [level=4] [ref=e579]
+                        - generic [ref=e581]:
+                          - button "200" [ref=e583] [cursor=pointer]:
+                            - generic [ref=e584]:
+                              - generic [ref=e585]: "200"
+                              - img [ref=e586]
+                          - generic [ref=e588]:
+                            - button "application/json" [disabled]:
+                              - generic:
+                                - generic: application/json
+                      - paragraph [ref=e591]: 聊天补全响应
+                    - generic [ref=e596]:
+                      - generic [ref=e598]:
+                        - generic [ref=e601]:
+                          - link "导航到标题" [ref=e602] [cursor=pointer]:
+                            - /url: "#response-id"
+                            - img [ref=e604]
+                          - generic [ref=e607] [cursor=pointer]: id
+                          - generic [ref=e609]: string
+                        - paragraph [ref=e612]: 补全结果的唯一标识符
+                      - generic [ref=e614]:
+                        - generic [ref=e617]:
+                          - link "导航到标题" [ref=e618] [cursor=pointer]:
+                            - /url: "#response-object"
+                            - img [ref=e620]
+                          - generic [ref=e623] [cursor=pointer]: object
+                          - generic [ref=e625]: string
+                        - generic [ref=e626]:
+                          - paragraph [ref=e628]: 对象类型
+                          - generic [ref=e629]:
+                            - generic [ref=e630]: "示例:"
+                            - paragraph [ref=e632]:
+                              - code [ref=e633]: "\"chat.completion\""
+                      - generic [ref=e635]:
+                        - generic [ref=e638]:
+                          - link "导航到标题" [ref=e639] [cursor=pointer]:
+                            - /url: "#response-created"
+                            - img [ref=e641]
+                          - generic [ref=e644] [cursor=pointer]: created
+                          - generic [ref=e646]: integer
+                        - paragraph [ref=e649]: 补全创建时的 Unix 时间戳
+                      - generic [ref=e651]:
+                        - generic [ref=e654]:
+                          - link "导航到标题" [ref=e655] [cursor=pointer]:
+                            - /url: "#response-model"
+                            - img [ref=e657]
+                          - generic [ref=e660] [cursor=pointer]: model
+                          - generic [ref=e662]: string
+                        - paragraph [ref=e665]: 用于补全的模型
+                      - generic [ref=e667]:
+                        - generic [ref=e670]:
+                          - link "导航到标题" [ref=e671] [cursor=pointer]:
+                            - /url: "#response-choices"
+                            - img [ref=e673]
+                          - generic [ref=e676] [cursor=pointer]: choices
+                          - generic [ref=e678]: object[]
+                        - generic [ref=e679]:
+                          - paragraph [ref=e681]: 补全选项列表
+                          - group [ref=e687]:
+                            - generic "Show child attributes" [ref=e688] [cursor=pointer]:
+                              - img [ref=e689]
+                              - paragraph [ref=e691]: Show child attributes
+                      - generic [ref=e693]:
+                        - generic [ref=e696]:
+                          - link "导航到标题" [ref=e697] [cursor=pointer]:
+                            - /url: "#response-usage"
+                            - img [ref=e699]
+                          - generic [ref=e702] [cursor=pointer]: usage
+                          - generic [ref=e704]: object
+                        - group [ref=e708]:
+                          - generic "Show child attributes" [ref=e709] [cursor=pointer]:
+                            - img [ref=e710]
+                            - paragraph [ref=e712]: Show child attributes
+            - generic [ref=e714]:
+              - paragraph [ref=e715]: 此页面对您有帮助吗？
+              - generic [ref=e717]:
+                - button "是" [ref=e718] [cursor=pointer]:
+                  - img [ref=e719]
+                  - generic [ref=e721]: 是
+                - button "否" [ref=e722] [cursor=pointer]:
+                  - img [ref=e723]
+                  - generic [ref=e725]: 否
+            - generic [ref=e726]:
+              - link "Partial Mode" [ref=e727] [cursor=pointer]:
+                - /url: /docs/api/partial
+                - img [ref=e728]
+                - generic [ref=e730]: Partial Mode
+              - link "模型列表" [ref=e731] [cursor=pointer]:
+                - /url: /docs/api/list-models
+                - generic [ref=e732]: 模型列表
+                - img [ref=e733]
+            - link "github" [ref=e737] [cursor=pointer]:
+              - /url: https://github.com/MoonshotAI
+              - generic [ref=e738]: github
+              - img [ref=e739]
+  - alert [ref=e740]
