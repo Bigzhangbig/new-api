@@ -55,21 +55,7 @@ func ChatToResponsesHandler(c *gin.Context, info *relaycommon.RelayInfo, resp *h
 		InputTokensDetails:    chatResp.Usage.InputTokensDetails,
 		CompletionTokenDetails: chatResp.Usage.CompletionTokenDetails,
 	}
-	if usage.InputTokens == 0 {
-		usage.InputTokens = usage.PromptTokens
-	}
-	if usage.PromptTokens == 0 {
-		usage.PromptTokens = usage.InputTokens
-	}
-	if usage.OutputTokens == 0 {
-		usage.OutputTokens = usage.CompletionTokens
-	}
-	if usage.CompletionTokens == 0 {
-		usage.CompletionTokens = usage.OutputTokens
-	}
-	if usage.TotalTokens == 0 {
-		usage.TotalTokens = usage.PromptTokens + usage.CompletionTokens
-	}
+	relaycommon.NormalizeUsage(usage)
 
 	responsesResp := dto.OpenAIResponsesResponse{
 		ID:        chatResp.Id,

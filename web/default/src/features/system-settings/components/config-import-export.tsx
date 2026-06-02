@@ -38,7 +38,7 @@ type ConfigImportExportProps = {
 
 export function ConfigImportExport({ keys, label }: ConfigImportExportProps) {
   const { t } = useTranslation()
-  const { updateOption } = useUpdateOption()
+  const updateOption = useUpdateOption()
   const [importOpen, setImportOpen] = useState(false)
   const [importText, setImportText] = useState('')
   const [isImporting, setIsImporting] = useState(false)
@@ -105,7 +105,7 @@ export function ConfigImportExport({ keys, label }: ConfigImportExportProps) {
     setIsImporting(true)
     let success = true
     for (const key of validKeys) {
-      const ok = await updateOption(key, data[key])
+      const ok = await updateOption.mutateAsync({ key, value: data[key] })
       if (!ok) success = false
     }
 
@@ -122,7 +122,12 @@ export function ConfigImportExport({ keys, label }: ConfigImportExportProps) {
   return (
     <>
       <div className='flex items-center gap-2'>
-        <Button type='button' variant='outline' size='sm' onClick={handleExport}>
+        <Button
+          type='button'
+          variant='outline'
+          size='sm'
+          onClick={handleExport}
+        >
           {label ?? t('Export Configuration')}
         </Button>
         <Button

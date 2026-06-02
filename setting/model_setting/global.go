@@ -19,9 +19,14 @@ type PolicyRule struct {
 	ModelPatterns []string `json:"model_patterns,omitempty"`
 	Action       string   `json:"action"` // "enable", "disable", "fallback"
 	Description  string   `json:"description,omitempty"`
+
+	// compiledPatterns holds pre-compiled regexps for ModelPatterns.
+	// Populated by Validate(); not serialized to JSON.
+	compiledPatterns []*regexp.Regexp `json:"-"`
 }
 
-// Validate validates the policy rule
+// Validate validates the policy rule and pre-compiles model patterns for
+// efficient matching in subsequent Match() calls.
 func (r *PolicyRule) Validate() error {
 	if r.ID == "" {
 		return fmt.Errorf("rule ID is required")
@@ -33,16 +38,22 @@ func (r *PolicyRule) Validate() error {
 	if !slices.Contains(validActions, r.Action) {
 		return fmt.Errorf("invalid action: %s, must be one of: %s", r.Action, strings.Join(validActions, ", "))
 	}
-	// Validate model patterns are valid regex
+	// Validate and pre-compile model patterns
+	compiled := make([]*regexp.Regexp, 0, len(r.ModelPatterns))
 	for _, pattern := range r.ModelPatterns {
-		if _, err := regexp.Compile(pattern); err != nil {
+		re, err := regexp.Compile(pattern)
+		if err != nil {
 			return fmt.Errorf("invalid model pattern regex %q: %w", pattern, err)
 		}
+		compiled = append(compiled, re)
 	}
+	r.compiledPatterns = compiled
 	return nil
 }
 
-// Match checks if the rule matches the given channel and model
+// Match checks if the rule matches the given channel and model.
+// Uses pre-compiled patterns from Validate(); falls back to on-the-fly
+// compilation if Validate() was never called (e.g. in tests).
 func (r *PolicyRule) Match(channelID int, channelType int, model string) bool {
 	if !r.Enabled {
 		return false
@@ -64,13 +75,22 @@ func (r *PolicyRule) Match(channelID int, channelType int, model string) bool {
 
 	// Check model pattern match
 	if len(r.ModelPatterns) > 0 && model != "" {
-		matched := false
-		for _, pattern := range r.ModelPatterns {
-			if re, err := regexp.Compile(pattern); err == nil {
-				if re.MatchString(model) {
-					matched = true
-					break
+		// Use pre-compiled patterns when available; otherwise compile lazily.
+		patterns := r.compiledPatterns
+		if len(patterns) != len(r.ModelPatterns) {
+			patterns = make([]*regexp.Regexp, 0, len(r.ModelPatterns))
+			for _, p := range r.ModelPatterns {
+				if re, err := regexp.Compile(p); err == nil {
+					patterns = append(patterns, re)
 				}
+			}
+			r.compiledPatterns = patterns
+		}
+		matched := false
+		for _, re := range patterns {
+			if re.MatchString(model) {
+				matched = true
+				break
 			}
 		}
 		if !matched {
@@ -87,6 +107,7 @@ type ChatCompletionsToResponsesPolicy struct {
 	ChannelIDs    []int        `json:"channel_ids,omitempty"`
 	ChannelTypes  []int        `json:"channel_types,omitempty"`
 	ModelPatterns []string     `json:"model_patterns,omitempty"`
+	MatchAllModels bool        `json:"match_all_models,omitempty"` // When true, matches all models if ModelPatterns is empty
 	Rules         []PolicyRule `json:"rules,omitempty"`
 	FallbackMode  string       `json:"fallback_mode,omitempty"` // "chat_completions", "responses", "error"
 }
@@ -99,9 +120,10 @@ func (p *ChatCompletionsToResponsesPolicy) Validate() error {
 			return fmt.Errorf("invalid model pattern regex %q: %w", pattern, err)
 		}
 	}
-	// Validate rules
-	for i, rule := range p.Rules {
-		if err := rule.Validate(); err != nil {
+	// Validate rules — iterate by index so Validate() can write
+	// compiledPatterns back into the slice element.
+	for i := range p.Rules {
+		if err := p.Rules[i].Validate(); err != nil {
 			return fmt.Errorf("rule %d validation failed: %w", i, err)
 		}
 	}
@@ -146,6 +168,7 @@ type ResponsesToChatCompletionsPolicy struct {
 	ChannelIDs    []int        `json:"channel_ids,omitempty"`
 	ChannelTypes  []int        `json:"channel_types,omitempty"`
 	ModelPatterns []string     `json:"model_patterns,omitempty"`
+	MatchAllModels bool        `json:"match_all_models,omitempty"` // When true, matches all models if ModelPatterns is empty
 	Rules         []PolicyRule `json:"rules,omitempty"`
 	FallbackMode  string       `json:"fallback_mode,omitempty"` // "chat_completions", "responses", "error"
 }
@@ -158,9 +181,10 @@ func (p *ResponsesToChatCompletionsPolicy) Validate() error {
 			return fmt.Errorf("invalid model pattern regex %q: %w", pattern, err)
 		}
 	}
-	// Validate rules
-	for i, rule := range p.Rules {
-		if err := rule.Validate(); err != nil {
+	// Validate rules — iterate by index so Validate() can write
+	// compiledPatterns back into the slice element.
+	for i := range p.Rules {
+		if err := p.Rules[i].Validate(); err != nil {
 			return fmt.Errorf("rule %d validation failed: %w", i, err)
 		}
 	}

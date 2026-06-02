@@ -22,6 +22,7 @@ type toolkitManager struct {
 	// flushTicker controls periodic flushing of usage stats to DB.
 	flushTicker *time.Ticker
 	stopCh      chan struct{}
+	stopOnce    sync.Once
 }
 
 // Init initializes the toolkit manager:
@@ -49,8 +50,11 @@ func (m *toolkitManager) Init() {
 }
 
 // Stop stops the manager's background goroutines.
+// Safe to call multiple times; only the first call closes the stop channel.
 func (m *toolkitManager) Stop() {
-	close(m.stopCh)
+	m.stopOnce.Do(func() {
+		close(m.stopCh)
+	})
 	if m.flushTicker != nil {
 		m.stopFlushLoop()
 	}
@@ -191,20 +195,56 @@ func (m *toolkitManager) IsToolEnabled(toolName string) bool {
 }
 
 // isToolEnabledFromConfig checks the global config for tool enabled state.
+// It first checks the in-memory ToolkitConfig struct. If the value is false,
+// it also checks common.OptionMap (which is always synced from the DB options
+// table) as a fallback, because the reflection-based config loading path may
+// not always propagate values correctly.
 func isToolEnabledFromConfig(toolName string) bool {
 	cfg := GetToolkitConfig()
 	switch toolName {
 	case "web_search":
-		return cfg.WebSearchEnabled
+		if cfg.WebSearchEnabled {
+			return true
+		}
+		return getOptionBool("builtin_toolkit.web_search_enabled")
 	case "code_interpreter":
-		return cfg.CodeInterpreterEnabled
+		if cfg.CodeInterpreterEnabled {
+			return true
+		}
+		return getOptionBool("builtin_toolkit.code_interpreter_enabled")
 	case "shell":
-		return cfg.ShellEnabled
+		if cfg.ShellEnabled {
+			return true
+		}
+		return getOptionBool("builtin_toolkit.shell_enabled")
 	case "file_search":
-		return cfg.FileSearchEnabled
+		if cfg.FileSearchEnabled {
+			return true
+		}
+		return getOptionBool("builtin_toolkit.file_search_enabled")
 	default:
 		return false
 	}
+}
+
+// getOptionBool reads a boolean value from common.OptionMap.
+// Returns false if the key doesn't exist or the value isn't a valid boolean.
+func getOptionBool(key string) bool {
+	common.OptionMapRWMutex.RLock()
+	val, ok := common.OptionMap[key]
+	common.OptionMapRWMutex.RUnlock()
+	if !ok {
+		return false
+	}
+	return val == "true"
+}
+
+// getOptionString reads a string value from common.OptionMap.
+func getOptionString(key string) string {
+	common.OptionMapRWMutex.RLock()
+	val, _ := common.OptionMap[key]
+	common.OptionMapRWMutex.RUnlock()
+	return val
 }
 
 // SetToolEnabled enables or disables a specific tool in the database and applies immediately.

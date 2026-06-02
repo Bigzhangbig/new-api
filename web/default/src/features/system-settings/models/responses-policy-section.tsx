@@ -16,14 +16,13 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import * as z from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
-import { Button } from '@/components/ui/button'
 import {
   Form,
   FormControl,
@@ -41,7 +40,6 @@ import { StatusBadge } from '@/components/status-badge'
 import {
   SettingsControlChildren,
   SettingsControlGroup,
-  SettingsForm,
   SettingsSwitchContent,
   SettingsSwitchItem,
 } from '../components/settings-form-layout'
@@ -195,10 +193,13 @@ export function ResponsesPolicySection({
   defaultValues,
 }: ResponsesPolicySectionProps) {
   const { t } = useTranslation()
-  const { updateOption, isLoading: isSaving } = useUpdateOption()
+  const updateOption = useUpdateOption()
   const [hasChanges, setHasChanges] = useState(false)
 
-  const formDefaults = buildFormDefaults(defaultValues)
+  const formDefaults = useMemo(
+    () => buildFormDefaults(defaultValues),
+    [defaultValues]
+  )
 
   const form = useForm<PolicyFormValues>({
     resolver: zodResolver(policySchema),
@@ -227,7 +228,7 @@ export function ResponsesPolicySection({
       let success = true
       for (const [key, value] of Object.entries(flattened)) {
         if (value !== defaults[key as keyof typeof defaults]) {
-          const ok = await updateOption(key, value)
+          const ok = await updateOption.mutateAsync({ key, value })
           if (!ok) success = false
         }
       }
@@ -246,7 +247,7 @@ export function ResponsesPolicySection({
         <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-6'>
           <SettingsPageFormActions
             onSave={form.handleSubmit(onSubmit)}
-            isSaving={isSaving}
+            isSaving={updateOption.isPending}
           />
 
           {/* ChatCompletions -> Responses */}
@@ -350,10 +351,7 @@ export function ResponsesPolicySection({
                           <FormItem>
                             <FormLabel>{t('Channel Types')}</FormLabel>
                             <FormControl>
-                              <Input
-                                placeholder={t('e.g. 0, 1')}
-                                {...field}
-                              />
+                              <Input placeholder={t('e.g. 0, 1')} {...field} />
                             </FormControl>
                             <FormDescription>
                               {t('Comma-separated list of channel type IDs')}
@@ -495,10 +493,7 @@ export function ResponsesPolicySection({
                           <FormItem>
                             <FormLabel>{t('Channel Types')}</FormLabel>
                             <FormControl>
-                              <Input
-                                placeholder={t('e.g. 0, 1')}
-                                {...field}
-                              />
+                              <Input placeholder={t('e.g. 0, 1')} {...field} />
                             </FormControl>
                             <FormDescription>
                               {t('Comma-separated list of channel type IDs')}

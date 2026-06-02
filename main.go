@@ -2,13 +2,16 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"embed"
 	"fmt"
 	"log"
 	"net/http"
 	"os"
+	"os/signal"
 	"strconv"
 	"strings"
+	"syscall"
 	"time"
 
 	"github.com/QuantumNous/new-api/common"
@@ -105,8 +108,10 @@ func main() {
 	// Initialize toolkit manager (config persistence, hot-reload, usage tracking)
 	toolkit.Manager.Init()
 
-	// Start background cleanup of expired responses sessions
-	service.StartSessionCleanup()
+	// Start background cleanup of expired responses sessions (stops on SIGINT/SIGTERM)
+	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
+	defer stop()
+	service.StartSessionCleanup(ctx)
 
 	// 数据看板
 	go model.UpdateQuotaData()

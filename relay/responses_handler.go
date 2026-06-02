@@ -14,10 +14,12 @@ import (
 	"github.com/QuantumNous/new-api/dto"
 	"github.com/QuantumNous/new-api/logger"
 	"github.com/QuantumNous/new-api/pkg/responses_metrics"
+	claudechannel "github.com/QuantumNous/new-api/relay/channel/claude"
 	openaichannel "github.com/QuantumNous/new-api/relay/channel/openai"
 	relaycommon "github.com/QuantumNous/new-api/relay/common"
 	relayconstant "github.com/QuantumNous/new-api/relay/constant"
 	"github.com/QuantumNous/new-api/relay/helper"
+	"github.com/QuantumNous/new-api/relay/strategy"
 	"github.com/QuantumNous/new-api/relay/toolkit"
 	"github.com/QuantumNous/new-api/service"
 	"github.com/QuantumNous/new-api/setting/model_setting"
@@ -98,6 +100,16 @@ func ResponsesHelper(c *gin.Context, info *relaycommon.RelayInfo) (newAPIError *
 	// 检查是否需要转发到 chat completions 接口
 	if service.ShouldResponsesUseChatCompletionsGlobal(info.ChannelId, info.ChannelType, info.OriginModelName) {
 		return responsesViaChat(c, info, request)
+	}
+
+	// 检查上游是否支持 Anthropic server tools（web_search, code_execution 等）
+	// 如果支持，将内置工具转换为 Anthropic server tool 格式，由上游原生执行
+	if strategy.ChannelSupportsAnthropicServerTools(info.ChannelType) {
+		toolsMap := request.GetToolsMap()
+		if claudechannel.HasAnthropicServerTools(toolsMap) {
+			logger.LogDebug(c, "channel supports Anthropic server tools, routing via claude passthrough")
+			return responsesViaClaude(c, info, request)
+		}
 	}
 
 	adaptor := GetAdaptor(info.ApiType)
@@ -283,18 +295,39 @@ func responsesViaChat(c *gin.Context, info *relaycommon.RelayInfo, responsesReq 
 	adaptor.Init(info)
 
 	// 6. Agentic tool execution loop
-	maxIterations := toolkit.GetToolkitConfig().MaxToolLoopIterations
+	toolkitCfg := toolkit.GetToolkitConfig()
+	maxIterations := toolkitCfg.MaxToolLoopIterations
 	if maxIterations <= 0 {
 		maxIterations = 10
+	}
+	loopTimeout := toolkitCfg.MaxToolLoopTimeout
+	if loopTimeout <= 0 {
+		loopTimeout = 300
 	}
 	statusCodeMappingStr := c.GetString("status_code_mapping")
 	var usage *dto.Usage
 	var lastChatResp *dto.OpenAITextResponse
-	ctx := c.Request.Context()
+
+	// Create a timeout context for the entire agentic loop
+	baseCtx := c.Request.Context()
+	loopCtx, loopCancel := context.WithTimeout(baseCtx, time.Duration(loopTimeout)*time.Second)
+	defer loopCancel()
+	ctx := loopCtx
 
 	totalIterations := 0
 	responseWritten := false
 	for iteration := 0; iteration < maxIterations; iteration++ {
+		// Check if the overall loop timeout has been exceeded
+		if err := loopCtx.Err(); err != nil {
+			logger.LogDebug(c, "agentic loop timeout exceeded after %d iterations: %v", iteration, err)
+			return types.NewErrorWithStatusCode(
+				fmt.Errorf("agentic tool loop timed out after %s", time.Duration(loopTimeout)*time.Second),
+				types.ErrorCodeChannelResponseTimeExceeded,
+				http.StatusGatewayTimeout,
+				types.ErrOptionWithSkipRetry(),
+			)
+		}
+
 		totalIterations = iteration + 1
 
 		// Convert and send request
@@ -404,10 +437,10 @@ func responsesViaChat(c *gin.Context, info *relaycommon.RelayInfo, responsesReq 
 	responseID := helper.GetResponseID(c)
 	if responseID != "" && usage != nil {
 		sessionMessages := buildSessionMessages(previousMessages, chatReq.Messages, lastChatResp)
-		if err := service.SaveResponsesSession(responseID, &service.ResponsesSessionData{
+		if err := service.SaveResponsesSessionWithUser(responseID, &service.ResponsesSessionData{
 			Messages: sessionMessages,
 			Model:    info.OriginModelName,
-		}); err != nil {
+		}, info.UserId); err != nil {
 			responses_metrics.SessionSaveTotal.WithLabelValues(model, "error").Inc()
 		} else {
 			responses_metrics.SessionSaveTotal.WithLabelValues(model, "success").Inc()
@@ -503,21 +536,7 @@ func convertAndWriteResponse(c *gin.Context, info *relaycommon.RelayInfo, chatRe
 		InputTokensDetails:    chatResp.Usage.InputTokensDetails,
 		CompletionTokenDetails: chatResp.Usage.CompletionTokenDetails,
 	}
-	if usage.InputTokens == 0 {
-		usage.InputTokens = usage.PromptTokens
-	}
-	if usage.PromptTokens == 0 {
-		usage.PromptTokens = usage.InputTokens
-	}
-	if usage.OutputTokens == 0 {
-		usage.OutputTokens = usage.CompletionTokens
-	}
-	if usage.CompletionTokens == 0 {
-		usage.CompletionTokens = usage.OutputTokens
-	}
-	if usage.TotalTokens == 0 {
-		usage.TotalTokens = usage.PromptTokens + usage.CompletionTokens
-	}
+	relaycommon.NormalizeUsage(usage)
 
 	responsesResp := dto.OpenAIResponsesResponse{
 		ID:        chatResp.Id,

@@ -22,8 +22,6 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { api } from '@/lib/api'
-import { Button } from '@/components/ui/button'
 import {
   Form,
   FormControl,
@@ -34,8 +32,8 @@ import {
   FormMessage,
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
+import { Switch } from '@/components/ui/switch'
 import {
-  SettingsForm,
   SettingsSwitchContent,
   SettingsSwitchItem,
 } from '../components/settings-form-layout'
@@ -63,7 +61,7 @@ export function ResponsesMonitoringSection({
   defaultValues,
 }: ResponsesMonitoringSectionProps) {
   const { t } = useTranslation()
-  const { updateOption, isLoading: isSaving } = useUpdateOption()
+  const updateOption = useUpdateOption()
   const [hasChanges, setHasChanges] = useState(false)
 
   const form = useForm<MonitoringFormValues>({
@@ -104,7 +102,7 @@ export function ResponsesMonitoringSection({
 
       let success = true
       for (const [key, value] of Object.entries(updates)) {
-        const ok = await updateOption(key, value)
+        const ok = await updateOption.mutateAsync({ key, value })
         if (!ok) success = false
       }
 
@@ -122,10 +120,11 @@ export function ResponsesMonitoringSection({
         <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-6'>
           <SettingsPageFormActions
             onSave={form.handleSubmit(onSubmit)}
-            isSaving={isSaving}
+            isSaving={updateOption.isPending}
           />
 
-          <SettingsForm title={t('Session Storage')} gap='sm'>
+          <div className='space-y-4'>
+            <h3 className='text-base font-semibold'>{t('Session Storage')}</h3>
             <FormField
               control={form.control}
               name='responses_session.enabled'
@@ -140,10 +139,9 @@ export function ResponsesMonitoringSection({
                     </FormDescription>
                   </SettingsSwitchContent>
                   <FormControl>
-                    <input
-                      type='hidden'
-                      name={field.name}
-                      value={String(field.value)}
+                    <Switch
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
                     />
                   </FormControl>
                 </SettingsSwitchItem>
@@ -177,9 +175,7 @@ export function ResponsesMonitoringSection({
                 name='responses_session.cleanup_interval_minutes'
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>
-                      {t('Cleanup interval (minutes)')}
-                    </FormLabel>
+                    <FormLabel>{t('Cleanup interval (minutes)')}</FormLabel>
                     <FormControl>
                       <Input type='number' min={1} max={60} {...field} />
                     </FormControl>
@@ -198,9 +194,7 @@ export function ResponsesMonitoringSection({
                 name='responses_session.max_sessions_per_user'
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>
-                      {t('Max sessions per user')}
-                    </FormLabel>
+                    <FormLabel>{t('Max sessions per user')}</FormLabel>
                     <FormControl>
                       <Input type='number' min={1} max={10000} {...field} />
                     </FormControl>
@@ -219,15 +213,13 @@ export function ResponsesMonitoringSection({
                 name='responses_session.archive_after_hours'
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>
-                      {t('Archive after (hours)')}
-                    </FormLabel>
+                    <FormLabel>{t('Archive after (hours)')}</FormLabel>
                     <FormControl>
                       <Input type='number' min={1} max={720} {...field} />
                     </FormControl>
                     <FormDescription>
                       {t(
-                        'Sessions older than this are archived to cold storage. Set to 0 to disable archiving.'
+                        'Sessions older than this are archived to cold storage.'
                       )}
                     </FormDescription>
                     <FormMessage />
@@ -235,7 +227,7 @@ export function ResponsesMonitoringSection({
                 )}
               />
             </SettingsSwitchContent>
-          </SettingsForm>
+          </div>
         </form>
       </Form>
     </SettingsSection>

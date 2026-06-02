@@ -167,7 +167,11 @@ func ChatToResponsesStreamHandler(c *gin.Context, info *relaycommon.RelayInfo, r
 			isProxy := customProxyNames != nil && customProxyNames[toolCallName[callID]]
 			if !toolCallStarted[callID] {
 				toolCallStarted[callID] = true
-				itemOutputIndex := stateMachine.GetOutputIndex() + indexOf(toolCallIDs, callID)
+				idx := indexOf(toolCallIDs, callID)
+				if idx < 0 {
+					continue
+				}
+				itemOutputIndex := stateMachine.GetOutputIndex() + idx
 				itemType := "function_call"
 				itemExtra := map[string]any{
 					"id":        callID,
@@ -210,7 +214,11 @@ func ChatToResponsesStreamHandler(c *gin.Context, info *relaycommon.RelayInfo, r
 			argsDelta := tc.Function.Arguments
 			if argsDelta != "" {
 				toolCallArgs[callID] += argsDelta
-				itemOutputIndex := stateMachine.GetOutputIndex() + indexOf(toolCallIDs, callID)
+				idx := indexOf(toolCallIDs, callID)
+				if idx < 0 {
+					continue
+				}
+				itemOutputIndex := stateMachine.GetOutputIndex() + idx
 				var deltaEvent ResponsesStreamEvent
 				if isProxy {
 					// Pass raw JSON delta fragments as-is; the done event
@@ -309,7 +317,11 @@ func ChatToResponsesStreamHandler(c *gin.Context, info *relaycommon.RelayInfo, r
 			// Close any pending tool calls
 			for _, callID := range toolCallIDs {
 				if toolCallStarted[callID] {
-					itemOutputIndex := stateMachine.GetOutputIndex() + indexOf(toolCallIDs, callID)
+					idx := indexOf(toolCallIDs, callID)
+					if idx < 0 {
+						continue
+					}
+					itemOutputIndex := stateMachine.GetOutputIndex() + idx
 					isProxy := customProxyNames != nil && customProxyNames[toolCallName[callID]]
 					var doneItem map[string]any
 					if isProxy {
@@ -366,7 +378,11 @@ func ChatToResponsesStreamHandler(c *gin.Context, info *relaycommon.RelayInfo, r
 		// Close any pending tool calls
 		for _, callID := range toolCallIDs {
 			if toolCallStarted[callID] {
-				itemOutputIndex := stateMachine.GetOutputIndex() + indexOf(toolCallIDs, callID)
+				idx := indexOf(toolCallIDs, callID)
+				if idx < 0 {
+					continue
+				}
+				itemOutputIndex := stateMachine.GetOutputIndex() + idx
 				isProxy := customProxyNames != nil && customProxyNames[toolCallName[callID]]
 				var doneItem map[string]any
 				if isProxy {
@@ -416,12 +432,12 @@ func ChatToResponsesStreamHandler(c *gin.Context, info *relaycommon.RelayInfo, r
 	return usage, nil
 }
 
-// indexOf returns the index of the first occurrence of val in slice, or 0 if not found.
+// indexOf returns the index of the first occurrence of val in slice, or -1 if not found.
 func indexOf(slice []string, val string) int {
 	for i, v := range slice {
 		if v == val {
 			return i
 		}
 	}
-	return 0
+	return -1
 }

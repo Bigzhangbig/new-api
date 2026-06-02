@@ -4,6 +4,65 @@ import (
 	"testing"
 )
 
+func TestPolicyRuleMatchUsesCompiledCache(t *testing.T) {
+	rule := PolicyRule{
+		ID:            "cache-test",
+		Enabled:       true,
+		Action:        "enable",
+		ModelPatterns: []string{"^gpt-.*", "claude-.*"},
+	}
+
+	// Before Validate(), compiledPatterns should be nil — Match should
+	// still work via lazy compilation and cache the result.
+	if got := rule.Match(0, 0, "gpt-4"); !got {
+		t.Fatal("Match() should work without prior Validate()")
+	}
+	if len(rule.compiledPatterns) != 2 {
+		t.Fatal("Match() should cache compiled patterns after lazy compilation")
+	}
+
+	// After Validate(), compiledPatterns should be populated.
+	if err := rule.Validate(); err != nil {
+		t.Fatalf("Validate() failed: %v", err)
+	}
+	if len(rule.compiledPatterns) != 2 {
+		t.Fatalf("expected 2 compiled patterns, got %d", len(rule.compiledPatterns))
+	}
+
+	// Match should use the cached patterns.
+	if got := rule.Match(0, 0, "gpt-4o"); !got {
+		t.Fatal("expected match for gpt-4o")
+	}
+	if got := rule.Match(0, 0, "claude-3-opus"); !got {
+		t.Fatal("expected match for claude-3-opus")
+	}
+	if got := rule.Match(0, 0, "gemini-pro"); got {
+		t.Fatal("should not match gemini-pro")
+	}
+}
+
+func TestPolicyRuleCompiledCacheSurvivesCopy(t *testing.T) {
+	original := PolicyRule{
+		ID:            "copy-test",
+		Enabled:       true,
+		Action:        "enable",
+		ModelPatterns: []string{"gpt-.*"},
+	}
+	if err := original.Validate(); err != nil {
+		t.Fatalf("Validate() failed: %v", err)
+	}
+
+	// copy (as happens in GetChatCompletionsToResponsesPolicyRules)
+	copied := original
+	// The slice header is copied, so the underlying []*regexp.Regexp is shared.
+	if len(copied.compiledPatterns) != 1 {
+		t.Fatal("copied rule should share compiled patterns")
+	}
+	if got := copied.Match(0, 0, "gpt-4"); !got {
+		t.Fatal("copied rule should still match")
+	}
+}
+
 func TestPolicyRuleValidate(t *testing.T) {
 	tests := []struct {
 		name    string
@@ -498,5 +557,39 @@ func TestGetResponsesToChatCompletionsPolicyRules(t *testing.T) {
 	}
 	if rules[2].ID != "low" || rules[2].Priority != 1 {
 		t.Errorf("Third rule should be 'low' with priority 1, got %s with priority %d", rules[2].ID, rules[2].Priority)
+	}
+}
+
+// BenchmarkPolicyRuleMatchWithCache benchmarks Match() after Validate()
+// (uses pre-compiled regexp cache).
+func BenchmarkPolicyRuleMatchWithCache(b *testing.B) {
+	rule := PolicyRule{
+		ID:            "bench-cached",
+		Enabled:       true,
+		Action:        "enable",
+		ModelPatterns: []string{"^gpt-4.*", "claude-.*-opus", "gemini-.*"},
+	}
+	if err := rule.Validate(); err != nil {
+		b.Fatal(err)
+	}
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		rule.Match(1, 1, "gpt-4o")
+	}
+}
+
+// BenchmarkPolicyRuleMatchWithoutCache benchmarks the old behaviour:
+// Match() calls regexp.Compile on every invocation (no prior Validate).
+func BenchmarkPolicyRuleMatchWithoutCache(b *testing.B) {
+	rule := PolicyRule{
+		ID:            "bench-uncached",
+		Enabled:       true,
+		Action:        "enable",
+		ModelPatterns: []string{"^gpt-4.*", "claude-.*-opus", "gemini-.*"},
+	}
+	// Deliberately skip Validate() to simulate the old hot-path.
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		rule.Match(1, 1, "gpt-4o")
 	}
 }

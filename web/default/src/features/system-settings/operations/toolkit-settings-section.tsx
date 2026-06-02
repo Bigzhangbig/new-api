@@ -22,8 +22,6 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { api } from '@/lib/api'
-import { Button } from '@/components/ui/button'
 import {
   Form,
   FormControl,
@@ -36,7 +34,6 @@ import {
 import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
 import {
-  SettingsForm,
   SettingsSwitchContent,
   SettingsSwitchItem,
 } from '../components/settings-form-layout'
@@ -69,7 +66,7 @@ export function ToolkitSettingsSection({
   defaultValues,
 }: ToolkitSettingsSectionProps) {
   const { t } = useTranslation()
-  const { updateOption, isLoading: isSaving } = useUpdateOption()
+  const updateOption = useUpdateOption()
   const [hasChanges, setHasChanges] = useState(false)
 
   const form = useForm<ToolkitFormInput>({
@@ -90,10 +87,8 @@ export function ToolkitSettingsSection({
           defaultValues['builtin_toolkit.code_interpreter_timeout'] ?? 30,
         file_search_enabled:
           defaultValues['builtin_toolkit.file_search_enabled'] ?? false,
-        shell_enabled:
-          defaultValues['builtin_toolkit.shell_enabled'] ?? false,
-        shell_timeout:
-          defaultValues['builtin_toolkit.shell_timeout'] ?? 10,
+        shell_enabled: defaultValues['builtin_toolkit.shell_enabled'] ?? false,
+        shell_timeout: defaultValues['builtin_toolkit.shell_timeout'] ?? 10,
         max_tool_loop_iterations:
           defaultValues['builtin_toolkit.max_tool_loop_iterations'] ?? 10,
       },
@@ -116,7 +111,7 @@ export function ToolkitSettingsSection({
 
       let success = true
       for (const [key, value] of Object.entries(updates)) {
-        const ok = await updateOption(key, value)
+        const ok = await updateOption.mutateAsync({ key, value })
         if (!ok) success = false
       }
 
@@ -125,30 +120,32 @@ export function ToolkitSettingsSection({
         setHasChanges(false)
       }
     },
-    [updateOption, t],
+    [updateOption, t]
   )
 
   return (
     <SettingsSection
       title={t('Built-in Toolkit')}
       description={t(
-        'Configure gateway-side tool execution for Responses API built-in tools',
+        'Configure gateway-side tool execution for Responses API built-in tools'
       )}
     >
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+        <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-6'>
           {/* Web Search */}
-          <SettingsForm title={t('Web Search')} gap="sm">
+          <div className='space-y-4'>
+            <h3 className='text-base font-semibold'>{t('Web Search')}</h3>
             <FormField
               control={form.control}
-              name="builtin_toolkit.web_search_enabled"
+              name='builtin_toolkit.web_search_enabled'
               render={({ field }) => (
-                <SettingsSwitchItem
-                  label={t('Enable Web Search')}
-                  description={t(
-                    'Allow models to search the web using Exa API',
-                  )}
-                >
+                <SettingsSwitchItem>
+                  <SettingsSwitchContent>
+                    <FormLabel>{t('Enable Web Search')}</FormLabel>
+                    <FormDescription>
+                      {t('Allow models to search the web using Exa API')}
+                    </FormDescription>
+                  </SettingsSwitchContent>
                   <FormControl>
                     <Switch
                       checked={field.value}
@@ -163,16 +160,12 @@ export function ToolkitSettingsSection({
             >
               <FormField
                 control={form.control}
-                name="builtin_toolkit.web_search_api_key"
+                name='builtin_toolkit.web_search_api_key'
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>{t('Exa API Key')}</FormLabel>
                     <FormControl>
-                      <Input
-                        type="password"
-                        placeholder="exa-..."
-                        {...field}
-                      />
+                      <Input type='password' placeholder='exa-...' {...field} />
                     </FormControl>
                     <FormDescription>
                       {t('Get your API key from exa.ai')}
@@ -183,32 +176,36 @@ export function ToolkitSettingsSection({
               />
               <FormField
                 control={form.control}
-                name="builtin_toolkit.web_search_max_results"
+                name='builtin_toolkit.web_search_max_results'
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>{t('Max Results')}</FormLabel>
                     <FormControl>
-                      <Input type="number" min={1} max={20} {...field} />
+                      <Input type='number' min={1} max={20} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
             </SettingsSwitchContent>
-          </SettingsForm>
+          </div>
 
           {/* Code Interpreter */}
-          <SettingsForm title={t('Code Interpreter')} gap="sm">
+          <div className='space-y-4'>
+            <h3 className='text-base font-semibold'>{t('Code Interpreter')}</h3>
             <FormField
               control={form.control}
-              name="builtin_toolkit.code_interpreter_enabled"
+              name='builtin_toolkit.code_interpreter_enabled'
               render={({ field }) => (
-                <SettingsSwitchItem
-                  label={t('Enable Code Interpreter')}
-                  description={t(
-                    'Allow models to execute Python code in a sandboxed environment',
-                  )}
-                >
+                <SettingsSwitchItem>
+                  <SettingsSwitchContent>
+                    <FormLabel>{t('Enable Code Interpreter')}</FormLabel>
+                    <FormDescription>
+                      {t(
+                        'Allow models to execute Python code in a sandboxed environment'
+                      )}
+                    </FormDescription>
+                  </SettingsSwitchContent>
                   <FormControl>
                     <Switch
                       checked={field.value}
@@ -219,38 +216,40 @@ export function ToolkitSettingsSection({
               )}
             />
             <SettingsSwitchContent
-              visible={form.watch(
-                'builtin_toolkit.code_interpreter_enabled',
-              )}
+              visible={form.watch('builtin_toolkit.code_interpreter_enabled')}
             >
               <FormField
                 control={form.control}
-                name="builtin_toolkit.code_interpreter_timeout"
+                name='builtin_toolkit.code_interpreter_timeout'
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>{t('Timeout (seconds)')}</FormLabel>
                     <FormControl>
-                      <Input type="number" min={1} max={300} {...field} />
+                      <Input type='number' min={1} max={300} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
             </SettingsSwitchContent>
-          </SettingsForm>
+          </div>
 
           {/* Shell */}
-          <SettingsForm title={t('Shell Execution')} gap="sm">
+          <div className='space-y-4'>
+            <h3 className='text-base font-semibold'>{t('Shell Execution')}</h3>
             <FormField
               control={form.control}
-              name="builtin_toolkit.shell_enabled"
+              name='builtin_toolkit.shell_enabled'
               render={({ field }) => (
-                <SettingsSwitchItem
-                  label={t('Enable Shell')}
-                  description={t(
-                    'Allow models to execute shell commands (use with caution)',
-                  )}
-                >
+                <SettingsSwitchItem>
+                  <SettingsSwitchContent>
+                    <FormLabel>{t('Enable Shell')}</FormLabel>
+                    <FormDescription>
+                      {t(
+                        'Allow models to execute shell commands (use with caution)'
+                      )}
+                    </FormDescription>
+                  </SettingsSwitchContent>
                   <FormControl>
                     <Switch
                       checked={field.value}
@@ -265,47 +264,45 @@ export function ToolkitSettingsSection({
             >
               <FormField
                 control={form.control}
-                name="builtin_toolkit.shell_timeout"
+                name='builtin_toolkit.shell_timeout'
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>{t('Timeout (seconds)')}</FormLabel>
                     <FormControl>
-                      <Input type="number" min={1} max={60} {...field} />
+                      <Input type='number' min={1} max={60} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
             </SettingsSwitchContent>
-          </SettingsForm>
+          </div>
 
           {/* Agentic Loop */}
-          <SettingsForm title={t('Agentic Loop')} gap="sm">
+          <div className='space-y-4'>
+            <h3 className='text-base font-semibold'>{t('Agentic Loop')}</h3>
             <FormField
               control={form.control}
-              name="builtin_toolkit.max_tool_loop_iterations"
+              name='builtin_toolkit.max_tool_loop_iterations'
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>{t('Max Iterations')}</FormLabel>
                   <FormControl>
-                    <Input type="number" min={1} max={50} {...field} />
+                    <Input type='number' min={1} max={50} {...field} />
                   </FormControl>
                   <FormDescription>
-                    {t(
-                      'Maximum number of tool execution rounds per request',
-                    )}
+                    {t('Maximum number of tool execution rounds per request')}
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
             />
-          </SettingsForm>
+          </div>
 
-          <SettingsPageFormActions>
-            <Button type="submit" disabled={!hasChanges || isSaving}>
-              {isSaving ? t('Saving...') : t('Save')}
-            </Button>
-          </SettingsPageFormActions>
+          <SettingsPageFormActions
+            onSave={form.handleSubmit(onSubmit)}
+            isSaving={updateOption.isPending}
+          />
         </form>
       </Form>
     </SettingsSection>
