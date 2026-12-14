@@ -153,9 +153,11 @@ func main() {
 		})
 	}
 	if os.Getenv("BATCH_UPDATE_ENABLED") == "true" {
+		if err := model.InitBatchUpdater(); err != nil {
+			common.FatalLog("failed to initialize quota batch journal: " + err.Error())
+		}
 		common.BatchUpdateEnabled = true
 		common.SysLog("batch update enabled with interval " + strconv.Itoa(common.BatchUpdateInterval) + "s")
-		model.InitBatchUpdater()
 	}
 
 	if os.Getenv("ENABLE_PPROF") == "true" {
